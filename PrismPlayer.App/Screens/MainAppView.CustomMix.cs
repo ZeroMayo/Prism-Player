@@ -373,6 +373,7 @@ namespace PrismPlayer.App.Screens
                             Scale = new Vector2(1.045f),
                             OnSeekAction = () => updatePresence(),
                         };
+                        configurePlaybackHold(customMixIncoming);
 
                         // The transition can last long enough for the segments to arrive after the player was created,
                         // and the seek bar follows whichever player is playing at the time.

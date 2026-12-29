@@ -6,6 +6,7 @@ using osu.Framework;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Input.Events;
 using osu.Framework.Threading;
+using osuTK;
 using osuTK.Input;
 
 namespace PrismPlayer.App.Graphics.Containers
@@ -15,16 +16,20 @@ namespace PrismPlayer.App.Graphics.Containers
     /// </summary>
     public partial class VideoHoldInput : Container
     {
-        public Func<bool>? CanInteract { get; init; }
-        public Action? Pressed { get; init; }
-        public Func<bool>? Released { get; init; }
-        public Action? Clicked { get; init; }
-        public Action<bool>? DoubleTapped { get; init; }
+        public Func<bool>? CanInteract { get; set; }
+        public Action? Pressed { get; set; }
+        public Func<bool>? Released { get; set; }
+        public Action? Clicked { get; set; }
+        public Action<bool>? DoubleTapped { get; set; }
+        public Func<Vector2, bool>? IsInputBlockedAt { get; set; }
         public bool EnableDoubleTap { get; init; } = !RuntimeInfo.IsDesktop;
 
         private bool pressed;
         private bool shortPress;
         private ScheduledDelegate? pendingClick;
+
+        public override bool ReceivePositionalInputAt(Vector2 screenSpacePos) =>
+            base.ReceivePositionalInputAt(screenSpacePos) && IsInputBlockedAt?.Invoke(screenSpacePos) != true;
 
         /// <summary>
         /// Returns true for the right seek area, false for the left, and null for the centre.

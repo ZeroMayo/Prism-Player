@@ -111,6 +111,11 @@ namespace PrismPlayer.App.Graphics.Videos
 
         private LiveChatReplayOverlay liveChatOverlay = null!;
         private IconButton liveChatToggleButton = null!;
+
+        /// <summary>
+        /// Video surface input, placed below the player's interactive overlays.
+        /// </summary>
+        public VideoHoldInput HoldInput { get; } = new VideoHoldInput { RelativeSizeAxes = Axes.Both };
         private SharedElementTransitionLayer sharedElementTransitionLayer = null!;
         private readonly Task<IReadOnlyList<LiveChatReplayMessage>>? preloadedLiveChatReplay;
         private readonly IReadOnlyList<SponsorBlockSegment>? preloadedSponsorBlockSegments;
@@ -466,6 +471,7 @@ namespace PrismPlayer.App.Graphics.Videos
                 {
                     RelativeSizeAxes = Axes.Both,
                 },
+                HoldInput,
                 liveChatOverlayContainer = new Container
                 {
                     Anchor = Anchor.BottomRight,
@@ -511,6 +517,12 @@ namespace PrismPlayer.App.Graphics.Videos
                 },
                 sharedElementTransitionLayer = new SharedElementTransitionLayer(),
             });
+
+            // Buttons can handle the click without consuming mouse-down. Keep the video surface
+            // out of the input queue over interactive chat controls in either case.
+            HoldInput.IsInputBlockedAt = position =>
+                (liveChatToggleButton.IsPresent && liveChatToggleButton.ReceivePositionalInputAt(position))
+                || (liveChatOverlayContainer.IsPresent && liveChatOverlayContainer.ReceivePositionalInputAt(position));
 
             updateNiconicoCommentFont();
             captionFont.BindValueChanged(_ => updateNiconicoCommentFont());

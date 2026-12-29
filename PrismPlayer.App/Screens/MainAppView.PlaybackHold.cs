@@ -15,6 +15,22 @@ namespace PrismPlayer.App.Screens
         private YouTubeVideoPlayer boostedPlayer;
         private PlaybackHoldIndicator playbackHoldIndicator;
 
+        private void configurePlaybackHold(YouTubeVideoPlayer player)
+        {
+            var input = player.HoldInput;
+            input.CanInteract = () => currentVideoSource == player && canInteractWithVideo();
+            input.Pressed = () => beginPlaybackHold(PlaybackHoldSource.Video);
+            input.Released = () => endPlaybackHold(PlaybackHoldSource.Video);
+            input.Clicked = togglePlaybackFromHold;
+            input.DoubleTapped = forward =>
+            {
+                if (forward)
+                    player.FastForward10Sec();
+                else
+                    player.FastRewind10Sec();
+            };
+        }
+
         private bool canInteractWithVideo() =>
             currentVideoSource?.IsPlaybackAvailable == true && !isAnyOverlayOpen.Value && game.IsActive.Value;
 

@@ -77,6 +77,7 @@ namespace PrismPlayer.App.Screens
             };
 
             currentVideoSource = player;
+            configurePlaybackHold(player);
 
             // Segments that arrive after the player was created (or when the categories change) mark the seek bar.
             player.OnSponsorBlockSegmentsChanged = _ => Schedule(() =>
