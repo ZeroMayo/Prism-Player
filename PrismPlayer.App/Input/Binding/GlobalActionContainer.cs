@@ -124,6 +124,8 @@ namespace PrismPlayer.App.Input.Binding
             new KeyBinding(InputKey.Left, GlobalAction.FastRewind_10sec),
             new KeyBinding(InputKey.L, GlobalAction.FastForward_10sec),
             new KeyBinding(InputKey.J, GlobalAction.FastRewind_10sec),
+            new KeyBinding(new[] { InputKey.Shift, InputKey.Left }, GlobalAction.PreviousChapter),
+            new KeyBinding(new[] { InputKey.Shift, InputKey.Right }, GlobalAction.NextChapter),
 
             new KeyBinding(InputKey.A, GlobalAction.DecreasePlaybackSpeed),
             new KeyBinding(InputKey.D, GlobalAction.IncreasePlaybackSpeed),
@@ -299,5 +301,7 @@ namespace PrismPlayer.App.Input.Binding
         ApplyCustomPlaybackSpeedPreset9,
         ApplyCustomPlaybackSpeedPreset10,
         SkipCurrentSponsorBlockSegment,
+        PreviousChapter,
+        NextChapter,
     }
 }

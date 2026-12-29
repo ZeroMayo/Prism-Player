@@ -20,6 +20,7 @@ using PrismPlayer.App.Graphics.Containers;
 using PrismPlayer.App.Graphics.UserInterface;
 using PrismPlayer.App.Graphics.Videos;
 using PrismPlayer.App.Input.Binding;
+using PrismPlayer.App.Input;
 using PrismPlayer.App.Localisation;
 using PrismPlayer.App.Online;
 using PrismPlayer.App.Overlays;
@@ -65,6 +66,7 @@ namespace PrismPlayer.App.Screens
         /// </summary>
         private void createVideoPlayer(string videoFile, ClosedCaptionTrack captionTrack, string srv3Contents, double pausedTime)
         {
+            cancelPlaybackHold();
             var player = new YouTubeVideoPlayer(videoFile, getCachedAudioFile(videoId), captionTrack, srv3Contents, videoData, pausedTime,
                 preloadedLiveChatReplay: getOrStartLiveChatReplayPreload(videoId),
                 preloadedSponsorBlockSegments: getPreloadedSponsorBlockSegments(videoId))
@@ -75,6 +77,7 @@ namespace PrismPlayer.App.Screens
             };
 
             currentVideoSource = player;
+            configurePlaybackHold(player);
 
             // Segments that arrive after the player was created (or when the categories change) mark the seek bar.
             player.OnSponsorBlockSegmentsChanged = _ => Schedule(() =>
@@ -1533,6 +1536,8 @@ namespace PrismPlayer.App.Screens
 
         public void OnReleased(KeyBindingReleaseEvent<GlobalAction> e)
         {
+            if (e.Action == GlobalAction.PlayPause && endPlaybackHold(PlaybackHoldSource.Space))
+                togglePlaybackFromHold();
         }
 
         public void OpenSettings()

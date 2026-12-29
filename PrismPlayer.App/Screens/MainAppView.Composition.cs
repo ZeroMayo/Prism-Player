@@ -277,6 +277,12 @@ namespace PrismPlayer.App.Screens
                     Anchor = Anchor.Centre,
                     Origin = Anchor.Centre,
                 },
+                playbackHoldIndicator = new PrismPlayer.App.Graphics.Videos.PlaybackHoldIndicator
+                {
+                    Anchor = Anchor.TopCentre,
+                    Origin = Anchor.TopCentre,
+                    Margin = new MarginPadding { Top = 24 },
+                },
                 new GlobalScrollAdjustsVolume(),
                 userInterfaceContainer = new PopoverContainer
                 {

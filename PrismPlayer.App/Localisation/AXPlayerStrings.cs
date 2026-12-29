@@ -21,6 +21,11 @@ namespace PrismPlayer.App.Localisation
         public static LocalisableString PlaybackSpeedWithoutValue => new TranslatableString(getKey(@"playback_speed_without_value"), "Playback speed");
 
         /// <summary>
+        /// "2× speed"
+        /// </summary>
+        public static LocalisableString TemporaryPlaybackSpeed => new TranslatableString(getKey(@"temporary_playback_speed"), "2× speed");
+
+        /// <summary>
         /// "Speed presets"
         /// </summary>
         public static LocalisableString PlaybackSpeedPresets => new TranslatableString(getKey(@"playback_speed_presets"), "Speed presets");
@@ -2547,6 +2552,8 @@ namespace PrismPlayer.App.Localisation
                 GlobalAction.IncreaseVideoDim => "Brighten the video",
                 GlobalAction.ToggleSmoothPlaybackSpeed => "Toggle smooth playback speed adjustment",
                 GlobalAction.SkipCurrentSponsorBlockSegment => "Skip current segment",
+                GlobalAction.PreviousChapter => "Go to the previous chapter",
+                GlobalAction.NextChapter => "Go to the next chapter",
                 GlobalAction.ApplyCustomPlaybackSpeedPreset1 => "Apply custom playback speed preset 1",
                 GlobalAction.ApplyCustomPlaybackSpeedPreset2 => "Apply custom playback speed preset 2",
                 GlobalAction.ApplyCustomPlaybackSpeedPreset3 => "Apply custom playback speed preset 3",
