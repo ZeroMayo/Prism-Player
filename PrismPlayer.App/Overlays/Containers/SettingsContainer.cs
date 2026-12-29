@@ -1007,7 +1007,7 @@ namespace PrismPlayer.App.Overlays.Containers
                                                             #pragma warning disable CS0612 // Type or member is obsolete
                                                             .Where(t => t != RendererType.Vulkan && t != RendererType.OpenGLLegacy),
                                                             #pragma warning restore CS0612 // Type or member is obsolete
-                                                            CornerType = RuntimeInfo.OS == RuntimeInfo.Platform.Windows ? FormControlCornerType.Top : FormControlCornerType.None,
+                                                            CornerType = ((RuntimeInfo.OS == RuntimeInfo.Platform.Windows) && renderer.Value == RendererType.Direct3D11) ? FormControlCornerType.Top : FormControlCornerType.None,
                                                         })
                                                         {
                                                             Margin = new MarginPadding
