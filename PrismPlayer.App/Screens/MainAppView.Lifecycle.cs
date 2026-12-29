@@ -468,20 +468,20 @@ namespace PrismPlayer.App.Screens
 
                 case GlobalAction.DecreasePlaybackSpeed:
                     playbackSpeed.Value -= 0.05;
-                    //osd.Display(new SpeedChangeToast(playbackSpeed.Value));
-                    newToastOverlay.ShowToast(AXPlayerStrings.PlaybackSpeed(playbackSpeed.Value));
+                    osd.Display(new SpeedChangeToast(playbackSpeed.Value));
+                    //newToastOverlay.ShowToast(AXPlayerStrings.PlaybackSpeed(playbackSpeed.Value));
                     return true;
 
                 case GlobalAction.ResetPlaybackSpeed:
                     playbackSpeed.Value = 1;
-                    //osd.Display(new SpeedChangeToast(playbackSpeed.Value));
-                    newToastOverlay.ShowToast(AXPlayerStrings.PlaybackSpeed(playbackSpeed.Value));
+                    osd.Display(new SpeedChangeToast(playbackSpeed.Value));
+                    //newToastOverlay.ShowToast(AXPlayerStrings.PlaybackSpeed(playbackSpeed.Value));
                     return true;
 
                 case GlobalAction.IncreasePlaybackSpeed:
                     playbackSpeed.Value += 0.05;
-                    //osd.Display(new SpeedChangeToast(playbackSpeed.Value));
-                    newToastOverlay.ShowToast(AXPlayerStrings.PlaybackSpeed(playbackSpeed.Value));
+                    osd.Display(new SpeedChangeToast(playbackSpeed.Value));
+                    //newToastOverlay.ShowToast(AXPlayerStrings.PlaybackSpeed(playbackSpeed.Value));
                     return true;
 
                 case GlobalAction.DecreaseVideoVolume:
@@ -504,12 +504,14 @@ namespace PrismPlayer.App.Screens
 
                 case GlobalAction.DecreasePlaybackSpeed2:
                     playbackSpeed.Value -= 0.01;
-                    newToastOverlay.ShowToast(AXPlayerStrings.PlaybackSpeed(playbackSpeed.Value));
+                    osd.Display(new SpeedChangeToast(playbackSpeed.Value));
+                    //newToastOverlay.ShowToast(AXPlayerStrings.PlaybackSpeed(playbackSpeed.Value));
                     return true;
 
                 case GlobalAction.IncreasePlaybackSpeed2:
                     playbackSpeed.Value += 0.01;
-                    newToastOverlay.ShowToast(AXPlayerStrings.PlaybackSpeed(playbackSpeed.Value));
+                    osd.Display(new SpeedChangeToast(playbackSpeed.Value));
+                    //newToastOverlay.ShowToast(AXPlayerStrings.PlaybackSpeed(playbackSpeed.Value));
                     return true;
             }
 
@@ -523,7 +525,8 @@ namespace PrismPlayer.App.Screens
                 if (presetIndex < customPresets.Count)
                 {
                     playbackSpeed.Value = customPresets[presetIndex];
-                    newToastOverlay.ShowToast(AXPlayerStrings.PlaybackSpeed(playbackSpeed.Value));
+                    osd.Display(new SpeedChangeToast(playbackSpeed.Value));
+                    //newToastOverlay.ShowToast(AXPlayerStrings.PlaybackSpeed(playbackSpeed.Value));
                 }
 
                 return true;
