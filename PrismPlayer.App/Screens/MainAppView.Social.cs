@@ -512,6 +512,7 @@ namespace PrismPlayer.App.Screens
                     videoMetadataDisplay.Anchor = Anchor.TopLeft;
                     videoMetadataDisplay.Origin = Anchor.TopLeft;
                     videoMetadataDisplayBase.Padding = new MarginPadding(0);
+                    playbackHoldIndicator.Margin = new MarginPadding { Top = 24 };
                     break;
                 }
                 case VideoMetadataDisplayAlignment.Center:
@@ -519,6 +520,7 @@ namespace PrismPlayer.App.Screens
                     videoMetadataDisplay.Anchor = Anchor.TopCentre;
                     videoMetadataDisplay.Origin = Anchor.TopCentre;
                     videoMetadataDisplayBase.Padding = new MarginPadding(0);
+                    playbackHoldIndicator.Margin = new MarginPadding { Top = 64 };
                     break;
                 }
                 case VideoMetadataDisplayAlignment.Right:
@@ -529,6 +531,7 @@ namespace PrismPlayer.App.Screens
                     {
                         Right = 44,
                     };
+                    playbackHoldIndicator.Margin = new MarginPadding { Top = 24 };
                     break;
                 }
             }

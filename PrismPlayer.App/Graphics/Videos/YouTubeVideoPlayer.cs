@@ -82,6 +82,8 @@ namespace PrismPlayer.App.Graphics.Videos
         }
 
         public Bindable<double> PlaybackSpeed = null!;
+        private readonly Bindable<double> effectivePlaybackSpeed = new Bindable<double>(1);
+        private double? temporaryPlaybackSpeed;
 
         private bool playbackAvailable = true;
 
@@ -460,7 +462,7 @@ namespace PrismPlayer.App.Graphics.Videos
                     },
                 },
                 closedCaption = new ClosedCaptionContainer(this, closedCaptionTrack, srv3Contents, useNewSubtitlesFeature),
-                keyBindingAnimations = new KeyBindingAnimations(this)
+                keyBindingAnimations = new KeyBindingAnimations()
                 {
                     RelativeSizeAxes = Axes.Both,
                 },
@@ -756,9 +758,9 @@ namespace PrismPlayer.App.Graphics.Videos
             drawableTrack?.RemoveAllAdjustments(AdjustableProperty.Frequency);
 
             if (value)
-                drawableTrack?.AddAdjustment(AdjustableProperty.Frequency, PlaybackSpeed);
+                drawableTrack?.AddAdjustment(AdjustableProperty.Frequency, effectivePlaybackSpeed);
             else
-                drawableTrack?.AddAdjustment(AdjustableProperty.Tempo, PlaybackSpeed);
+                drawableTrack?.AddAdjustment(AdjustableProperty.Tempo, effectivePlaybackSpeed);
         }
 
         /// <summary>
@@ -1023,6 +1025,12 @@ namespace PrismPlayer.App.Graphics.Videos
 
             PlaybackSpeed.BindValueChanged(v =>
             {
+                if (!temporaryPlaybackSpeed.HasValue)
+                    effectivePlaybackSpeed.Value = v.NewValue;
+            }, true);
+
+            effectivePlaybackSpeed.BindValueChanged(v =>
+            {
                 rateAdjustClock.Rate = v.NewValue;
                 if (mediaSessionEnabled)
                     mediaSession?.UpdatePlaybackSpeed(v.NewValue);
@@ -1163,6 +1171,16 @@ namespace PrismPlayer.App.Graphics.Videos
                 this.TransformBindableTo(PlaybackSpeed, speed, 1000, Easing.OutSine);
             else
                 PlaybackSpeed.Value = speed;
+        }
+
+        /// <summary>
+        /// Overrides the playback rate without changing the user's selected speed.
+        /// Passing null restores the selected speed.
+        /// </summary>
+        public void SetTemporaryPlaybackSpeed(double? speed)
+        {
+            temporaryPlaybackSpeed = speed;
+            effectivePlaybackSpeed.Value = speed ?? PlaybackSpeed.Value;
         }
 
         public bool IsReady => drawableTrack != null && video != null;

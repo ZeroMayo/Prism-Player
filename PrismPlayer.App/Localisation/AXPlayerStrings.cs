@@ -21,6 +21,11 @@ namespace PrismPlayer.App.Localisation
         public static LocalisableString PlaybackSpeedWithoutValue => new TranslatableString(getKey(@"playback_speed_without_value"), "Playback speed");
 
         /// <summary>
+        /// "2× speed"
+        /// </summary>
+        public static LocalisableString TemporaryPlaybackSpeed => new TranslatableString(getKey(@"temporary_playback_speed"), "2× speed");
+
+        /// <summary>
         /// "Speed presets"
         /// </summary>
         public static LocalisableString PlaybackSpeedPresets => new TranslatableString(getKey(@"playback_speed_presets"), "Speed presets");

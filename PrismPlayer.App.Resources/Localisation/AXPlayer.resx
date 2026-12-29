@@ -1753,4 +1753,5 @@ Recommended to have On, turn Off only if experiencing issues.</value>
   </data>
   <data name="shortcut_previouschapter" xml:space="preserve"><value>Go to the previous chapter</value></data>
   <data name="shortcut_nextchapter" xml:space="preserve"><value>Go to the next chapter</value></data>
+  <data name="temporary_playback_speed" xml:space="preserve"><value>2× speed</value></data>
 </root>

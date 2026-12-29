@@ -3,7 +3,6 @@
 
 #nullable disable
 
-using PrismPlayer.App.Graphics.Containers;
 using PrismPlayer.App.Graphics.Sprites;
 using osu.Framework.Allocation;
 using osu.Framework.Bindables;
@@ -24,18 +23,11 @@ namespace PrismPlayer.App.Graphics.Videos
         {
             private SeekAnimation leftContent, centerContent, rightContent;
 
-            private YouTubeVideoPlayer videoPlayer;
-
-            public KeyBindingAnimations(YouTubeVideoPlayer videoPlayer)
-            {
-                this.videoPlayer = videoPlayer;
-            }
-
             [BackgroundDependencyLoader]
             private void load()
             {
                 AddRange(new Drawable[] {
-                    leftContent = new SeekAnimation(SeekAction.FastRewind10sec, videoPlayer)
+                    leftContent = new SeekAnimation(SeekAction.FastRewind10sec)
                     {
                         Anchor = Anchor.TopLeft,
                         Origin = Anchor.TopLeft,
@@ -48,7 +40,7 @@ namespace PrismPlayer.App.Graphics.Videos
                         Origin = Anchor.TopRight,
                         RelativeSizeAxes = Axes.Both,
                     },
-                    rightContent = new SeekAnimation(SeekAction.FastForward10sec, videoPlayer)
+                    rightContent = new SeekAnimation(SeekAction.FastForward10sec)
                     {
                         Anchor = Anchor.TopRight,
                         Origin = Anchor.TopRight,
@@ -97,7 +89,7 @@ namespace PrismPlayer.App.Graphics.Videos
 
                 private ScheduledDelegate fadeOut;
 
-                public SeekAnimation(SeekAction trackAction, YouTubeVideoPlayer videoPlayer = null)
+                public SeekAnimation(SeekAction trackAction)
                 {
                     this.trackAction = trackAction;
                     if (trackAction == SeekAction.FastRewind10sec)
@@ -147,13 +139,6 @@ namespace PrismPlayer.App.Graphics.Videos
                                 }
                             }
                         });
-
-                        //double click container
-                        Add(new DoubleClickContainer
-                        {
-                            RelativeSizeAxes = Axes.Both,
-                            DoubleClickAction = () => videoPlayer.FastRewind10Sec(),
-                        });
                     }
                     else if (trackAction == SeekAction.FastForward10sec)
                     {
@@ -201,12 +186,6 @@ namespace PrismPlayer.App.Graphics.Videos
                                     }
                                 }
                             }
-                        });
-
-                        Add(new DoubleClickContainer
-                        {
-                            RelativeSizeAxes = Axes.Both,
-                            DoubleClickAction = () => videoPlayer.FastForward10Sec(),
                         });
                     }
                     else

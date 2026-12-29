@@ -1610,4 +1610,5 @@
   </data>
   <data name="shortcut_previouschapter" xml:space="preserve"><value>前のチャプターに移動</value></data>
   <data name="shortcut_nextchapter" xml:space="preserve"><value>次のチャプターに移動</value></data>
+  <data name="temporary_playback_speed" xml:space="preserve"><value>2倍速</value></data>
 </root>

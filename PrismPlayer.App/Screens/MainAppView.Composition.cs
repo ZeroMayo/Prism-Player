@@ -277,6 +277,27 @@ namespace PrismPlayer.App.Screens
                     Anchor = Anchor.Centre,
                     Origin = Anchor.Centre,
                 },
+                new VideoHoldInput
+                {
+                    RelativeSizeAxes = Axes.Both,
+                    CanInteract = canInteractWithVideo,
+                    Pressed = () => beginPlaybackHold(PrismPlayer.App.Input.PlaybackHoldSource.Video),
+                    Released = () => endPlaybackHold(PrismPlayer.App.Input.PlaybackHoldSource.Video),
+                    Clicked = togglePlaybackFromHold,
+                    DoubleTapped = forward =>
+                    {
+                        if (forward)
+                            currentVideoSource?.FastForward10Sec();
+                        else
+                            currentVideoSource?.FastRewind10Sec();
+                    },
+                },
+                playbackHoldIndicator = new PrismPlayer.App.Graphics.Videos.PlaybackHoldIndicator
+                {
+                    Anchor = Anchor.TopCentre,
+                    Origin = Anchor.TopCentre,
+                    Margin = new MarginPadding { Top = 24 },
+                },
                 new GlobalScrollAdjustsVolume(),
                 userInterfaceContainer = new PopoverContainer
                 {

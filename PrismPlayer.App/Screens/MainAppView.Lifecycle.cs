@@ -13,6 +13,7 @@ using PrismPlayer.App.Graphics;
 using PrismPlayer.App.Graphics.UserInterface;
 using PrismPlayer.App.Graphics.UserInterfaceV2;
 using PrismPlayer.App.Graphics.Videos;
+using PrismPlayer.App.Input;
 using PrismPlayer.App.Input.Binding;
 using PrismPlayer.App.Localisation;
 using PrismPlayer.App.Online;
@@ -432,6 +433,14 @@ namespace PrismPlayer.App.Screens
         {
             if (e.Target is TextBox)
                 return false;
+
+            if (e.Action == GlobalAction.PlayPause && e.CurrentState.Keyboard.Keys.IsPressed(Key.Space)
+                && currentVideoSource?.IsPlaybackAvailable == true)
+            {
+                if (!e.Repeat)
+                    beginPlaybackHold(PlaybackHoldSource.Space);
+                return true;
+            }
 
             switch (e.Action)
             {
@@ -1118,6 +1127,7 @@ namespace PrismPlayer.App.Screens
         {
             base.Update();
 
+            updatePlaybackHold();
             updateCustomMixDrainingAudio();
 
             //seekbar.PlaybackSpeed.Value = playbackSpeed.Value;

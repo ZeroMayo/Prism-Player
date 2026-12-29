@@ -1611,4 +1611,5 @@
   </data>
   <data name="shortcut_previouschapter" xml:space="preserve"><value>Перейти к предыдущей главе</value></data>
   <data name="shortcut_nextchapter" xml:space="preserve"><value>Перейти к следующей главе</value></data>
+  <data name="temporary_playback_speed" xml:space="preserve"><value>Скорость 2×</value></data>
 </root>
