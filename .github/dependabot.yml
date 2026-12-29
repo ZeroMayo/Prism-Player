@@ -12,10 +12,10 @@ updates:
 
 - package-ecosystem: nuget
   directories:
-      - /AXPlayer.Android/
-      - /AXPlayer.App/
-      - /AXPlayer.Desktop/
-      - /AXPlayer.Desktop.Windows/
+      - /PrismPlayer.Android/
+      - /PrismPlayer.App/
+      - /PrismPlayer.Desktop/
+      - /PrismPlayer.Desktop.Windows/
   schedule:
       interval: daily
   commit-message:
