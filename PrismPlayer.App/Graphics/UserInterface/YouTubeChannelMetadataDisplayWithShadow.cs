@@ -31,7 +31,7 @@ using SixLabors.ImageSharp.PixelFormats;
 
 namespace PrismPlayer.App.Graphics.UserInterface
 {
-    public partial class YouTubeChannelMetadataDisplayWithShadow : CompositeDrawable
+    public partial class YouTubeChannelMetadataDisplayWithShadow : CircularContainer
     {
         private ProfileImage profileImage;
         private ProjectYomiTextFlowContainer videoName;
@@ -61,7 +61,7 @@ namespace PrismPlayer.App.Graphics.UserInterface
         {
             uiLanguage = app.CurrentLanguage.GetBoundCopy();
 
-            CornerRadius = PrismPlayerApp.UI_CORNER_RADIUS;
+            //CornerRadius = PrismPlayerApp.UI_CORNER_RADIUS;
             Masking = true;
 
             EdgeEffect = new osu.Framework.Graphics.Effects.EdgeEffectParameters
