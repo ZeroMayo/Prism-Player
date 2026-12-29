@@ -56,6 +56,8 @@ namespace PrismPlayer.App.Input.Binding
                 GlobalAction.PlayPause,
                 GlobalAction.FastForward_10sec,
                 GlobalAction.FastRewind_10sec,
+                GlobalAction.PreviousChapter,
+                GlobalAction.NextChapter,
                 GlobalAction.PrevVideo,
                 GlobalAction.NextVideo,
                 GlobalAction.ToggleRepeatVideo,

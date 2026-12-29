@@ -1751,4 +1751,6 @@ Recommended to have On, turn Off only if experiencing issues.</value>
   <data name="shortcut_skipcurrentsponsorblocksegment" xml:space="preserve">
     <value>Skip current segment</value>
   </data>
+  <data name="shortcut_previouschapter" xml:space="preserve"><value>Go to the previous chapter</value></data>
+  <data name="shortcut_nextchapter" xml:space="preserve"><value>Go to the next chapter</value></data>
 </root>

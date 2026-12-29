@@ -1609,4 +1609,6 @@
   <data name="shortcut_skipcurrentsponsorblocksegment" xml:space="preserve">
     <value>Пропустить текущий сегмент</value>
   </data>
+  <data name="shortcut_previouschapter" xml:space="preserve"><value>Перейти к предыдущей главе</value></data>
+  <data name="shortcut_nextchapter" xml:space="preserve"><value>Перейти к следующей главе</value></data>
 </root>

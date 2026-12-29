@@ -1608,4 +1608,6 @@
   <data name="shortcut_skipcurrentsponsorblocksegment" xml:space="preserve">
     <value>현재 구간 건너뛰기</value>
   </data>
+  <data name="shortcut_previouschapter" xml:space="preserve"><value>이전 챕터로 이동</value></data>
+  <data name="shortcut_nextchapter" xml:space="preserve"><value>다음 챕터로 이동</value></data>
 </root>

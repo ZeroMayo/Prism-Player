@@ -2547,6 +2547,8 @@ namespace PrismPlayer.App.Localisation
                 GlobalAction.IncreaseVideoDim => "Brighten the video",
                 GlobalAction.ToggleSmoothPlaybackSpeed => "Toggle smooth playback speed adjustment",
                 GlobalAction.SkipCurrentSponsorBlockSegment => "Skip current segment",
+                GlobalAction.PreviousChapter => "Go to the previous chapter",
+                GlobalAction.NextChapter => "Go to the next chapter",
                 GlobalAction.ApplyCustomPlaybackSpeedPreset1 => "Apply custom playback speed preset 1",
                 GlobalAction.ApplyCustomPlaybackSpeedPreset2 => "Apply custom playback speed preset 2",
                 GlobalAction.ApplyCustomPlaybackSpeedPreset3 => "Apply custom playback speed preset 3",

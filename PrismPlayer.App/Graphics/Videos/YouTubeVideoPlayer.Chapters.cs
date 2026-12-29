@@ -29,6 +29,22 @@ namespace PrismPlayer.App.Graphics.Videos
         public Action<IReadOnlyList<VideoChapter>>? OnChaptersChanged;
 
         /// <summary>
+        /// Seeks to the next chapter or to the start of the current or previous chapter.
+        /// </summary>
+        public void SeekToChapter(bool forward)
+        {
+            if (drawableTrack == null)
+                return;
+
+            double? target = VideoChapterNavigation.FindTarget(chaptersView,
+                drawableTrack.CurrentTime / milliseconds_per_second,
+                drawableTrack.Length / milliseconds_per_second, forward);
+
+            if (target.HasValue)
+                SeekTo(target.Value * milliseconds_per_second);
+        }
+
+        /// <summary>
         /// (Re)builds the chapters. The description is always used, since it costs nothing, and the chapters the
         /// SponsorBlock community submitted are added while SponsorBlock is turned on.
         /// </summary>

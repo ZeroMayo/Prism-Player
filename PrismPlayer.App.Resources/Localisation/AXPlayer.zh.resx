@@ -1609,4 +1609,6 @@
   <data name="shortcut_skipcurrentsponsorblocksegment" xml:space="preserve">
     <value>跳过当前片段</value>
   </data>
+  <data name="shortcut_previouschapter" xml:space="preserve"><value>跳转到上一章节</value></data>
+  <data name="shortcut_nextchapter" xml:space="preserve"><value>跳转到下一章节</value></data>
 </root>

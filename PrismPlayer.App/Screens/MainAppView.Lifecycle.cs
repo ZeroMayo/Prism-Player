@@ -449,6 +449,14 @@ namespace PrismPlayer.App.Screens
                     //updatePresence();
                     return true;
 
+                case GlobalAction.PreviousChapter:
+                    currentVideoSource?.SeekToChapter(false);
+                    return true;
+
+                case GlobalAction.NextChapter:
+                    currentVideoSource?.SeekToChapter(true);
+                    return true;
+
                 case GlobalAction.DecreasePlaybackSpeed:
                     playbackSpeed.Value -= 0.05;
                     //osd.Display(new SpeedChangeToast(playbackSpeed.Value));
