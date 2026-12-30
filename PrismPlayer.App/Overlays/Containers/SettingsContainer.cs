@@ -1506,10 +1506,7 @@ namespace PrismPlayer.App.Overlays.Containers
                                                             Icon = MaterialSymbols.Filled.SlidersH,
                                                             Current = appConfig.GetBindable<int>(AXPlayerSetting.VideoRetroGamePixelSize),
                                                             CornerType = FormControlCornerType.Bottom,
-                                                        })
-                                                        {
-                                                            Margin = new MarginPadding { Bottom = 4 },
-                                                        },
+                                                        }),
                                                         new SettingsItemV2(eightiesTvEffectToggle = new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.EightiesTvEffect,
