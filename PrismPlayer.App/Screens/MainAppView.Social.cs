@@ -155,7 +155,7 @@ namespace PrismPlayer.App.Screens
                         {
                             Logger.Log(second.ToString());
                             hideOverlays();
-                            seekTo((second / 60) * 1000);
+                            seekTo(second * 1000);
                         }
                     });
 
@@ -171,7 +171,7 @@ namespace PrismPlayer.App.Screens
                             {
                                 Logger.Log(second.ToString());
                                 hideOverlays();
-                                seekTo((second / 60) * 1000);
+                                seekTo(second * 1000);
                             }
                         });
                     }
