@@ -1530,6 +1530,51 @@ namespace PrismPlayer.App.Localisation
         public static LocalisableString SystemVolumeWithDevice(string deviceName) => new TranslatableString(getKey(@"system_volume_with_device"), "System volume ({0})", deviceName);
 
         /// <summary>
+        /// "Red"
+        /// </summary>
+        public static LocalisableString OverlayColourRed => new TranslatableString(getKey(@"overlay_colour_red"), "Red");
+
+        /// <summary>
+        /// "Orange"
+        /// </summary>
+        public static LocalisableString OverlayColourOrange => new TranslatableString(getKey(@"overlay_colour_orange"), "Orange");
+
+        /// <summary>
+        /// "Lime"
+        /// </summary>
+        public static LocalisableString OverlayColourLime => new TranslatableString(getKey(@"overlay_colour_lime"), "Lime");
+
+        /// <summary>
+        /// "Green"
+        /// </summary>
+        public static LocalisableString OverlayColourGreen => new TranslatableString(getKey(@"overlay_colour_green"), "Green");
+
+        /// <summary>
+        /// "Aquamarine"
+        /// </summary>
+        public static LocalisableString OverlayColourAquamarine => new TranslatableString(getKey(@"overlay_colour_aquamarine"), "Aquamarine");
+
+        /// <summary>
+        /// "Blue"
+        /// </summary>
+        public static LocalisableString OverlayColourBlue => new TranslatableString(getKey(@"overlay_colour_blue"), "Blue");
+
+        /// <summary>
+        /// "Purple"
+        /// </summary>
+        public static LocalisableString OverlayColourPurple => new TranslatableString(getKey(@"overlay_colour_purple"), "Purple");
+
+        /// <summary>
+        /// "Plum"
+        /// </summary>
+        public static LocalisableString OverlayColourPlum => new TranslatableString(getKey(@"overlay_colour_plum"), "Plum");
+
+        /// <summary>
+        /// "Pink"
+        /// </summary>
+        public static LocalisableString OverlayColourPink => new TranslatableString(getKey(@"overlay_colour_pink"), "Pink");
+
+        /// <summary>
         /// "App colour scheme"
         /// </summary>
         public static LocalisableString ColourScheme => new TranslatableString(getKey(@"colour_scheme"), "App colour scheme");

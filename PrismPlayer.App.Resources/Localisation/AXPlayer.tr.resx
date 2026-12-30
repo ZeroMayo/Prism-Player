@@ -1620,4 +1620,31 @@
   <data name="retro_game_pixel_size" xml:space="preserve">
     <value>Retro oyun piksel boyutu</value>
   </data>
+  <data name="overlay_colour_red" xml:space="preserve">
+    <value>Kırmızı</value>
+  </data>
+  <data name="overlay_colour_orange" xml:space="preserve">
+    <value>Turuncu</value>
+  </data>
+  <data name="overlay_colour_lime" xml:space="preserve">
+    <value>Limon yeşili</value>
+  </data>
+  <data name="overlay_colour_green" xml:space="preserve">
+    <value>Yeşil</value>
+  </data>
+  <data name="overlay_colour_aquamarine" xml:space="preserve">
+    <value>Akuamarin</value>
+  </data>
+  <data name="overlay_colour_blue" xml:space="preserve">
+    <value>Mavi</value>
+  </data>
+  <data name="overlay_colour_purple" xml:space="preserve">
+    <value>Mor</value>
+  </data>
+  <data name="overlay_colour_plum" xml:space="preserve">
+    <value>Erik rengi</value>
+  </data>
+  <data name="overlay_colour_pink" xml:space="preserve">
+    <value>Pembe</value>
+  </data>
 </root>

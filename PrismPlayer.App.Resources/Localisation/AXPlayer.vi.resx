@@ -1621,4 +1621,31 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   <data name="retro_game_pixel_size" xml:space="preserve">
     <value>Kích thước điểm ảnh cổ điển</value>
   </data>
+  <data name="overlay_colour_red" xml:space="preserve">
+    <value>Đỏ</value>
+  </data>
+  <data name="overlay_colour_orange" xml:space="preserve">
+    <value>Cam</value>
+  </data>
+  <data name="overlay_colour_lime" xml:space="preserve">
+    <value>Xanh chanh</value>
+  </data>
+  <data name="overlay_colour_green" xml:space="preserve">
+    <value>Xanh lá</value>
+  </data>
+  <data name="overlay_colour_aquamarine" xml:space="preserve">
+    <value>Ngọc biển</value>
+  </data>
+  <data name="overlay_colour_blue" xml:space="preserve">
+    <value>Xanh dương</value>
+  </data>
+  <data name="overlay_colour_purple" xml:space="preserve">
+    <value>Tím</value>
+  </data>
+  <data name="overlay_colour_plum" xml:space="preserve">
+    <value>Tím mận</value>
+  </data>
+  <data name="overlay_colour_pink" xml:space="preserve">
+    <value>Hồng</value>
+  </data>
 </root>

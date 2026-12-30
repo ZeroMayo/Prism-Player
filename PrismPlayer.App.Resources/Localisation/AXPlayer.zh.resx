@@ -1621,4 +1621,31 @@
   <data name="retro_game_pixel_size" xml:space="preserve">
     <value>复古游戏像素大小</value>
   </data>
+  <data name="overlay_colour_red" xml:space="preserve">
+    <value>红色</value>
+  </data>
+  <data name="overlay_colour_orange" xml:space="preserve">
+    <value>橙色</value>
+  </data>
+  <data name="overlay_colour_lime" xml:space="preserve">
+    <value>青柠色</value>
+  </data>
+  <data name="overlay_colour_green" xml:space="preserve">
+    <value>绿色</value>
+  </data>
+  <data name="overlay_colour_aquamarine" xml:space="preserve">
+    <value>海蓝宝石色</value>
+  </data>
+  <data name="overlay_colour_blue" xml:space="preserve">
+    <value>蓝色</value>
+  </data>
+  <data name="overlay_colour_purple" xml:space="preserve">
+    <value>紫色</value>
+  </data>
+  <data name="overlay_colour_plum" xml:space="preserve">
+    <value>梅紫色</value>
+  </data>
+  <data name="overlay_colour_pink" xml:space="preserve">
+    <value>粉色</value>
+  </data>
 </root>

@@ -1620,4 +1620,31 @@
   <data name="retro_game_pixel_size" xml:space="preserve">
     <value>레트로 게임 픽셀 크기</value>
   </data>
+  <data name="overlay_colour_red" xml:space="preserve">
+    <value>빨강</value>
+  </data>
+  <data name="overlay_colour_orange" xml:space="preserve">
+    <value>주황</value>
+  </data>
+  <data name="overlay_colour_lime" xml:space="preserve">
+    <value>라임</value>
+  </data>
+  <data name="overlay_colour_green" xml:space="preserve">
+    <value>초록</value>
+  </data>
+  <data name="overlay_colour_aquamarine" xml:space="preserve">
+    <value>아쿠아마린</value>
+  </data>
+  <data name="overlay_colour_blue" xml:space="preserve">
+    <value>파랑</value>
+  </data>
+  <data name="overlay_colour_purple" xml:space="preserve">
+    <value>보라</value>
+  </data>
+  <data name="overlay_colour_plum" xml:space="preserve">
+    <value>자두색</value>
+  </data>
+  <data name="overlay_colour_pink" xml:space="preserve">
+    <value>분홍</value>
+  </data>
 </root>

@@ -2,19 +2,30 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using System;
+using osu.Framework.Localisation;
+using PrismPlayer.App.Localisation;
 
 namespace PrismPlayer.App.Graphics
 {
     public enum OverlayColourScheme
     {
+        [LocalisableDescription(typeof(AXPlayerStrings), nameof(AXPlayerStrings.OverlayColourRed))]
         Red,
+        [LocalisableDescription(typeof(AXPlayerStrings), nameof(AXPlayerStrings.OverlayColourOrange))]
         Orange,
+        [LocalisableDescription(typeof(AXPlayerStrings), nameof(AXPlayerStrings.OverlayColourLime))]
         Lime,
+        [LocalisableDescription(typeof(AXPlayerStrings), nameof(AXPlayerStrings.OverlayColourGreen))]
         Green,
+        [LocalisableDescription(typeof(AXPlayerStrings), nameof(AXPlayerStrings.OverlayColourAquamarine))]
         Aquamarine,
+        [LocalisableDescription(typeof(AXPlayerStrings), nameof(AXPlayerStrings.OverlayColourBlue))]
         Blue,
+        [LocalisableDescription(typeof(AXPlayerStrings), nameof(AXPlayerStrings.OverlayColourPurple))]
         Purple,
+        [LocalisableDescription(typeof(AXPlayerStrings), nameof(AXPlayerStrings.OverlayColourPlum))]
         Plum,
+        [LocalisableDescription(typeof(AXPlayerStrings), nameof(AXPlayerStrings.OverlayColourPink))]
         Pink,
     }
 

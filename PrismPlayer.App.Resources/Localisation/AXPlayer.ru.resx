@@ -1621,4 +1621,31 @@
   <data name="retro_game_pixel_size" xml:space="preserve">
     <value>Размер пикселя ретроигры</value>
   </data>
+  <data name="overlay_colour_red" xml:space="preserve">
+    <value>Красный</value>
+  </data>
+  <data name="overlay_colour_orange" xml:space="preserve">
+    <value>Оранжевый</value>
+  </data>
+  <data name="overlay_colour_lime" xml:space="preserve">
+    <value>Лаймовый</value>
+  </data>
+  <data name="overlay_colour_green" xml:space="preserve">
+    <value>Зелёный</value>
+  </data>
+  <data name="overlay_colour_aquamarine" xml:space="preserve">
+    <value>Аквамариновый</value>
+  </data>
+  <data name="overlay_colour_blue" xml:space="preserve">
+    <value>Синий</value>
+  </data>
+  <data name="overlay_colour_purple" xml:space="preserve">
+    <value>Фиолетовый</value>
+  </data>
+  <data name="overlay_colour_plum" xml:space="preserve">
+    <value>Сливовый</value>
+  </data>
+  <data name="overlay_colour_pink" xml:space="preserve">
+    <value>Розовый</value>
+  </data>
 </root>
