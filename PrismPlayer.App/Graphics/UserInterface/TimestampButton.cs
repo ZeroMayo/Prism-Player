@@ -6,6 +6,7 @@
 using System;
 using PrismPlayer.App.Graphics.Sprites;
 using PrismPlayer.App.Localisation;
+using PrismPlayer.App.Online;
 using osu.Framework.Allocation;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
@@ -117,12 +118,14 @@ namespace PrismPlayer.App.Graphics.UserInterface
 
         protected override bool OnClick(ClickEvent e)
         {
-            TimeSpan ts = TimeSpan.Parse(text);
-            int seconds = (int)ts.TotalSeconds;
+            double? seconds = VideoChapterParser.ParseTimestamp(text);
+
+            if (seconds == null)
+                return base.OnClick(e);
 
             Logger.Log(seconds.ToString());
 
-            TimestampClicked.Invoke(Convert.ToDouble(seconds));
+            TimestampClicked?.Invoke(seconds.Value);
 
             return base.OnClick(e);
         }
