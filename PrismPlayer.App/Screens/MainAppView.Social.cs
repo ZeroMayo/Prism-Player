@@ -658,6 +658,12 @@ namespace PrismPlayer.App.Screens
                     videoLoadingProgressSpinner.BackgroundColour = bgColor;
                     videoLoadingProgressBaseBG.FadeColour(bgColor, 500, Easing.OutQuint);
 
+                    videoLoadingFailedBaseCircleBG.FadeColour(bgColor, 500, Easing.OutQuint);
+                    videoLoadingFailedBaseCircleIcon.FadeColour(accentColor, 500, Easing.OutQuint);
+                    videoLoadingFailedBaseBG.FadeColour(bgColor, 500, Easing.OutQuint);
+                    videoLoadingFailedReloadBtn.BackgroundColour = bgColor;
+                    videoLoadingFailedRestartAppBtn.BackgroundColour = bgColor.Lighten(0.5f);
+
                     prevVideoButton.AccentColor = accentColor;
                     prevVideoButton.BackgroundColour = bgColor;
                     prevVideoButton.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);

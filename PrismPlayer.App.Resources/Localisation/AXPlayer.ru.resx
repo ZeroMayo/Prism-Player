@@ -1612,4 +1612,6 @@
   <data name="shortcut_previouschapter" xml:space="preserve"><value>Перейти к предыдущей главе</value></data>
   <data name="shortcut_nextchapter" xml:space="preserve"><value>Перейти к следующей главе</value></data>
   <data name="temporary_playback_speed" xml:space="preserve"><value>Скорость 2×</value></data>
+  <data name="load_video_failed" xml:space="preserve"><value>Не удалось загрузить видео. Повторите попытку или перезапустите Prism Player.</value></data>
+  <data name="try_again" xml:space="preserve"><value>Повторить попытку</value></data>
 </root>

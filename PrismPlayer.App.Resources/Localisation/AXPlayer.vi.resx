@@ -1612,4 +1612,6 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   <data name="shortcut_previouschapter" xml:space="preserve"><value>Chuyển đến chương trước</value></data>
   <data name="shortcut_nextchapter" xml:space="preserve"><value>Chuyển đến chương tiếp theo</value></data>
   <data name="temporary_playback_speed" xml:space="preserve"><value>Tốc độ 2×</value></data>
+  <data name="load_video_failed" xml:space="preserve"><value>Không thể tải video. Hãy thử lại hoặc khởi động lại Prism Player.</value></data>
+  <data name="try_again" xml:space="preserve"><value>Thử lại</value></data>
 </root>

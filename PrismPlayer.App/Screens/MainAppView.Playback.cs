@@ -458,6 +458,8 @@ namespace PrismPlayer.App.Screens
             srv3Contents = string.Empty;
             videoIdBox.Text = string.Empty;
 
+            Schedule(() => videoLoadingFailedPopout.Hide());
+
             if (resetPlaybackSpeedWhenLoadingAVideo.Value)
             {
                 if (playbackSpeed.Value != 1)
@@ -684,6 +686,7 @@ namespace PrismPlayer.App.Screens
                                 isVideoLoading = false;
                                 loadBtnOverlayShow.Enabled.Value = true;
                                 Schedule(() => videoLoadingProgressBase.Hide());
+                                Schedule(() => videoLoadingFailedPopout.Show());
                                 return;
                             }
 
@@ -1087,6 +1090,7 @@ namespace PrismPlayer.App.Screens
                                     {
                                         notificationOverlay.Push(new PushNotificationContainer(MaterialSymbols.Filled.MinusCircle, Color4.Red, message, AXPlayerStrings.General));
                                         //thumbnailContainer.Hide();
+                                        videoLoadingFailedPopout.Show();
                                         videoLoadingProgressBase.Hide();
                                         loadBtnOverlayShow.Enabled.Value = true;
                                     });
@@ -1123,6 +1127,7 @@ namespace PrismPlayer.App.Screens
                                         //thumbnailContainer.Hide();
                                         videoLoadingProgressBase.Hide();
                                         loadBtnOverlayShow.Enabled.Value = true;
+                                        videoLoadingFailedPopout.Show();
                                     });
 
                                     isVideoLoading = false;
@@ -1138,6 +1143,7 @@ namespace PrismPlayer.App.Screens
                                     //thumbnailContainer.Hide();
                                     videoLoadingProgressBase.Hide();
                                     loadBtnOverlayShow.Enabled.Value = true;
+                                    videoLoadingFailedPopout.Show();
                                 });
 
                                 isVideoLoading = false;
@@ -1177,6 +1183,7 @@ namespace PrismPlayer.App.Screens
                                 isVideoLoading = false;
                                 loadBtnOverlayShow.Enabled.Value = true;
                                 Schedule(() => videoLoadingProgressBase.Hide());
+                                Schedule(() => videoLoadingFailedPopout.Show());
                                 return;
                             }
 

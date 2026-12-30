@@ -124,6 +124,7 @@ namespace PrismPlayer.App.Graphics
             public static IconUsage WindowClose => new IconUsage('\ue5cd', FONT_FAMILY, OUTLINED_WEIGHT); // close
             public static IconUsage WindowMaximize => new IconUsage('\ue30c', FONT_FAMILY, OUTLINED_WEIGHT); // desktop_windows
             public static IconUsage WindowMinimize => new IconUsage('\ue931', FONT_FAMILY, OUTLINED_WEIGHT); // minimize
+            public static IconUsage CloudAlert => new IconUsage('\uf3cc', FONT_FAMILY, OUTLINED_WEIGHT); // cloud_alert
         }
     }
 }

@@ -382,6 +382,126 @@ namespace PrismPlayer.App.Screens
                                 },
                             },
                         },
+                        videoLoadingFailedPopout = new SmoothFadeInOutContainer
+                        {
+                            AutoSizeAxes = Axes.Both,
+                            Anchor = Anchor.Centre,
+                            Origin = Anchor.Centre,
+                            Masking = true,
+                            Children = new Drawable[]
+                            {
+                                new FillFlowContainer
+                                {
+                                    AutoSizeAxes = Axes.Both,
+                                    Anchor = Anchor.Centre,
+                                    Origin = Anchor.Centre,
+                                    Direction = FillDirection.Vertical,
+                                    Spacing = new Vector2(0, 4),
+                                    Children = new Drawable[]
+                                    {
+                                        new CircularContainer
+                                        {
+                                            AutoSizeAxes = Axes.Both,
+                                            Masking = true,
+                                            Anchor = Anchor.Centre,
+                                            Origin = Anchor.Centre,
+                                            Children = new Drawable[]
+                                            {
+                                                videoLoadingFailedBaseCircleBG = new Box
+                                                {
+                                                    RelativeSizeAxes = Axes.Both,
+                                                    Colour = overlayColourProvider.Background3,
+                                                    Alpha = 0.7f,
+                                                },
+                                                new Container
+                                                {
+                                                    AutoSizeAxes = Axes.Both,
+                                                    Padding = new MarginPadding(16),
+                                                    Child = videoLoadingFailedBaseCircleIcon = new SpriteIcon
+                                                    {
+                                                        Anchor = Anchor.Centre,
+                                                        Origin = Anchor.Centre,
+                                                        Size = new Vector2(36),
+                                                        Icon = MaterialSymbols.Outlined.CloudAlert,
+                                                        Colour = overlayColourProvider.Content2,
+                                                    }
+                                                }
+                                            },
+                                        },
+                                        new CircularContainer
+                                        {
+                                            AutoSizeAxes = Axes.Both,
+                                            Masking = true,
+                                            Anchor = Anchor.Centre,
+                                            Origin = Anchor.Centre,
+                                            Children = new Drawable[]
+                                            {
+                                                videoLoadingFailedBaseBG = new Box
+                                                {
+                                                    RelativeSizeAxes = Axes.Both,
+                                                    Colour = overlayColourProvider.Background3,
+                                                    Alpha = 0.7f,
+                                                },
+                                                new Container
+                                                {
+                                                    AutoSizeAxes = Axes.Both,
+                                                    Padding = new MarginPadding(8),
+                                                    Child = new ProjectYomiTextFlowContainer
+                                                    {
+                                                        AutoSizeAxes = Axes.Both,
+                                                        Anchor = Anchor.CentreLeft,
+                                                        Origin = Anchor.CentreLeft,
+                                                        Text = AXPlayerStrings.LoadVideoFailed,
+                                                    }
+                                                }
+                                            },
+                                        },
+                                        new FillFlowContainer
+                                        {
+                                            Origin = Anchor.Centre,
+                                            Anchor = Anchor.Centre,
+                                            RelativeSizeAxes = Axes.X,
+                                            AutoSizeAxes = Axes.Y,
+                                            Direction = FillDirection.Horizontal,
+                                            Children = new Drawable[]
+                                            {
+                                                videoLoadingFailedReloadBtn = new RoundedButton
+                                                {
+                                                    BackgroundColour = overlayColourProvider.Background5,
+                                                    Origin = Anchor.Centre,
+                                                    Anchor = Anchor.Centre,
+                                                    Enabled = { Value = true },
+                                                    Text = AXPlayerStrings.TryAgain,
+                                                    Size = new Vector2(200, 40),
+                                                    Margin = new MarginPadding() { Top = 4, Horizontal = 4 },
+                                                    Action = () =>
+                                                    {
+                                                        SetVideoSource(videoUrl);
+                                                    }
+                                                },
+                                                videoLoadingFailedRestartAppBtn = new RoundedButton
+                                                {
+                                                    BackgroundColour = overlayColourProvider.Background5.Lighten(0.5f),
+                                                    Origin = Anchor.Centre,
+                                                    Anchor = Anchor.Centre,
+                                                    Enabled = { Value = true },
+                                                    Text = AXPlayerStrings.RestartNow,
+                                                    Size = new Vector2(200, 40),
+                                                    Margin = new MarginPadding() { Top = 4, Horizontal = 4 },
+                                                    Action = () =>
+                                                    {
+                                                        if (game?.RestartAppWhenExited() == true)
+                                                        {
+                                                            game.AttemptExit();
+                                                        }
+                                                    }
+                                                },
+                                            }
+                                        }
+                                    }
+                                },
+                            },
+                        },
                         uiGradientContainer = new DrawSizePreservingFillContainer
                         {
                             RelativeSizeAxes = Axes.Both,
@@ -3879,6 +3999,7 @@ namespace PrismPlayer.App.Screens
 
             videoLoadingProgressBase.Hide();
             videoLoadingProgressSpinner.Show();
+            videoLoadingFailedPopout.Hide();
 
             if (!RuntimeInfo.IsDesktop)
                 keyboardShortcutsOpenButton.Hide();

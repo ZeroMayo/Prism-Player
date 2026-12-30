@@ -1612,4 +1612,6 @@
   <data name="shortcut_previouschapter" xml:space="preserve"><value>跳转到上一章节</value></data>
   <data name="shortcut_nextchapter" xml:space="preserve"><value>跳转到下一章节</value></data>
   <data name="temporary_playback_speed" xml:space="preserve"><value>2倍速</value></data>
+  <data name="load_video_failed" xml:space="preserve"><value>无法加载视频。请重试或重新启动 Prism Player。</value></data>
+  <data name="try_again" xml:space="preserve"><value>重试</value></data>
 </root>

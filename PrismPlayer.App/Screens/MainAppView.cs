@@ -63,6 +63,11 @@ namespace PrismPlayer.App.Screens
         private IdleTracker idleTracker;
         private Container uiContainer;
         private DrawSizePreservingFillContainer uiGradientContainer;
+
+        private Box videoLoadingFailedBaseBG, videoLoadingFailedBaseCircleBG;
+        private SpriteIcon videoLoadingFailedBaseCircleIcon;
+        private RoundedButton videoLoadingFailedReloadBtn, videoLoadingFailedRestartAppBtn;
+
         private SettingsContainer settingsContainer;
         private OverlayContainer loadVideoContainer, videoDescriptionContainer, commentsContainer, searchContainer, reportAbuseOverlay, loadPlaylistContainer, unsubscribeDialog, addPlaylistOverlay, videoSaveLocationOverlay, myChannelDialog, editPlaylistOverlay, downloadReadyContainer, downloadOverlay, downloadCompletedOverlay;
         private SideOverlayContainer playlistOverlay, audioEffectsOverlay, menuOverlay, myPlaylistsOverlay, watchHistoryOverlay, exitOptions;
@@ -135,7 +140,7 @@ namespace PrismPlayer.App.Screens
         [Resolved]
         private IVoiceSearchService voiceSearchService { get; set; } = null!;
 
-        private SmoothFadeInOutContainer videoLoadingProgressBase, muteStateOverlay;
+        private SmoothFadeInOutContainer videoLoadingProgressBase, muteStateOverlay, videoLoadingFailedPopout;
         private AXPlayerLoadingSpinner videoLoadingProgressSpinner;
         private Box videoLoadingProgressBaseBG;
 

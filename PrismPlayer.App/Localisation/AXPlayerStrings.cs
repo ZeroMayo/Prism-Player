@@ -2491,6 +2491,16 @@ namespace PrismPlayer.App.Localisation
         public static LocalisableString EnableAdvancedBlurs => new TranslatableString(getKey(@"enable_advanced_blurs"), @"Enable advanced blurs");
 
         /// <summary>
+        /// "Failed to load the video. Try again or restart Prism Player."
+        /// </summary>
+        public static LocalisableString LoadVideoFailed => new TranslatableString(getKey(@"load_video_failed"), @"Failed to load the video. Try again or restart Prism Player.");
+
+        /// <summary>
+        /// "Try again"
+        /// </summary>
+        public static LocalisableString TryAgain => new TranslatableString(getKey(@"try_again"), @"Try again");
+
+        /// <summary>
         /// Gets the localized description for a global keyboard shortcut.
         /// </summary>
         public static LocalisableString ShortcutDescription(GlobalAction action) => new TranslatableString(
