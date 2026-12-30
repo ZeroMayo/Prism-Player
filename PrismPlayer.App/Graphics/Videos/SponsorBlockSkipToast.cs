@@ -54,11 +54,10 @@ namespace PrismPlayer.App.Graphics.Videos
         [BackgroundDependencyLoader]
         private void load(OverlayColourProvider overlayColourProvider)
         {
-            Child = content = new Container
+            Child = content = new CircularContainer
             {
                 AutoSizeAxes = Axes.Both,
                 Masking = true,
-                CornerRadius = 10,
                 Children = new Drawable[]
                 {
                     new Box
