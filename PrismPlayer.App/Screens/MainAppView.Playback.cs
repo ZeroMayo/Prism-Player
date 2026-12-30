@@ -1157,7 +1157,7 @@ namespace PrismPlayer.App.Screens
                             spinnerShow = Scheduler.AddDelayed(addVideoToScreen, 0);
 
                             spinnerShow = Scheduler.AddDelayed(() => playVideo(), 0);
-                            //Schedule(() => thumbnailContainer.Hide());
+                            Schedule(() => thumbnailContainer.Hide());
                             isVideoLoading = false;
                             loadBtnOverlayShow.Enabled.Value = true;
                         }
@@ -1510,7 +1510,7 @@ namespace PrismPlayer.App.Screens
                             spinnerShow = Scheduler.AddDelayed(addVideoToScreen, 0);
 
                             spinnerShow = Scheduler.AddDelayed(() => playVideo(), 0);
-                            //Schedule(() => thumbnailContainer.Hide());
+                            Schedule(() => thumbnailContainer.Hide());
                             isVideoLoading = false;
                             loadBtnOverlayShow.Enabled.Value = true;
                         }
