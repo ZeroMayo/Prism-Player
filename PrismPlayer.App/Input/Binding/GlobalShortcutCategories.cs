@@ -50,6 +50,7 @@ namespace PrismPlayer.App.Input.Binding
                 GlobalAction.ToggleFPSDisplay,
                 GlobalAction.ToggleControlsPinState,
                 GlobalAction.CycleProfileShape,
+                GlobalAction.ToggleFullscreen,
             }),
             (GlobalShortcutCategory.Playback, new[]
             {

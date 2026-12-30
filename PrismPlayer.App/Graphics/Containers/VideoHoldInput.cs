@@ -21,8 +21,10 @@ namespace PrismPlayer.App.Graphics.Containers
         public Func<bool>? Released { get; set; }
         public Action? Clicked { get; set; }
         public Action<bool>? DoubleTapped { get; set; }
+        public Action? DesktopDoubleTapped { get; set; }
         public Func<Vector2, bool>? IsInputBlockedAt { get; set; }
-        public bool EnableDoubleTap { get; init; } = !RuntimeInfo.IsDesktop;
+        public bool EnableDoubleTap { get; init; } = true;
+        public bool IsDesktop { get; init; } = RuntimeInfo.IsDesktop;
 
         private bool pressed;
         private bool shortPress;
@@ -105,6 +107,13 @@ namespace PrismPlayer.App.Graphics.Containers
 
             pendingClick?.Cancel();
             pendingClick = null;
+            if (IsDesktop)
+            {
+                DesktopDoubleTapped?.Invoke();
+                shortPress = false;
+                return true;
+            }
+
             bool? forward = GetSeekDirection(ToLocalSpace(e.ScreenSpaceMousePosition).X, DrawWidth);
             if (forward.HasValue)
                 DoubleTapped?.Invoke(forward.Value);

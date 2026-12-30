@@ -2543,6 +2543,7 @@ namespace PrismPlayer.App.Localisation
                 GlobalAction.AddPlaylistKey => "Create a playlist",
                 GlobalAction.SaveVideoToPlaylist => "Save the video to a playlist",
                 GlobalAction.ToggleRepeatVideo => "Toggle video repeat",
+                GlobalAction.ToggleFullscreen => "Toggle fullscreen",
                 GlobalAction.OpenMenu => "Open the menu",
                 GlobalAction.ResetPlaybackSpeed => "Reset playback speed to 1x",
                 GlobalAction.QuitApp => "Quit the application",

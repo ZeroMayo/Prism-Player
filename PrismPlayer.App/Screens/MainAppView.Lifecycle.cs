@@ -534,6 +534,10 @@ namespace PrismPlayer.App.Screens
 
             switch (e.Action)
             {
+                case GlobalAction.ToggleFullscreen:
+                    toggleVideoFullscreen();
+                    return true;
+
                 case GlobalAction.ToggleMute:
                     return volume.Adjust(e.Action);
 

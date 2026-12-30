@@ -22,6 +22,7 @@ namespace PrismPlayer.App.Tests.Visual.Input
         private int presses;
         private int clicks;
         private int doubleTaps;
+        private int desktopDoubleTaps;
         private bool? seekForward;
 
         [SetUpSteps]
@@ -31,7 +32,7 @@ namespace PrismPlayer.App.Tests.Visual.Input
             {
                 enabled = true;
                 shortPress = true;
-                presses = clicks = doubleTaps = 0;
+                presses = clicks = doubleTaps = desktopDoubleTaps = 0;
                 seekForward = null;
                 Child = input = new TestableVideoHoldInput
                 {
@@ -43,6 +44,8 @@ namespace PrismPlayer.App.Tests.Visual.Input
                     Released = () => shortPress,
                     Clicked = () => clicks++,
                     EnableDoubleTap = true,
+                    IsDesktop = false,
+                    DesktopDoubleTapped = () => desktopDoubleTaps++,
                     DoubleTapped = forward =>
                     {
                         doubleTaps++;
@@ -91,6 +94,35 @@ namespace PrismPlayer.App.Tests.Visual.Input
             });
             AddWaitStep("wait for double tap window", 30);
             AddAssert("only forward seek invoked", () => doubleTaps == 1 && seekForward == true && clicks == 0);
+        }
+
+        [Test]
+        public void TestDesktopDoubleClickUsesFullscreenAction()
+        {
+            AddStep("create desktop surface", () =>
+            {
+                Child = input = new TestableVideoHoldInput
+                {
+                    Anchor = Anchor.Centre,
+                    Origin = Anchor.Centre,
+                    Size = new Vector2(320, 180),
+                    IsDesktop = true,
+                    CanInteract = () => enabled,
+                    Pressed = () => presses++,
+                    Released = () => shortPress,
+                    Clicked = () => clicks++,
+                    DesktopDoubleTapped = () => desktopDoubleTaps++,
+                    DoubleTapped = _ => doubleTaps++,
+                    Child = new Box { RelativeSizeAxes = Axes.Both },
+                };
+            });
+            AddStep("double click right side", () =>
+            {
+                input.SimulatePress();
+                input.SimulateDoubleTap();
+            });
+            AddWaitStep("wait for double click window", 30);
+            AddAssert("fullscreen action only", () => desktopDoubleTaps == 1 && doubleTaps == 0 && clicks == 0);
         }
 
         private partial class TestableVideoHoldInput : VideoHoldInput

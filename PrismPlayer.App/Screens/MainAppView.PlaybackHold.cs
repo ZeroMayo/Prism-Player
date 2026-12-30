@@ -5,6 +5,8 @@
 
 using PrismPlayer.App.Graphics.Videos;
 using PrismPlayer.App.Input;
+using osu.Framework.Configuration;
+using osu.Framework;
 
 namespace PrismPlayer.App.Screens
 {
@@ -14,6 +16,7 @@ namespace PrismPlayer.App.Screens
         private YouTubeVideoPlayer holdPlayer;
         private YouTubeVideoPlayer boostedPlayer;
         private PlaybackHoldIndicator playbackHoldIndicator;
+        private WindowMode windowModeBeforeFullscreen = WindowMode.Windowed;
 
         private void configurePlaybackHold(YouTubeVideoPlayer player)
         {
@@ -22,6 +25,7 @@ namespace PrismPlayer.App.Screens
             input.Pressed = () => beginPlaybackHold(PlaybackHoldSource.Video);
             input.Released = () => endPlaybackHold(PlaybackHoldSource.Video);
             input.Clicked = togglePlaybackFromHold;
+            input.DesktopDoubleTapped = toggleVideoFullscreen;
             input.DoubleTapped = forward =>
             {
                 if (forward)
@@ -29,6 +33,20 @@ namespace PrismPlayer.App.Screens
                 else
                     player.FastRewind10Sec();
             };
+        }
+
+        private void toggleVideoFullscreen()
+        {
+            if (!RuntimeInfo.IsDesktop)
+                return;
+             
+            if (windowMode.Value == WindowMode.Fullscreen)
+                windowMode.Value = windowModeBeforeFullscreen;
+            else
+            {
+                windowModeBeforeFullscreen = windowMode.Value;
+                windowMode.Value = WindowMode.Fullscreen;
+            }
         }
 
         private bool canInteractWithVideo() =>

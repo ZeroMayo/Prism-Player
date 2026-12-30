@@ -1613,4 +1613,5 @@
   <data name="temporary_playback_speed" xml:space="preserve"><value>2× hız</value></data>
   <data name="load_video_failed" xml:space="preserve"><value>Video yüklenemedi. Tekrar deneyin veya Prism Player uygulamasını yeniden başlatın.</value></data>
   <data name="try_again" xml:space="preserve"><value>Tekrar dene</value></data>
+  <data name="shortcut_togglefullscreen" xml:space="preserve"><value>Tam ekranı aç veya kapat</value></data>
 </root>

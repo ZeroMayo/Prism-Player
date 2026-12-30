@@ -1613,4 +1613,5 @@
   <data name="temporary_playback_speed" xml:space="preserve"><value>Velocidad 2×</value></data>
   <data name="load_video_failed" xml:space="preserve"><value>No se pudo cargar el vídeo. Inténtalo de nuevo o reinicia Prism Player.</value></data>
   <data name="try_again" xml:space="preserve"><value>Intentar de nuevo</value></data>
+  <data name="shortcut_togglefullscreen" xml:space="preserve"><value>Alternar pantalla completa</value></data>
 </root>

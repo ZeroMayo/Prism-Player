@@ -117,6 +117,7 @@ namespace PrismPlayer.App.Input.Binding
             new KeyBinding(InputKey.ExtraMouseButton1, GlobalAction.Back),
 
             new KeyBinding(InputKey.Space, GlobalAction.PlayPause),
+            new KeyBinding(InputKey.F, GlobalAction.ToggleFullscreen),
             new KeyBinding(InputKey.K, GlobalAction.PlayPause),
             //new KeyBinding(InputKey.PlayPause, GlobalAction.PlayPause),
 
@@ -303,5 +304,6 @@ namespace PrismPlayer.App.Input.Binding
         SkipCurrentSponsorBlockSegment,
         PreviousChapter,
         NextChapter,
+        ToggleFullscreen,
     }
 }
