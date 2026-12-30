@@ -680,7 +680,7 @@ namespace PrismPlayer.App.Screens
                                 {
                                     notificationOverlay.Push(new PushNotificationContainer(MaterialSymbols.Filled.MinusCircle, Color4.Red, e.Message, AXPlayerStrings.General));
                                 });
-                                Schedule(() => thumbnailContainer.Hide());
+                                //Schedule(() => thumbnailContainer.Hide());
                                 isVideoLoading = false;
                                 loadBtnOverlayShow.Enabled.Value = true;
                                 Schedule(() => videoLoadingProgressBase.Hide());
@@ -1086,7 +1086,7 @@ namespace PrismPlayer.App.Screens
                                     Schedule(() =>
                                     {
                                         notificationOverlay.Push(new PushNotificationContainer(MaterialSymbols.Filled.MinusCircle, Color4.Red, message, AXPlayerStrings.General));
-                                        thumbnailContainer.Hide();
+                                        //thumbnailContainer.Hide();
                                         videoLoadingProgressBase.Hide();
                                         loadBtnOverlayShow.Enabled.Value = true;
                                     });
@@ -1120,7 +1120,7 @@ namespace PrismPlayer.App.Screens
                                     Schedule(() =>
                                     {
                                         notificationOverlay.Push(new PushNotificationContainer(MaterialSymbols.Filled.MinusCircle, Color4.Red, e.Message, AXPlayerStrings.General));
-                                        thumbnailContainer.Hide();
+                                        //thumbnailContainer.Hide();
                                         videoLoadingProgressBase.Hide();
                                         loadBtnOverlayShow.Enabled.Value = true;
                                     });
@@ -1135,7 +1135,7 @@ namespace PrismPlayer.App.Screens
                                 Logger.Log($"Audio cache is unavailable for {this.videoId}; playback cannot start.", LoggingTarget.Runtime, LogLevel.Error);
                                 Schedule(() =>
                                 {
-                                    thumbnailContainer.Hide();
+                                    //thumbnailContainer.Hide();
                                     videoLoadingProgressBase.Hide();
                                     loadBtnOverlayShow.Enabled.Value = true;
                                 });
@@ -1151,7 +1151,7 @@ namespace PrismPlayer.App.Screens
                             spinnerShow = Scheduler.AddDelayed(addVideoToScreen, 0);
 
                             spinnerShow = Scheduler.AddDelayed(() => playVideo(), 0);
-                            Schedule(() => thumbnailContainer.Hide());
+                            //Schedule(() => thumbnailContainer.Hide());
                             isVideoLoading = false;
                             loadBtnOverlayShow.Enabled.Value = true;
                         }
@@ -1173,7 +1173,7 @@ namespace PrismPlayer.App.Screens
                                 {
                                     notificationOverlay.Push(new PushNotificationContainer(MaterialSymbols.Filled.MinusCircle, Color4.Red, e.Message, AXPlayerStrings.General));
                                 });
-                                Schedule(() => thumbnailContainer.Hide());
+                                //Schedule(() => thumbnailContainer.Hide());
                                 isVideoLoading = false;
                                 loadBtnOverlayShow.Enabled.Value = true;
                                 Schedule(() => videoLoadingProgressBase.Hide());
@@ -1503,7 +1503,7 @@ namespace PrismPlayer.App.Screens
                             spinnerShow = Scheduler.AddDelayed(addVideoToScreen, 0);
 
                             spinnerShow = Scheduler.AddDelayed(() => playVideo(), 0);
-                            Schedule(() => thumbnailContainer.Hide());
+                            //Schedule(() => thumbnailContainer.Hide());
                             isVideoLoading = false;
                             loadBtnOverlayShow.Enabled.Value = true;
                         }
