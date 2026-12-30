@@ -86,6 +86,8 @@ namespace PrismPlayer.App.Config
             SetDefault(AXPlayerSetting.VideoRetroTvCurvature, 0.65f, 0f, 1f, 0.01f);
             SetDefault(AXPlayerSetting.VideoRetroTvNoise, 0.35f, 0f, 1f, 0.01f);
             SetDefault(AXPlayerSetting.VideoFiftiesTvEffectEnabled, false);
+            SetDefault(AXPlayerSetting.VideoRetroGameEffectEnabled, false);
+            SetDefault(AXPlayerSetting.VideoRetroGamePixelSize, 4, 1, 12);
 
             // Kept so an existing configuration can be migrated to the enabled toggle once.
             SetDefault(AXPlayerSetting.DiscordRichPresence, DiscordRichPresenceMode.Unspecified);
@@ -443,6 +445,8 @@ namespace PrismPlayer.App.Config
         VideoRetroTvCurvature,
         VideoRetroTvNoise,
         VideoFiftiesTvEffectEnabled,
+        VideoRetroGameEffectEnabled,
+        VideoRetroGamePixelSize,
         NiconicoComments,
         NiconicoCommentsUseCaptionFont,
         NiconicoCommentsTextColour,

@@ -23,6 +23,7 @@ using PrismPlayer.App.Graphics.Shaders.New.HueShift;
 using PrismPlayer.App.Graphics.Shaders.New.Interpolation;
 using PrismPlayer.App.Graphics.Shaders.New.MotionBlur;
 using PrismPlayer.App.Graphics.Shaders.New.RetroTV;
+using PrismPlayer.App.Graphics.Shaders.New.RetroGame;
 using PrismPlayer.App.Graphics.Transitions;
 using PrismPlayer.App.Graphics.UserInterface;
 using PrismPlayer.App.Graphics.UserInterface.NiconicoComments;
@@ -200,6 +201,9 @@ namespace PrismPlayer.App.Graphics.Videos
         private VideoNewShaderContainer bloom, chromatic, grayscale, hueShift, interpolation, motionBlur, crt = null!;
         private RetroTvContainer retroTv = null!;
         private FiftiesTvContainer fiftiesTv = null!;
+        private RetroGameContainer retroGame = null!;
+        private Bindable<bool> videoRetroGameEnabled = null!;
+        private Bindable<int> videoRetroGamePixelSize = null!;
 
         private Bindable<bool> useNewSubtitlesFeature = null!;
 
@@ -329,6 +333,8 @@ namespace PrismPlayer.App.Graphics.Videos
             videoRetroTvIntensity = config.GetBindable<float>(AXPlayerSetting.VideoRetroTvIntensity);
             videoRetroTvCurvature = config.GetBindable<float>(AXPlayerSetting.VideoRetroTvCurvature);
             videoRetroTvNoise = config.GetBindable<float>(AXPlayerSetting.VideoRetroTvNoise);
+            videoRetroGameEnabled = config.GetBindable<bool>(AXPlayerSetting.VideoRetroGameEffectEnabled);
+            videoRetroGamePixelSize = config.GetBindable<int>(AXPlayerSetting.VideoRetroGamePixelSize);
             useNewSubtitlesFeature = config.GetBindable<bool>(AXPlayerSetting.UseNewSubtitlesFeature);
             sponsorBlockEnabled = config.GetBindable<bool>(AXPlayerSetting.SponsorBlockEnabled);
             sponsorBlockCategories = config.GetBindable<string>(AXPlayerSetting.SponsorBlockCategories);
@@ -433,13 +439,19 @@ namespace PrismPlayer.App.Graphics.Videos
                                                                             new DimmableContainer
                                                                             {
                                                                                 RelativeSizeAxes = Axes.Both,
-                                                                                Child = video = new Video(fileName_Video, false)
+                                                                                Child = retroGame = new RetroGameContainer
                                                                                 {
                                                                                     RelativeSizeAxes = Axes.Both,
-                                                                                    FillMode = FillMode.Fit,
                                                                                     Anchor = Anchor.Centre,
                                                                                     Origin = Anchor.Centre,
-                                                                                    Clock = framedClock,
+                                                                                    Child = video = new Video(fileName_Video, false)
+                                                                                    {
+                                                                                        RelativeSizeAxes = Axes.Both,
+                                                                                        FillMode = FillMode.Fit,
+                                                                                        Anchor = Anchor.Centre,
+                                                                                        Origin = Anchor.Centre,
+                                                                                        Clock = framedClock,
+                                                                                    },
                                                                                 }
                                                                             }
                                                                         }
@@ -727,6 +739,8 @@ namespace PrismPlayer.App.Graphics.Videos
             }, true);
 
             videoRetroTvEffectEnabled.BindValueChanged(_ => updateRetroTvStrength(), true);
+            videoRetroGameEnabled.BindValueChanged(value => retroGame.Strength = value.NewValue ? 1f : 0f, true);
+            videoRetroGamePixelSize.BindValueChanged(value => retroGame.PixelSize = value.NewValue, true);
             videoFiftiesTvEffectEnabled.BindValueChanged(value =>
             {
                 fiftiesTv.Strength = value.NewValue ? 1f : 0f;

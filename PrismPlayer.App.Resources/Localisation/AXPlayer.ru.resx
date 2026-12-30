@@ -1615,4 +1615,10 @@
   <data name="load_video_failed" xml:space="preserve"><value>Не удалось загрузить видео. Повторите попытку или перезапустите Prism Player.</value></data>
   <data name="try_again" xml:space="preserve"><value>Повторить попытку</value></data>
   <data name="shortcut_togglefullscreen" xml:space="preserve"><value>Переключить полноэкранный режим</value></data>
+  <data name="retro_game_effect" xml:space="preserve">
+    <value>Эффект ретроигры</value>
+  </data>
+  <data name="retro_game_pixel_size" xml:space="preserve">
+    <value>Размер пикселя ретроигры</value>
+  </data>
 </root>

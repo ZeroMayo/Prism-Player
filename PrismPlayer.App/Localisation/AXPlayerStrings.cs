@@ -1210,6 +1210,16 @@ namespace PrismPlayer.App.Localisation
         public static LocalisableString FiftiesTvEffect => new TranslatableString(getKey(@"fifties_tv_effect"), "50s TV effect");
 
         /// <summary>
+        /// "Retro game effect"
+        /// </summary>
+        public static LocalisableString RetroGameEffect => new TranslatableString(getKey(@"retro_game_effect"), "Retro game effect");
+
+        /// <summary>
+        /// "Retro game pixel size"
+        /// </summary>
+        public static LocalisableString RetroGamePixelSize => new TranslatableString(getKey(@"retro_game_pixel_size"), "Retro game pixel size");
+
+        /// <summary>
         /// "80s TV effect strength"
         /// </summary>
         public static LocalisableString EightiesTvIntensity => new TranslatableString(getKey(@"eighties_tv_intensity"), "80s TV effect strength");

@@ -1615,4 +1615,10 @@
   <data name="load_video_failed" xml:space="preserve"><value>无法加载视频。请重试或重新启动 Prism Player。</value></data>
   <data name="try_again" xml:space="preserve"><value>重试</value></data>
   <data name="shortcut_togglefullscreen" xml:space="preserve"><value>切换全屏</value></data>
+  <data name="retro_game_effect" xml:space="preserve">
+    <value>复古游戏效果</value>
+  </data>
+  <data name="retro_game_pixel_size" xml:space="preserve">
+    <value>复古游戏像素大小</value>
+  </data>
 </root>

@@ -1614,4 +1614,10 @@
   <data name="load_video_failed" xml:space="preserve"><value>No se pudo cargar el vídeo. Inténtalo de nuevo o reinicia Prism Player.</value></data>
   <data name="try_again" xml:space="preserve"><value>Intentar de nuevo</value></data>
   <data name="shortcut_togglefullscreen" xml:space="preserve"><value>Alternar pantalla completa</value></data>
+  <data name="retro_game_effect" xml:space="preserve">
+    <value>Efecto de videojuego retro</value>
+  </data>
+  <data name="retro_game_pixel_size" xml:space="preserve">
+    <value>Tamaño de píxel retro</value>
+  </data>
 </root>

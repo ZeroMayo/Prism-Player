@@ -1615,4 +1615,10 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   <data name="load_video_failed" xml:space="preserve"><value>Không thể tải video. Hãy thử lại hoặc khởi động lại Prism Player.</value></data>
   <data name="try_again" xml:space="preserve"><value>Thử lại</value></data>
   <data name="shortcut_togglefullscreen" xml:space="preserve"><value>Bật hoặc tắt toàn màn hình</value></data>
+  <data name="retro_game_effect" xml:space="preserve">
+    <value>Hiệu ứng trò chơi cổ điển</value>
+  </data>
+  <data name="retro_game_pixel_size" xml:space="preserve">
+    <value>Kích thước điểm ảnh cổ điển</value>
+  </data>
 </root>

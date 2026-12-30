@@ -5,15 +5,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using PrismPlayer.App.Config;
-using PrismPlayer.App.Graphics.Containers;
-using PrismPlayer.App.Graphics.Sprites;
-using PrismPlayer.App.Graphics.UserInterface;
-using PrismPlayer.App.Graphics.UserInterfaceV2;
-using PrismPlayer.App.Input.Binding;
-using PrismPlayer.App.Localisation;
-using PrismPlayer.App.Overlays;
-using PrismPlayer.App.Utils;
 using osu.Framework.Allocation;
 using osu.Framework.Bindables;
 using osu.Framework.Extensions;
@@ -25,6 +16,16 @@ using osu.Framework.Graphics.UserInterface;
 using osu.Framework.Input.Events;
 using osu.Framework.Localisation;
 using osuTK;
+using PrismPlayer.App.Config;
+using PrismPlayer.App.Graphics.Containers;
+using PrismPlayer.App.Graphics.Sprites;
+using PrismPlayer.App.Graphics.UserInterface;
+using PrismPlayer.App.Graphics.UserInterfaceV2;
+using PrismPlayer.App.Input.Binding;
+using PrismPlayer.App.Localisation;
+using PrismPlayer.App.Overlays;
+using PrismPlayer.App.Overlays.OSD;
+using PrismPlayer.App.Utils;
 
 namespace PrismPlayer.App.Graphics.UserInterfaceV3
 {
@@ -43,6 +44,9 @@ namespace PrismPlayer.App.Graphics.UserInterfaceV3
 
         [Resolved]
         private NewToastOverlay newToastOverlay { get; set; }
+
+        [Resolved]
+        private OnScreenDisplay osd { get; set; }
 
         public PlaybackSpeedContainer()
         {
@@ -80,7 +84,8 @@ namespace PrismPlayer.App.Graphics.UserInterfaceV3
                         Action = () =>
                         {
                             Current.Value = speed;
-                            newToastOverlay.ShowToast(AXPlayerStrings.PlaybackSpeed(speed));
+                            osd.Display(new SpeedChangeToast(speed));
+                            //newToastOverlay.ShowToast(AXPlayerStrings.PlaybackSpeed(speed));
                         },
                         BackgroundColour = overlayColourProvider.Background3,
                     });
@@ -105,7 +110,8 @@ namespace PrismPlayer.App.Graphics.UserInterfaceV3
                                 Action = () =>
                                 {
                                     Current.Value = speed;
-                                    newToastOverlay.ShowToast(AXPlayerStrings.PlaybackSpeed(speed));
+                                    osd.Display(new SpeedChangeToast(speed));
+                                    //newToastOverlay.ShowToast(AXPlayerStrings.PlaybackSpeed(speed));
                                 },
                                 BackgroundColour = overlayColourProvider.Background3,
                             },

@@ -1487,6 +1487,29 @@ namespace PrismPlayer.App.Overlays.Containers
                                                                 Top = 4,
                                                             }
                                                         },
+                                                        new SettingsItemV2(new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.RetroGameEffect,
+                                                            Icon = MaterialSymbols.Filled.Video,
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.VideoRetroGameEffectEnabled),
+                                                            CornerType = FormControlCornerType.Top,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
+                                                        new SettingsItemV2(new FormSliderBar<int>
+                                                        {
+                                                            Caption = AXPlayerStrings.RetroGamePixelSize,
+                                                            Icon = MaterialSymbols.Filled.SlidersH,
+                                                            Current = appConfig.GetBindable<int>(AXPlayerSetting.VideoRetroGamePixelSize),
+                                                            CornerType = FormControlCornerType.Bottom,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding { Bottom = 4 },
+                                                        },
                                                         new SettingsItemV2(eightiesTvEffectToggle = new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.EightiesTvEffect,

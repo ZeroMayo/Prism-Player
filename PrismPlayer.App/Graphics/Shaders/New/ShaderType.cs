@@ -51,5 +51,7 @@ namespace PrismPlayer.App.Graphics.Shaders.New
 
         [ShaderStrength(1, ParamName = "Motion blur", Tooltip = "How far moving content is smeared across a frame.")]
         MotionBlur,
+
+        RetroGame,
     }
 }

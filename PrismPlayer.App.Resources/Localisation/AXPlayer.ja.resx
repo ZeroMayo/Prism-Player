@@ -1614,4 +1614,10 @@
   <data name="load_video_failed" xml:space="preserve"><value>動画を読み込めませんでした。もう一度試すか、Prism Player を再起動してください。</value></data>
   <data name="try_again" xml:space="preserve"><value>もう一度試す</value></data>
   <data name="shortcut_togglefullscreen" xml:space="preserve"><value>全画面表示を切り替える</value></data>
+  <data name="retro_game_effect" xml:space="preserve">
+    <value>レトロゲーム効果</value>
+  </data>
+  <data name="retro_game_pixel_size" xml:space="preserve">
+    <value>レトロゲームのピクセルサイズ</value>
+  </data>
 </root>
