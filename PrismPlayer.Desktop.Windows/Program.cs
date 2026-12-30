@@ -2,11 +2,12 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using System;
-using PrismPlayer.App.Utils;
-using PrismPlayer.Desktop.Windows.LowLatency;
 using osu.Framework;
 using osu.Framework.Development;
 using osu.Framework.Platform;
+using PrismPlayer.App.Utils;
+using PrismPlayer.Desktop.Windows.LowLatency;
+using SDL;
 using Velopack;
 
 namespace PrismPlayer.Desktop.Windows
@@ -18,6 +19,29 @@ namespace PrismPlayer.Desktop.Windows
             string gameName = @"AXPlayer";
 
             VelopackApp.Build().Run();
+
+            if (OperatingSystem.IsWindows())
+            {
+                var windowsVersion = Environment.OSVersion.Version;
+
+                // While .NET 8 only supports Windows 10 and above, running on Windows 7/8.1 may still work. We are limited by WinRT currently, as they choose to only support 11 and higher.
+                if (WindowsVersionChecker.IsWindowsVersionOrGreater(10, 0, 22000))
+                {
+                    unsafe
+                    {
+                        // If users running in compatibility mode becomes more of a common thing, we may want to provide better guidance or even consider
+                        // disabling it ourselves.
+                        // We could also better detect compatibility mode if required:
+                        // https://stackoverflow.com/questions/10744651/how-i-can-detect-if-my-application-is-running-under-compatibility-mode#comment58183249_10744730
+                        SDL3.SDL_ShowSimpleMessageBox(SDL_MessageBoxFlags.SDL_MESSAGEBOX_ERROR,
+                            "Your operating system is too old to run Prism Player!"u8,
+                            "This version of Prism Player requires at least Windows 11 to run.\n"u8
+                            + "Please upgrade your operating system or consider using an older version of Prism Player.\n\n"u8
+                            + "If you are running a newer version of windows, please check you don't have \"Compatibility mode\" turned on for Prism Player!"u8, null);
+                        return;
+                    }
+                }
+            }
 
             // NVIDIA profiles are based on the executable name of a process.
             // Stable sets this setting to "Off", which may not be what we want, so let's force it back to the default "Auto" on startup.
