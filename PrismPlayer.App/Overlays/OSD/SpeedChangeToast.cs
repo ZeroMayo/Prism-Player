@@ -24,7 +24,7 @@ namespace PrismPlayer.App.Overlays.OSD
         public SpeedChangeToast(double newSpeed)
             : base(AXPlayerStrings.PlaybackSpeedWithoutValue, $@"{newSpeed:0.##}x")
         {
-            Add(new CircularContainer
+            Add(new BufferedContainer
             {
                 Anchor = Anchor.TopRight,
                 Origin = Anchor.TopRight,
