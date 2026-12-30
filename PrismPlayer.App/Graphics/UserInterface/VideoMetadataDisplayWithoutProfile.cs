@@ -78,15 +78,15 @@ namespace PrismPlayer.App.Graphics.UserInterface
             switch (videoMetadataDisplayAlignment)
             {
                 case VideoMetadataDisplayAlignment.Left:
-                    bgLayer2.FadeColour(ColourInfo.GradientHorizontal(colours.FGColor, colours.BGColor), 500, Easing.OutQuint);
+                    bgLayer2.FadeColour(ColourInfo.GradientHorizontal(colours.FGColor, colours.BGColor.AverageColour.SRGB.Opacity(0)), 500, Easing.OutQuint);
                     break;
 
                 case VideoMetadataDisplayAlignment.Center:
-                    bgLayer2.FadeColour(ColourInfo.GradientVertical(colours.FGColor, colours.BGColor), 500, Easing.OutQuint);
+                    bgLayer2.FadeColour(ColourInfo.GradientVertical(colours.FGColor, colours.BGColor.AverageColour.SRGB.Opacity(0)), 500, Easing.OutQuint);
                     break;
 
                 case VideoMetadataDisplayAlignment.Right:
-                    bgLayer2.FadeColour(ColourInfo.GradientHorizontal(colours.BGColor, colours.FGColor), 500, Easing.OutQuint);
+                    bgLayer2.FadeColour(ColourInfo.GradientHorizontal(colours.BGColor.AverageColour.SRGB.Opacity(0), colours.FGColor), 500, Easing.OutQuint);
                     break;
             }
             bgLayer2.FadeTo(0.2f, 500, Easing.OutQuint);
@@ -147,7 +147,7 @@ namespace PrismPlayer.App.Graphics.UserInterface
                             Origin = Anchor.CentreLeft,
                             RelativeSizeAxes = Axes.Both,
                             Size = new Vector2(0.5f, 1),
-                            Colour = ColourInfo.GradientHorizontal(overlayColourProvider.Content2, overlayColourProvider.Background5),
+                            Colour = ColourInfo.GradientHorizontal(overlayColourProvider.Content2, overlayColourProvider.Background5.Opacity(0)),
                             Alpha = 0.2f,
                         },
                         new Container {
