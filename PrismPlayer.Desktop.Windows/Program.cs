@@ -24,8 +24,9 @@ namespace PrismPlayer.Desktop.Windows
             {
                 var windowsVersion = Environment.OSVersion.Version;
 
-                // While .NET 8 only supports Windows 10 and above, running on Windows 7/8.1 may still work. We are limited by WinRT currently, as they choose to only support 11 and higher.
-                if (WindowsVersionChecker.IsWindowsVersionOrGreater(10, 0, 22000))
+                // While .NET 8 only supports Windows 10 and above, running on Windows 7/8.1 may still work. We are limited by realm currently, as they choose to only support 11 and higher.
+                // See https://www.mongodb.com/docs/realm/sdk/dotnet/compatibility/
+                if (windowsVersion.Major < 6 || (windowsVersion.Major == 10 && windowsVersion.Build <= 22000))
                 {
                     unsafe
                     {
