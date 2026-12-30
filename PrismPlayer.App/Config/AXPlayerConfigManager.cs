@@ -106,7 +106,7 @@ namespace PrismPlayer.App.Config
             SetDefault(AXPlayerSetting.AccessTokenExpiresAt, string.Empty);
             SetDefault(AXPlayerSetting.AudioQuality, AudioQuality.PreferHighQuality);
             SetDefault(AXPlayerSetting.CloseButtonAction, CloseButtonAction.HideToTrayIcon);
-            SetDefault(AXPlayerSetting.ColourScheme, OverlayColourScheme.Lime);
+            SetDefault(AXPlayerSetting.ColourScheme, OverlayColourScheme.Blue);
             SetDefault(AXPlayerSetting.DarkMode, true);
             SetDefault(AXPlayerSetting.ProfileImageShape, ProfileImageShape.Circle);
             SetDefault(AXPlayerSetting.CommentsSortCriteria, CommentsSortCriteria.Top);
