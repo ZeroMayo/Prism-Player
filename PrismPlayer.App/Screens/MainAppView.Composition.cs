@@ -281,7 +281,7 @@ namespace PrismPlayer.App.Screens
                 {
                     Anchor = Anchor.TopCentre,
                     Origin = Anchor.TopCentre,
-                    Margin = new MarginPadding { Top = 24 },
+                    Margin = new MarginPadding { Top = 64 },
                 },
                 new GlobalScrollAdjustsVolume(),
                 userInterfaceContainer = new PopoverContainer
