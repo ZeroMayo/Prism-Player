@@ -26,7 +26,7 @@ namespace PrismPlayer.Desktop.Windows
 
                 // While .NET 8 only supports Windows 10 and above, running on Windows 7/8.1 may still work. We are limited by realm currently, as they choose to only support 11 and higher.
                 // See https://www.mongodb.com/docs/realm/sdk/dotnet/compatibility/
-                if (windowsVersion.Major < 6 || (windowsVersion.Major == 10 && windowsVersion.Build <= 22000))
+                if (windowsVersion.Major < 10 || (windowsVersion.Major == 10 && windowsVersion.Build <= 22000))
                 {
                     unsafe
                     {
