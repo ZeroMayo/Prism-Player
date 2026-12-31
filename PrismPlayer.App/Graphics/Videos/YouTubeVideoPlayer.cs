@@ -433,27 +433,28 @@ namespace PrismPlayer.App.Graphics.Videos
                                                                             RelativeSizeAxes = Axes.Both,
                                                                             Children = new Drawable[]
                                                                             {
-                                                                                new Box
+                                                                                retroGame = new RetroGameContainer
                                                                                 {
                                                                                     RelativeSizeAxes = Axes.Both,
-                                                                                    Colour = Color4.Black,
-                                                                                },
-                                                                                new DimmableContainer
-                                                                                {
-                                                                                    RelativeSizeAxes = Axes.Both,
-                                                                                    Child = retroGame = new RetroGameContainer
+                                                                                    Children = new Drawable[]
                                                                                     {
-                                                                                        RelativeSizeAxes = Axes.Both,
-                                                                                        Anchor = Anchor.Centre,
-                                                                                        Origin = Anchor.Centre,
-                                                                                        Child = video = new Video(fileName_Video, false)
+                                                                                        new Box
                                                                                         {
                                                                                             RelativeSizeAxes = Axes.Both,
-                                                                                            FillMode = FillMode.Fit,
-                                                                                            Anchor = Anchor.Centre,
-                                                                                            Origin = Anchor.Centre,
-                                                                                            Clock = framedClock,
+                                                                                            Colour = Color4.Black,
                                                                                         },
+                                                                                        new DimmableContainer
+                                                                                        {
+                                                                                            RelativeSizeAxes = Axes.Both,
+                                                                                            Child = video = new Video(fileName_Video, false)
+                                                                                            {
+                                                                                                RelativeSizeAxes = Axes.Both,
+                                                                                                FillMode = FillMode.Fit,
+                                                                                                Anchor = Anchor.Centre,
+                                                                                                Origin = Anchor.Centre,
+                                                                                                Clock = framedClock,
+                                                                                            },
+                                                                                        }
                                                                                     }
                                                                                 }
                                                                             }
