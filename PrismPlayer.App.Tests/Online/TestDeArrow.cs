@@ -284,6 +284,22 @@ namespace PrismPlayer.App.Tests.Online
         }
 
         [Test]
+        public async Task TestThumbnailDoesNotRetryTheSameUrlAsTheOriginal()
+        {
+            var requested = new List<string>();
+            const string url = "https://i.ytimg/high.jpg";
+
+            byte[]? bytes = await DeArrow.GetThumbnailBytesAsync(url, url, candidate =>
+            {
+                requested.Add(candidate);
+                return Task.FromResult(Encoding.ASCII.GetBytes(@"{""error"":1}"));
+            });
+
+            Assert.That(bytes, Is.Null);
+            Assert.That(requested, Is.EqualTo(new[] { url }));
+        }
+
+        [Test]
         public async Task TestThumbnailWithoutOriginalKeepsWhatItGot()
         {
             // Without a fallback there is nothing else to load, so nothing more is requested.

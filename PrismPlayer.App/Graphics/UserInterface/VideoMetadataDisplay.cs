@@ -55,6 +55,15 @@ namespace PrismPlayer.App.Graphics.UserInterface
         private Bindable<UsernameDisplayMode> usernameDisplayMode;
         private Bindable<VideoMetadataTranslateSource> translationSource = new Bindable<VideoMetadataTranslateSource>();
 
+        public void ClearPalette()
+        {
+            Schedule(() =>
+            {
+                videoName.Colour = Color4.White;
+                desc.Colour = Color4.White.Darken(0.5f);
+            });
+        }
+
         [BackgroundDependencyLoader]
         private void load(OverlayColourProvider overlayColourProvider)
         {

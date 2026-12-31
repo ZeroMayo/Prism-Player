@@ -1647,4 +1647,7 @@
   <data name="overlay_colour_pink" xml:space="preserve">
     <value>Rosa</value>
   </data>
+  <data name="parallax" xml:space="preserve">
+    <value>Paralaje</value>
+  </data>
 </root>

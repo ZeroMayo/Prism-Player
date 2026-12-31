@@ -850,6 +850,15 @@ namespace PrismPlayer.App.Overlays.Containers
                                                         }),
                                                         new SettingsItemV2(new FormSliderBar<float>
                                                         {
+                                                            Caption = AXPlayerStrings.Parallax,
+                                                            Icon = MaterialSymbols.Filled.SlidersH,
+                                                            Current = appConfig.GetBindable<float>(AXPlayerSetting.MenuParallaxScale),
+                                                            DisplayAsPercentage = true,
+                                                            LabelFormat = v => v == 0 ? AXPlayerStrings.Disabled : FormSliderBar<float>.DefaultLabelFormat(v, true),
+                                                            CornerType = FormControlCornerType.Center,
+                                                        }),
+                                                        new SettingsItemV2(new FormSliderBar<float>
+                                                        {
                                                             Caption = AXPlayerStrings.UIScaling,
                                                             Icon = MaterialSymbols.Filled.SlidersH,
                                                             TransferValueOnCommit = true,

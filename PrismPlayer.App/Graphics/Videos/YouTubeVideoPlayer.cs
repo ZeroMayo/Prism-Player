@@ -388,70 +388,73 @@ namespace PrismPlayer.App.Graphics.Videos
 
             AddRange(new Drawable[] {
                 drawableTrack,
-                new ScalingContainerNew(ScalingMode.Video)
+                progressiveBlurContainer = new ProgressiveBlurContainer
                 {
-                    Children = new Drawable[] {
-                        fiftiesTv = new FiftiesTvContainer
+                    RelativeSizeAxes = Axes.Both,
+                    TopBlurHeight = 76,
+                    BottomBlurHeight = 76,
+                    BlurOpacity = 0f,
+                    Children = new Drawable[]
+                    {
+                        new ScalingContainerNew(ScalingMode.Video)
                         {
-                            RelativeSizeAxes = Axes.Both,
-                            Child = retroTv = new RetroTvContainer
-                            {
-                                RelativeSizeAxes = Axes.Both,
-                                Child = crt = new CrtContainer
+                            Children = new Drawable[] {
+                                fiftiesTv = new FiftiesTvContainer
                                 {
                                     RelativeSizeAxes = Axes.Both,
-                                    Child = grayscale = new GrayscaleContainer
+                                    Child = retroTv = new RetroTvContainer
                                     {
                                         RelativeSizeAxes = Axes.Both,
-                                        Child = chromatic = new ChromaticContainer
+                                        Child = crt = new CrtContainer
                                         {
                                             RelativeSizeAxes = Axes.Both,
-                                            Child = bloom = new BloomContainer
+                                            Child = grayscale = new GrayscaleContainer
                                             {
                                                 RelativeSizeAxes = Axes.Both,
-                                                Child = hueShift = new HueShiftContainer
+                                                Child = chromatic = new ChromaticContainer
                                                 {
                                                     RelativeSizeAxes = Axes.Both,
-                                                    Children = new Drawable[]
+                                                    Child = bloom = new BloomContainer
                                                     {
-                                                        interpolation = new InterpolationContainer
+                                                        RelativeSizeAxes = Axes.Both,
+                                                        Child = hueShift = new HueShiftContainer
                                                         {
                                                             RelativeSizeAxes = Axes.Both,
-                                                            Child = motionBlur = new MotionBlurContainer
+                                                            Children = new Drawable[]
                                                             {
-                                                                RelativeSizeAxes = Axes.Both,
-                                                                Child = blurContainer = new BufferedContainer
+                                                                interpolation = new InterpolationContainer
                                                                 {
                                                                     RelativeSizeAxes = Axes.Both,
-                                                                    Child = progressiveBlurContainer = new ProgressiveBlurContainer
+                                                                    Child = motionBlur = new MotionBlurContainer
                                                                     {
                                                                         RelativeSizeAxes = Axes.Both,
-                                                                        TopBlurHeight = 76,
-                                                                        BottomBlurHeight = 76,
-                                                                        BlurOpacity = 0f,
-                                                                        Children = new Drawable[]
+                                                                        Child = blurContainer = new BufferedContainer
                                                                         {
-                                                                            new Box
+                                                                            RelativeSizeAxes = Axes.Both,
+                                                                            Children = new Drawable[]
                                                                             {
-                                                                                RelativeSizeAxes = Axes.Both,
-                                                                                Colour = Color4.Black,
-                                                                            },
-                                                                            new DimmableContainer
-                                                                            {
-                                                                                RelativeSizeAxes = Axes.Both,
-                                                                                Child = retroGame = new RetroGameContainer
+                                                                                new Box
                                                                                 {
                                                                                     RelativeSizeAxes = Axes.Both,
-                                                                                    Anchor = Anchor.Centre,
-                                                                                    Origin = Anchor.Centre,
-                                                                                    Child = video = new Video(fileName_Video, false)
+                                                                                    Colour = Color4.Black,
+                                                                                },
+                                                                                new DimmableContainer
+                                                                                {
+                                                                                    RelativeSizeAxes = Axes.Both,
+                                                                                    Child = retroGame = new RetroGameContainer
                                                                                     {
                                                                                         RelativeSizeAxes = Axes.Both,
-                                                                                        FillMode = FillMode.Fit,
                                                                                         Anchor = Anchor.Centre,
                                                                                         Origin = Anchor.Centre,
-                                                                                        Clock = framedClock,
-                                                                                    },
+                                                                                        Child = video = new Video(fileName_Video, false)
+                                                                                        {
+                                                                                            RelativeSizeAxes = Axes.Both,
+                                                                                            FillMode = FillMode.Fit,
+                                                                                            Anchor = Anchor.Centre,
+                                                                                            Origin = Anchor.Centre,
+                                                                                            Clock = framedClock,
+                                                                                        },
+                                                                                    }
                                                                                 }
                                                                             }
                                                                         }
@@ -460,74 +463,74 @@ namespace PrismPlayer.App.Graphics.Videos
                                                             }
                                                         }
                                                     }
-                                                }
+                                                },
                                             }
-                                        },
+                                        }
                                     }
                                 }
                             }
-                        }
+                        },
+                        new Container
+                        {
+                            RelativeSizeAxes = Axes.Both,
+                            Padding = new MarginPadding { Bottom = 80 },
+                            Child = niconicoCommentOverlay = new NiconicoCommentOverlay
+                            {
+                                Alpha = 0,
+                            },
+                        },
+                        closedCaption = new ClosedCaptionContainer(this, closedCaptionTrack, srv3Contents, useNewSubtitlesFeature),
+                        keyBindingAnimations = new KeyBindingAnimations()
+                        {
+                            RelativeSizeAxes = Axes.Both,
+                        },
+                        HoldInput,
+                        liveChatOverlayContainer = new Container
+                        {
+                            Anchor = Anchor.BottomRight,
+                            Origin = Anchor.BottomRight,
+                            Size = new Vector2(320, 300),
+                            Alpha = 0,
+                            Margin = new MarginPadding
+                            {
+                                Right = 16,
+                                Bottom = 96,
+                            },
+                            Child = liveChatOverlay = new LiveChatReplayOverlay(true)
+                            {
+                                CloseAction = () => LiveChatOverlayVisible.Value = false,
+                            },
+                        },
+                        liveChatToggleButton = new IconButton
+                        {
+                            Anchor = Anchor.BottomRight,
+                            Origin = Anchor.BottomRight,
+                            Size = new Vector2(40),
+                            Margin = new MarginPadding
+                            {
+                                Right = 16,
+                                Bottom = 96,
+                            },
+                            Icon = MaterialSymbols.Filled.CommentAlt,
+                            IconScale = new Vector2(0.85f),
+                            BackgroundColour = overlayColourProvider.Background5.Opacity(0.85f),
+                            TooltipText = AXPlayerStrings.LiveChatReplay("0"),
+                            Action = ToggleLiveChatOverlay,
+                        },
+                        sponsorBlockToast = new SponsorBlockSkipToast(undoSponsorBlockSkip, () => SkipCurrentSponsorBlockSegment())
+                        {
+                            Anchor = Anchor.TopLeft,
+                            Origin = Anchor.TopLeft,
+                            Margin = new MarginPadding
+                            {
+                                Left = 16,
+                                Top = 16,
+                            },
+                            AlwaysPresent = true,
+                        },
+                        sharedElementTransitionLayer = new SharedElementTransitionLayer(),
                     }
-                },
-                new Container
-                {
-                    RelativeSizeAxes = Axes.Both,
-                    Padding = new MarginPadding { Bottom = 80 },
-                    Child = niconicoCommentOverlay = new NiconicoCommentOverlay
-                    {
-                        Alpha = 0,
-                    },
-                },
-                closedCaption = new ClosedCaptionContainer(this, closedCaptionTrack, srv3Contents, useNewSubtitlesFeature),
-                keyBindingAnimations = new KeyBindingAnimations()
-                {
-                    RelativeSizeAxes = Axes.Both,
-                },
-                HoldInput,
-                liveChatOverlayContainer = new Container
-                {
-                    Anchor = Anchor.BottomRight,
-                    Origin = Anchor.BottomRight,
-                    Size = new Vector2(320, 300),
-                    Alpha = 0,
-                    Margin = new MarginPadding
-                    {
-                        Right = 16,
-                        Bottom = 96,
-                    },
-                    Child = liveChatOverlay = new LiveChatReplayOverlay(true)
-                    {
-                        CloseAction = () => LiveChatOverlayVisible.Value = false,
-                    },
-                },
-                liveChatToggleButton = new IconButton
-                {
-                    Anchor = Anchor.BottomRight,
-                    Origin = Anchor.BottomRight,
-                    Size = new Vector2(40),
-                    Margin = new MarginPadding
-                    {
-                        Right = 16,
-                        Bottom = 96,
-                    },
-                    Icon = MaterialSymbols.Filled.CommentAlt,
-                    IconScale = new Vector2(0.85f),
-                    BackgroundColour = overlayColourProvider.Background5.Opacity(0.85f),
-                    TooltipText = AXPlayerStrings.LiveChatReplay("0"),
-                    Action = ToggleLiveChatOverlay,
-                },
-                sponsorBlockToast = new SponsorBlockSkipToast(undoSponsorBlockSkip, () => SkipCurrentSponsorBlockSegment())
-                {
-                    Anchor = Anchor.TopLeft,
-                    Origin = Anchor.TopLeft,
-                    Margin = new MarginPadding
-                    {
-                        Left = 16,
-                        Top = 16,
-                    },
-                    AlwaysPresent = true,
-                },
-                sharedElementTransitionLayer = new SharedElementTransitionLayer(),
+                }
             });
 
             // Buttons can handle the click without consuming mouse-down. Keep the video surface

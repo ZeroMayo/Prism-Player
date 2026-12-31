@@ -1647,4 +1647,7 @@
   <data name="overlay_colour_pink" xml:space="preserve">
     <value>분홍</value>
   </data>
+  <data name="parallax" xml:space="preserve">
+    <value>시차 효과</value>
+  </data>
 </root>

@@ -215,8 +215,8 @@ namespace PrismPlayer.App.Screens
                             likeButtonBackgroundSelected.FadeOut(250, Easing.OutQuint);
                             dislikeButton.TransformTo(nameof(CornerRadius), new CornersInfo(PrismPlayerApp.UI_CORNER_RADIUS / 3f, PrismPlayerApp.UI_CORNER_RADIUS / 3f, 16, 16), 250, Easing.OutQuint);
                             likeButton.TransformTo(nameof(CornerRadius), new CornersInfo(16, 16, PrismPlayerApp.UI_CORNER_RADIUS / 3f, PrismPlayerApp.UI_CORNER_RADIUS / 3f), 250, Easing.OutQuint);
-                            likeButtonForeground.FadeColour(overlayColourProvider1.Content2, 250, Easing.OutQuint);
-                            dislikeButtonForeground.FadeColour(overlayColourProvider1.Content2, 250, Easing.OutQuint);
+                            likeButtonForeground.FadeColour(accentColor, 250, Easing.OutQuint);
+                            dislikeButtonForeground.FadeColour(accentColor, 250, Easing.OutQuint);
                             quickLikeButton.SetEnabledValueLeftSide(false);
                             quickLikeButton.IconObject.FadeColour(accentColor, 250, Easing.OutQuint);
                             quickDislikeButton.SetEnabledValueRightSide(false);
@@ -305,8 +305,8 @@ namespace PrismPlayer.App.Screens
                             likeButtonBackgroundSelected.FadeIn(250, Easing.OutQuint);
                             dislikeButton.TransformTo(nameof(CornerRadius), new CornersInfo(PrismPlayerApp.UI_CORNER_RADIUS / 3f, PrismPlayerApp.UI_CORNER_RADIUS / 3f, 16, 16), 250, Easing.OutQuint);
                             likeButton.TransformTo(nameof(CornerRadius), new CornersInfo(16f), 250, Easing.OutQuint);
-                            likeButtonForeground.FadeColour(overlayColourProvider1.Background4, 250, Easing.OutQuint);
-                            dislikeButtonForeground.FadeColour(overlayColourProvider1.Content2, 250, Easing.OutQuint);
+                            likeButtonForeground.FadeColour(bgColor, 250, Easing.OutQuint);
+                            dislikeButtonForeground.FadeColour(accentColor, 250, Easing.OutQuint);
                             quickLikeButton.SetEnabledValueLeftSide(true);
                             quickLikeButton.IconObject.FadeColour(bgColor, 250, Easing.OutQuint);
                             quickDislikeButton.SetEnabledValueRightSide(false);
@@ -395,8 +395,8 @@ namespace PrismPlayer.App.Screens
                             likeButtonBackgroundSelected.FadeOut(250, Easing.OutQuint);
                             dislikeButton.TransformTo(nameof(CornerRadius), new CornersInfo(16f), 250, Easing.OutQuint);
                             likeButton.TransformTo(nameof(CornerRadius), new CornersInfo(16, 16, PrismPlayerApp.UI_CORNER_RADIUS / 3f, PrismPlayerApp.UI_CORNER_RADIUS / 3f), 250, Easing.OutQuint);
-                            likeButtonForeground.FadeColour(overlayColourProvider1.Content2, 250, Easing.OutQuint);
-                            dislikeButtonForeground.FadeColour(overlayColourProvider1.Background4, 250, Easing.OutQuint);
+                            likeButtonForeground.FadeColour(accentColor, 250, Easing.OutQuint);
+                            dislikeButtonForeground.FadeColour(bgColor, 250, Easing.OutQuint);
                             quickLikeButton.SetEnabledValueLeftSide(false);
                             quickLikeButton.IconObject.FadeColour(accentColor, 250, Easing.OutQuint);
                             quickDislikeButton.SetEnabledValueRightSide(true);
@@ -590,165 +590,192 @@ namespace PrismPlayer.App.Screens
             });
         }
 
-        public void GetPalette(Google.Apis.YouTube.v3.Data.Video video)
+        public async Task GetPalette(Google.Apis.YouTube.v3.Data.Video video)
         {
-            Task.Run(async () =>
+            try
             {
+                const string key_suffix = "-social";
+                string thumbnailUrl = video.Snippet?.Thumbnails?.High?.Url;
+                string originalThumbnailUrl = api.GetOriginalThumbnailUrl(video.Id);
+
+                // DeArrow frames are generated on demand. Use YouTube's thumbnail if the frame is unavailable.
+                byte[] imageBytes = await DeArrow.GetThumbnailBytesAsync(thumbnailUrl, originalThumbnailUrl,
+                    url => api.IsCommunityThumbnail(url)
+                        ? MediaThumbnailCache.DownloadThumbnailAsync(MediaCacheKind.VideoThumbnail, url)
+                        : MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.VideoThumbnail, $"{video.Id}{key_suffix}", url));
+
+                if (imageBytes == null)
+                    throw new InvalidOperationException("Neither the DeArrow nor the original thumbnail could be loaded.");
+
+                using SixLabors.ImageSharp.Image<SixLabors.ImageSharp.PixelFormats.Rgba32> bitmap = SixLabors.ImageSharp.Image.Load<SixLabors.ImageSharp.PixelFormats.Rgba32>(imageBytes);
+
+                IBitmapHelper bitmapHelper = new BitmapHelper(bitmap);
+                PaletteBuilder paletteBuilder = new PaletteBuilder();
+                Palette palette = paletteBuilder.Generate(bitmapHelper);
                 try
                 {
-                    const string key_suffix = "-social";
+                    int? rgbColor = palette.LightMutedSwatch?.Rgb;
+                    int? rgbColor2 = palette.DarkMutedSwatch?.Rgb;
 
-                    byte[] imageBytes = await MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.VideoThumbnail, $"{video.Id}{key_suffix}", video.Snippet.Thumbnails.High.Url);
-
-                    using SixLabors.ImageSharp.Image<SixLabors.ImageSharp.PixelFormats.Rgba32> bitmap = SixLabors.ImageSharp.Image.Load<SixLabors.ImageSharp.PixelFormats.Rgba32>(imageBytes);
-
-                    IBitmapHelper bitmapHelper = new BitmapHelper(bitmap);
-                    PaletteBuilder paletteBuilder = new PaletteBuilder();
-                    Palette palette = paletteBuilder.Generate(bitmapHelper);
-                    try
+                    if (rgbColor != null && rgbColor2 != null)
                     {
-                        int? rgbColor = palette.LightMutedSwatch?.Rgb;
-                        int? rgbColor2 = palette.DarkMutedSwatch?.Rgb;
-
-                        if (rgbColor != null && rgbColor2 != null)
-                        {
-                            accentColor = System.Drawing.Color.FromArgb((int)rgbColor);
-                            bgColor = System.Drawing.Color.FromArgb((int)rgbColor2);
-                            bgColor2 = System.Drawing.Color.FromArgb((int)rgbColor2);
-                        }
-                        else
-                        {
-                            accentColor = overlayColourProvider1.Content2;
-                            bgColor = overlayColourProvider1.Background3;
-                            bgColor2 = overlayColourProvider1.Content2.Darken(1);
-                        }
+                        accentColor = System.Drawing.Color.FromArgb((int)rgbColor);
+                        bgColor = System.Drawing.Color.FromArgb((int)rgbColor2);
+                        bgColor2 = System.Drawing.Color.FromArgb((int)rgbColor2);
                     }
-                    catch (Exception e)
+                    else
                     {
-                        Logger.Error(e, e.GetDescription());
+                        accentColor = overlayColourProvider1.Content2;
+                        bgColor = overlayColourProvider1.Background3;
+                        bgColor2 = overlayColourProvider1.Content2.Darken(1);
                     }
                 }
-                catch (Exception exception)
+                catch (Exception e)
                 {
-                    Logger.Error(exception, $"Failed to generate a palette for video '{video.Id}'.");
-
-                    accentColor = overlayColourProvider1.Content2;
-                    bgColor = overlayColourProvider1.Background3;
-                    bgColor2 = overlayColourProvider1.Content2.Darken(1);
+                    Logger.Error(e, e.GetDescription());
                 }
+            }
+            catch (Exception exception)
+            {
+                Logger.Error(exception, $"Failed to generate a palette for video '{video.Id}'.");
 
-                #region video controls color area
+                accentColor = overlayColourProvider1.Content2;
+                bgColor = overlayColourProvider1.Background3;
+                bgColor2 = overlayColourProvider1.Content2.Darken(1);
+            }
 
+            #region video controls color area
+
+            Schedule(() =>
+            {
                 Schedule(() =>
                 {
-                    videoMetadataDisplay.ApplyColours(new VideoMetadataDisplayWithoutProfile.VideoMetadataDisplayWithoutProfileColours
-                    {
-                        BGColor = bgColor,
-                        FGColor = accentColor,
-                        FGColor2 = accentColor,
-                    });
-
-                    seekbar.AccentColour = accentColor;
-                    seekbar.BackgroundColour = bgColor2;
-
-                    //spinner.AccentColor = accentColor;
-                    //spinner.BackgroundColour = bgColor;
-
-                    videoLoadingProgressSpinner.AccentColor = accentColor;
-                    videoLoadingProgressSpinner.BackgroundColour = bgColor;
-                    videoLoadingProgressBaseBG.FadeColour(bgColor, 500, Easing.OutQuint);
-
-                    videoLoadingFailedBaseCircleBG.FadeColour(bgColor, 500, Easing.OutQuint);
-                    videoLoadingFailedBaseCircleIcon.FadeColour(accentColor, 500, Easing.OutQuint);
-                    videoLoadingFailedBaseBG.FadeColour(bgColor, 500, Easing.OutQuint);
-                    videoLoadingFailedReloadBtn.BackgroundColour = bgColor;
-                    videoLoadingFailedRestartAppBtn.BackgroundColour = bgColor.Lighten(0.5f);
-
-                    prevVideoButton.AccentColor = accentColor;
-                    prevVideoButton.BackgroundColour = bgColor;
-                    prevVideoButton.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);
-
-                    nextVideoButton.AccentColor = accentColor;
-                    nextVideoButton.BackgroundColour = bgColor;
-                    nextVideoButton.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);
-
-                    playPause.AccentColor = accentColor;
-                    playPause.BackgroundColour = bgColor;
-
-                    if (currentVideoSource != null)
-                        playPause.IconObject.FadeColour(currentVideoSource.IsPlaying() ? bgColor : accentColor, 500, Easing.OutQuint);
-                    else
-                        playPause.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);
-
-                    speedBarBG.FadeColour(bgColor, 500, Easing.OutQuint);
-                    speedBarIcon.FadeColour(accentColor, 500, Easing.OutQuint);
-                    speedBarExpandIcon.FadeColour(accentColor, 500, Easing.OutQuint);
-                    speedBarBGGradient.Colour = ColourInfo.GradientVertical(bgColor.Darken(1f).Opacity(0f), bgColor.Darken(1f));
-
-                    speedText.FadeColour(accentColor, 500, Easing.OutQuint);
-
-                    repeatButton.IconObject.FadeColour(repeat.Value ? bgColor : accentColor, 500, Easing.OutQuint);
-                    repeatButton.AccentColor = accentColor;
-                    repeatButton.BackgroundColour = bgColor;
-
-                    quickLikeButton.IconObject.FadeColour(currentVideoLikeOrDislike == VideosResource.RateRequest.RatingEnum.Like ? bgColor : accentColor, 500, Easing.OutQuint);
-                    quickLikeButton.AccentColor = accentColor;
-                    quickLikeButton.BackgroundColour = bgColor;
-                    quickDislikeButton.IconObject.FadeColour(currentVideoLikeOrDislike == VideosResource.RateRequest.RatingEnum.Dislike ? bgColor : accentColor, 500, Easing.OutQuint);
-                    quickDislikeButton.AccentColor = accentColor;
-                    quickDislikeButton.BackgroundColour = bgColor;
-
-                    quickCommentOpenButton.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);
-                    quickCommentOpenButton.AccentColor = accentColor;
-                    quickCommentOpenButton.BackgroundColour = bgColor;
-
-                    /*
-                    quickLiveChatOpenButton.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);
-                    quickLiveChatOpenButton.AccentColor = accentColor;
-                    quickLiveChatOpenButton.BackgroundColour = bgColor;
-                    */
-
-                    videoSettingsButton.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);
-                    videoSettingsButton.AccentColor = accentColor;
-                    videoSettingsButton.BackgroundColour = bgColor;
-
-                    takeScreenshotButton.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);
-                    takeScreenshotButton.AccentColor = accentColor;
-                    takeScreenshotButton.BackgroundColour = bgColor;
-
-                    playlistButton.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);
-                    playlistButton.AccentColor = accentColor;
-                    playlistButton.BackgroundColour = bgColor;
-
-                    captionButton.IconObject.FadeColour(captionEnabled.Value ? bgColor : accentColor, 500, Easing.OutQuint);
-                    captionButton.AccentColor = accentColor;
-                    captionButton.BackgroundColour = bgColor;
-
-                    pinButton.IconObject.FadeColour(alwaysShowControl.Value ? bgColor : accentColor, 500, Easing.OutQuint);
-                    pinButton.AccentColor = accentColor;
-                    pinButton.BackgroundColour = bgColor;
-
-                    volumeBarBG.FadeColour(bgColor, 500, Easing.OutQuint);
-                    volumeIcon.FadeColour(accentColor, 500, Easing.OutQuint);
-                    volumeBarExpandIcon.FadeColour(accentColor, 500, Easing.OutQuint);
-                    volumeBarBGGradient.Colour = ColourInfo.GradientVertical(bgColor.Darken(1f).Opacity(0f), bgColor.Darken(1f));
-
-                    volumeText.FadeColour(accentColor, 500, Easing.OutQuint);
-
-                    timeBG.FadeColour(bgColor, 500, Easing.OutQuint);
-                    timeText.FadeColour(accentColor, 500, Easing.OutQuint);
-                    timeBGGradient.Colour = ColourInfo.GradientVertical(bgColor.Darken(1f).Opacity(0f), bgColor.Darken(1f));
-
-                    menuOverlayShow.BackgroundColour = bgColor;
-                    menuOverlayShow.IconColour = accentColor;
-
-                    sponsorBlockUndoButton.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);
-                    sponsorBlockUndoButton.AccentColor = accentColor;
-                    sponsorBlockUndoButton.BackgroundColour = bgColor;
+                    videoMetadataFoldingContainer_thumbnail.FadeIn();
+                    videoMetadataDisplayDetails.ClearPalette();
                 });
 
-                #endregion
+                videoMetadataDisplay.ApplyColours(new VideoMetadataDisplayWithoutProfile.VideoMetadataDisplayWithoutProfileColours
+                {
+                    BGColor = bgColor,
+                    FGColor = accentColor,
+                    FGColor2 = accentColor,
+                });
+
+                seekbar.AccentColour = accentColor;
+                seekbar.BackgroundColour = bgColor2;
+
+                //spinner.AccentColor = accentColor;
+                //spinner.BackgroundColour = bgColor;
+
+                videoLoadingProgressSpinner.AccentColor = accentColor;
+                videoLoadingProgressSpinner.BackgroundColour = bgColor;
+                videoLoadingProgressBaseBG.FadeColour(bgColor, 500, Easing.OutQuint);
+
+                videoLoadingFailedBaseCircleBG.FadeColour(bgColor, 500, Easing.OutQuint);
+                videoLoadingFailedBaseCircleIcon.FadeColour(accentColor, 500, Easing.OutQuint);
+                videoLoadingFailedBaseBG.FadeColour(bgColor, 500, Easing.OutQuint);
+                videoLoadingFailedReloadBtn.BackgroundColour = bgColor;
+                videoLoadingFailedRestartAppBtn.BackgroundColour = bgColor.Lighten(0.5f);
+
+                prevVideoButton.AccentColor = accentColor;
+                prevVideoButton.BackgroundColour = bgColor;
+                prevVideoButton.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);
+
+                nextVideoButton.AccentColor = accentColor;
+                nextVideoButton.BackgroundColour = bgColor;
+                nextVideoButton.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);
+
+                playPause.AccentColor = accentColor;
+                playPause.BackgroundColour = bgColor;
+
+                if (currentVideoSource != null)
+                    playPause.IconObject.FadeColour(currentVideoSource.IsPlaying() ? bgColor : accentColor, 500, Easing.OutQuint);
+                else
+                    playPause.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);
+
+                speedBarBG.FadeColour(bgColor, 500, Easing.OutQuint);
+                speedBarIcon.FadeColour(accentColor, 500, Easing.OutQuint);
+                speedBarExpandIcon.FadeColour(accentColor, 500, Easing.OutQuint);
+                speedBarBGGradient.Colour = ColourInfo.GradientVertical(bgColor.Darken(1f).Opacity(0f), bgColor.Darken(1f));
+
+                speedText.FadeColour(accentColor, 500, Easing.OutQuint);
+
+                repeatButton.IconObject.FadeColour(repeat.Value ? bgColor : accentColor, 500, Easing.OutQuint);
+                repeatButton.AccentColor = accentColor;
+                repeatButton.BackgroundColour = bgColor;
+
+                quickLikeButton.IconObject.FadeColour(currentVideoLikeOrDislike == VideosResource.RateRequest.RatingEnum.Like ? bgColor : accentColor, 500, Easing.OutQuint);
+                quickLikeButton.AccentColor = accentColor;
+                quickLikeButton.BackgroundColour = bgColor;
+                quickDislikeButton.IconObject.FadeColour(currentVideoLikeOrDislike == VideosResource.RateRequest.RatingEnum.Dislike ? bgColor : accentColor, 500, Easing.OutQuint);
+                quickDislikeButton.AccentColor = accentColor;
+                quickDislikeButton.BackgroundColour = bgColor;
+
+                quickCommentOpenButton.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);
+                quickCommentOpenButton.AccentColor = accentColor;
+                quickCommentOpenButton.BackgroundColour = bgColor;
+
+                /*
+                quickLiveChatOpenButton.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);
+                quickLiveChatOpenButton.AccentColor = accentColor;
+                quickLiveChatOpenButton.BackgroundColour = bgColor;
+                */
+
+                videoSettingsButton.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);
+                videoSettingsButton.AccentColor = accentColor;
+                videoSettingsButton.BackgroundColour = bgColor;
+
+                takeScreenshotButton.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);
+                takeScreenshotButton.AccentColor = accentColor;
+                takeScreenshotButton.BackgroundColour = bgColor;
+
+                playlistButton.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);
+                playlistButton.AccentColor = accentColor;
+                playlistButton.BackgroundColour = bgColor;
+
+                captionButton.IconObject.FadeColour(captionEnabled.Value ? bgColor : accentColor, 500, Easing.OutQuint);
+                captionButton.AccentColor = accentColor;
+                captionButton.BackgroundColour = bgColor;
+
+                pinButton.IconObject.FadeColour(alwaysShowControl.Value ? bgColor : accentColor, 500, Easing.OutQuint);
+                pinButton.AccentColor = accentColor;
+                pinButton.BackgroundColour = bgColor;
+
+                volumeBarBG.FadeColour(bgColor, 500, Easing.OutQuint);
+                volumeIcon.FadeColour(accentColor, 500, Easing.OutQuint);
+                volumeBarExpandIcon.FadeColour(accentColor, 500, Easing.OutQuint);
+                volumeBarBGGradient.Colour = ColourInfo.GradientVertical(bgColor.Darken(1f).Opacity(0f), bgColor.Darken(1f));
+
+                volumeText.FadeColour(accentColor, 500, Easing.OutQuint);
+
+                timeBG.FadeColour(bgColor, 500, Easing.OutQuint);
+                timeText.FadeColour(accentColor, 500, Easing.OutQuint);
+                timeBGGradient.Colour = ColourInfo.GradientVertical(bgColor.Darken(1f).Opacity(0f), bgColor.Darken(1f));
+
+                menuOverlayShow.BackgroundColour = bgColor;
+                menuOverlayShow.IconColour = accentColor;
+
+                sponsorBlockUndoButton.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);
+                sponsorBlockUndoButton.AccentColor = accentColor;
+                sponsorBlockUndoButton.BackgroundColour = bgColor;
+
+                likeButtonBackgroundSelected.FadeColour(accentColor, 500, Easing.OutQuint);
+                dislikeButtonBackgroundSelected.FadeColour(accentColor, 500, Easing.OutQuint);
+                subscribeButton.BackgroundColour = accentColor;
+                likeButtonBackground.FadeColour(bgColor, 500, Easing.OutQuint);
+                dislikeButtonBackground.FadeColour(bgColor, 500, Easing.OutQuint);
+                commentOpenButtonDetailsBG.FadeColour(bgColor, 500, Easing.OutQuint);
+                commentOpenButtonDetailsFG.FadeColour(accentColor, 500, Easing.OutQuint);
+                likeButtonBackground.FadeTo(0.7f, 500, Easing.OutQuint);
+                dislikeButtonBackground.FadeTo(0.7f, 500, Easing.OutQuint);
+                commentOpenButtonDetailsBG.FadeTo(0.7f, 500, Easing.OutQuint);
+                videoMetadataFoldingContainerBG.FadeColour(bgColor, 500, Easing.OutQuint);
+                videoMetadataFoldingContainerBG2.FadeColour(bgColor, 500, Easing.OutQuint);
+                videoDescriptionContainer_closeBtn.BackgroundColour = bgColor.Lighten(0.2f);
+                videoDescriptionContainer_closeBtn.IconColour = accentColor;
             });
+
+            #endregion
         }
 
         private Color4 accentColor;
@@ -768,13 +795,16 @@ namespace PrismPlayer.App.Screens
 
                 channelData = api.GetChannel(videoData.Snippet.ChannelId);
                 profileImage.UpdateProfileImage(videoData.Snippet.ChannelId);
-                updateRatingButtons(videoId, videoData.Statistics.LikeCount != null);
                 UpdateChannelSubscribeState(videoData.Snippet.ChannelId);
 
                 videoMetadataDisplay.UpdateVideo(videoData);
                 videoMetadataDisplayDetails.UpdateVideo(videoData);
 
-                Schedule(() => GetPalette(videoData));
+                Schedule(async () =>
+                {
+                    await GetPalette(videoData);
+                    updateRatingButtons(videoId, videoData.Statistics.LikeCount != null);
+                });
                 Schedule(() => commentOpenButton.Enabled.Value = videoData.Statistics.CommentCount != null);
 
                 if (googleOAuth2.SignedIn.Value)

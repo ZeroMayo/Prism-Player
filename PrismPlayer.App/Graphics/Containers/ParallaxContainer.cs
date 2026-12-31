@@ -1,15 +1,17 @@
 ﻿// Copyright (c) 2026 ZeroMayo <boomboxrapsody@gmail.com>. Licensed under the MIT Licence.
 // See the LICENCE file in the repository root for full licence text.
 
-#nullable enable
+#nullable disable
 
 using System;
-using osu.Framework.Graphics.Containers;
-using osu.Framework.Graphics;
-using osu.Framework.Input;
-using osuTK;
 using osu.Framework.Allocation;
+using osu.Framework.Bindables;
+using osu.Framework.Graphics;
+using osu.Framework.Graphics.Containers;
+using osu.Framework.Input;
 using osu.Framework.Utils;
+using osuTK;
+using PrismPlayer.App.Config;
 
 namespace PrismPlayer.App.Graphics.Containers
 {
@@ -20,11 +22,11 @@ namespace PrismPlayer.App.Graphics.Containers
         /// <summary>
         /// The amount of parallax movement. Negative values will reverse the direction of parallax relative to user input.
         /// </summary>
-        public float ParallaxAmount = DEFAULT_PARALLAX_AMOUNT;
+        public float ParallaxAmount { get; set; } = DEFAULT_PARALLAX_AMOUNT;
+
+        private Bindable<float> parallaxScale;
 
         private const float parallax_duration = 100;
-
-        private bool firstUpdate = true;
 
         public ParallaxContainer()
         {
@@ -38,15 +40,14 @@ namespace PrismPlayer.App.Graphics.Containers
         }
 
         private readonly Container content;
-        private InputManager? input;
+        private InputManager input;
 
         protected override Container<Drawable> Content => content;
 
         [BackgroundDependencyLoader]
-        private void load()
+        private void load(AXPlayerConfigManager config)
         {
-            content.MoveTo(Vector2.Zero, firstUpdate ? 0 : 1000, Easing.OutQuint);
-            content.Scale = new Vector2(1 + Math.Abs(ParallaxAmount));
+            parallaxScale = config.GetBindable<float>(AXPlayerSetting.MenuParallaxScale);
         }
 
         protected override void LoadComplete()
@@ -59,12 +60,17 @@ namespace PrismPlayer.App.Graphics.Containers
         {
             base.Update();
 
+            float amount = ParallaxAmount * parallaxScale.Value;
+
+            if (amount == 0 && content.Position == Vector2.Zero && content.Scale == Vector2.One)
+                return;
+
             Vector2 offset = Vector2.Zero;
+            Vector2 scale = new Vector2(1 + Math.Abs(amount));
 
-            if (input?.CurrentState.Mouse != null)
+            if (input.CurrentState.Mouse != null)
             {
-                var sizeDiv2 = DrawSize / 2;
-
+                Vector2 sizeDiv2 = DrawSize / 2;
                 Vector2 relativeAmount = ToLocalSpace(input.CurrentState.Mouse.Position) - sizeDiv2;
 
                 const float base_factor = 0.999f;
@@ -72,13 +78,18 @@ namespace PrismPlayer.App.Graphics.Containers
                 relativeAmount.X = (float)(Math.Sign(relativeAmount.X) * Interpolation.Damp(0, 1, base_factor, Math.Abs(relativeAmount.X)));
                 relativeAmount.Y = (float)(Math.Sign(relativeAmount.Y) * Interpolation.Damp(0, 1, base_factor, Math.Abs(relativeAmount.Y)));
 
-                offset = relativeAmount * sizeDiv2 * ParallaxAmount;
+                offset = relativeAmount * sizeDiv2 * amount;
             }
 
             double elapsed = Math.Clamp(Clock.ElapsedFrameTime, 0, parallax_duration);
 
-            content.Position = Interpolation.ValueAt(elapsed, content.Position, offset, 0, parallax_duration, Easing.OutQuint);
-            content.Scale = Interpolation.ValueAt(elapsed, content.Scale, new Vector2(1 + Math.Abs(ParallaxAmount)), 0, 1000, Easing.OutQuint);
+            content.Position = Precision.AlmostEquals(content.Position, offset)
+                ? offset
+                : Interpolation.ValueAt(elapsed, content.Position, offset, 0, parallax_duration, Easing.OutQuint);
+
+            content.Scale = Precision.AlmostEquals(content.Scale, scale)
+                ? scale
+                : Interpolation.ValueAt(elapsed, content.Scale, scale, 0, 1000, Easing.OutQuint);
         }
     }
 }

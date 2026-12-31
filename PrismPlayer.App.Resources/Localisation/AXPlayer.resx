@@ -1790,4 +1790,7 @@ Recommended to have On, turn Off only if experiencing issues.</value>
   <data name="overlay_colour_pink" xml:space="preserve">
     <value>Pink</value>
   </data>
+  <data name="parallax" xml:space="preserve">
+    <value>Parallax</value>
+  </data>
 </root>

@@ -1344,10 +1344,19 @@ namespace PrismPlayer.App.Screens
                                         CornerRadius = new CornersInfo(16),
                                         Children = new Drawable[]
                                         {
-                                            new Box
+                                            videoMetadataFoldingContainerBG = new Box
                                             {
                                                 RelativeSizeAxes = Axes.Both,
                                                 Colour = overlayColourProvider.Background4,
+                                            },
+                                            videoMetadataFoldingContainer_thumbnail = new ThumbnailContainerBackground
+                                            {
+                                                RelativeSizeAxes = Axes.Both,
+                                                Size = new Vector2(0.7f, 1f),
+                                                Alpha = 0,
+                                                Anchor = Anchor.CentreLeft,
+                                                Origin = Anchor.CentreLeft,
+                                                Colour = ColourInfo.GradientHorizontal(Color4.White.Opacity(0.45f), Color4.White.Opacity(0f)),
                                             },
                                             new FillFlowContainer
                                             {
@@ -1380,7 +1389,7 @@ namespace PrismPlayer.App.Screens
                                                                     AlwaysPresent = true,
                                                                 },
                                                             },
-                                                            new Box
+                                                            videoMetadataFoldingContainerBG2 = new Box
                                                             {
                                                                 Name = "masking of overlay",
                                                                 Colour = ColourInfo.GradientHorizontal(overlayColourProvider.Background4.Opacity(0), overlayColourProvider.Background4),
@@ -1423,8 +1432,8 @@ namespace PrismPlayer.App.Screens
                                                                             likeButtonBackground = new Box
                                                                             {
                                                                                 RelativeSizeAxes = Axes.Both,
-                                                                                Colour = overlayColourProvider.Background3,
-                                                                                Alpha = 1f,
+                                                                                Colour = Color4.White,
+                                                                                Alpha = 0.1f,
                                                                             },
                                                                             likeButtonBackgroundSelected = new Box
                                                                             {
@@ -1474,8 +1483,8 @@ namespace PrismPlayer.App.Screens
                                                                             dislikeButtonBackground = new Box
                                                                             {
                                                                                 RelativeSizeAxes = Axes.Both,
-                                                                                Colour = overlayColourProvider.Background3,
-                                                                                Alpha = 1f,
+                                                                                Colour = Color4.White,
+                                                                                Alpha = 0.1f,
                                                                             },
                                                                             dislikeButtonBackgroundSelected = new Box
                                                                             {
@@ -1530,20 +1539,21 @@ namespace PrismPlayer.App.Screens
                                                                     {
                                                                         RelativeSizeAxes = Axes.Both,
                                                                         CornerRadius = PrismPlayerApp.UI_CORNER_RADIUS / 1.5f,
-                                                                        Child = new Box
+                                                                        Child = commentOpenButtonDetailsBG = new Box
                                                                         {
                                                                             RelativeSizeAxes = Axes.Both,
-                                                                            Colour = overlayColourProvider.Background3,
-                                                                            Alpha = 1f,
+                                                                            Colour = Color4.White,
+                                                                            Alpha = 0.1f,
                                                                         },
                                                                     },
-                                                                    new FillFlowContainer
+                                                                    commentOpenButtonDetailsFG = new FillFlowContainer
                                                                     {
                                                                         AutoSizeAxes = Axes.X,
                                                                         RelativeSizeAxes = Axes.Y,
                                                                         Direction = FillDirection.Horizontal,
                                                                         Spacing = new Vector2(4, 0),
                                                                         Padding = new MarginPadding(8),
+                                                                        Colour = overlayColourProvider.Content2,
                                                                         Children = new Drawable[]
                                                                         {
                                                                             new SpriteIcon
@@ -1551,12 +1561,10 @@ namespace PrismPlayer.App.Screens
                                                                                 Width = 15,
                                                                                 Height = 15,
                                                                                 Icon = MaterialSymbols.Outlined.CommentAlt,
-                                                                                Colour = overlayColourProvider.Content2,
                                                                             },
                                                                             commentCount = new ProjectYomiSpriteText
                                                                             {
                                                                                 Text = "0",
-                                                                                Colour = overlayColourProvider.Content2,
                                                                             },
                                                                         }
                                                                     }
@@ -1569,7 +1577,7 @@ namespace PrismPlayer.App.Screens
                                         },
                                     },
                                 },
-                                new IconButton
+                                videoDescriptionContainer_closeBtn = new IconButton
                                 {
                                     Enabled = { Value = true },
                                     Origin = Anchor.TopRight,

@@ -1648,4 +1648,7 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   <data name="overlay_colour_pink" xml:space="preserve">
     <value>Hồng</value>
   </data>
+  <data name="parallax" xml:space="preserve">
+    <value>Hiệu ứng chiều sâu nền</value>
+  </data>
 </root>

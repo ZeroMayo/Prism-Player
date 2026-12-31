@@ -127,10 +127,22 @@ namespace PrismPlayer.App.Graphics.UserInterfaceV2
         /// </summary>
         public bool PlaySamplesOnAdjust { get; init; } = true;
 
+        private Func<T, LocalisableString> labelFormat;
+
         /// <summary>
         /// The string formatting function to use for the value label.
         /// </summary>
-        public Func<T, LocalisableString> LabelFormat { get; init; }
+        public Func<T, LocalisableString> LabelFormat
+        {
+            get => labelFormat;
+            set
+            {
+                labelFormat = value;
+
+                if (IsLoaded)
+                    updateValueDisplay();
+            }
+        }
 
         /// <summary>
         /// The string formatting function to use for the slider's tooltip text.
@@ -153,7 +165,7 @@ namespace PrismPlayer.App.Graphics.UserInterfaceV2
 
         public FormSliderBar()
         {
-            LabelFormat ??= defaultLabelFormat;
+            labelFormat ??= DefaultLabelFormat;
             TooltipFormat ??= v => LabelFormat(v);
 
             // the reason why this slider is created in constructor rather than in BDL like the rest of drawable hierarchy is as follows:
@@ -445,7 +457,9 @@ namespace PrismPlayer.App.Graphics.UserInterfaceV2
             valueLabel.Text = LabelFormat(currentNumberInstantaneous.Value);
         }
 
-        private LocalisableString defaultLabelFormat(T value) => currentNumberInstantaneous.Value.ToStandardFormattedString(ProjectYomiSliderBar<T>.MAX_DECIMAL_DIGITS, DisplayAsPercentage);
+        public LocalisableString DefaultLabelFormat(T value) => DefaultLabelFormat(value, DisplayAsPercentage);
+
+        public static LocalisableString DefaultLabelFormat(T value, bool displayAsPercentage) => value.ToStandardFormattedString(ProjectYomiSliderBar<T>.MAX_DECIMAL_DIGITS, displayAsPercentage);
 
         public partial class InnerSlider : ProjectYomiSliderBar<T>
         {

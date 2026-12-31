@@ -68,6 +68,8 @@ namespace PrismPlayer.App.Screens
         private SpriteIcon videoLoadingFailedBaseCircleIcon;
         private RoundedButton videoLoadingFailedReloadBtn, videoLoadingFailedRestartAppBtn;
 
+        private ThumbnailContainerBackground videoMetadataFoldingContainer_thumbnail;
+
         private SettingsContainer settingsContainer;
         private OverlayContainer loadVideoContainer, videoDescriptionContainer, commentsContainer, searchContainer, reportAbuseOverlay, loadPlaylistContainer, unsubscribeDialog, addPlaylistOverlay, videoSaveLocationOverlay, myChannelDialog, editPlaylistOverlay, downloadReadyContainer, downloadOverlay, downloadCompletedOverlay;
         private SideOverlayContainer playlistOverlay, audioEffectsOverlay, menuOverlay, myPlaylistsOverlay, watchHistoryOverlay, exitOptions;
@@ -91,6 +93,10 @@ namespace PrismPlayer.App.Screens
         private VideoMetadataDisplayWithoutProfile videoMetadataDisplay;
         private VideoMetadataDisplay videoMetadataDisplayDetails;
         private RoundedButtonContainer commentOpenButtonDetails, likeButton;
+
+        private Box videoMetadataFoldingContainerBG, videoMetadataFoldingContainerBG2;
+
+        private IconButton videoDescriptionContainer_closeBtn;
 
         private static readonly string[] empty_comments_samples =
         {
@@ -216,9 +222,9 @@ namespace PrismPlayer.App.Screens
 
         private BufferedContainer videoScalingContainer;
 
-        private Box likeButtonBackground, dislikeButtonBackground, likeButtonBackgroundSelected, dislikeButtonBackgroundSelected, speedBarBG, volumeBarBG, timeBG, speedBarBGGradient, volumeBarBGGradient, timeBGGradient;
+        private Box likeButtonBackground, dislikeButtonBackground, likeButtonBackgroundSelected, dislikeButtonBackgroundSelected, speedBarBG, volumeBarBG, timeBG, speedBarBGGradient, volumeBarBGGradient, timeBGGradient, commentOpenButtonDetailsBG;
 
-        private FillFlowContainer likeButtonForeground, dislikeButtonForeground;
+        private FillFlowContainer likeButtonForeground, dislikeButtonForeground, commentOpenButtonDetailsFG;
 
         private RoundedAdaptiveButtonV2 subscribeButton;
         private ProfileImage profileImage;

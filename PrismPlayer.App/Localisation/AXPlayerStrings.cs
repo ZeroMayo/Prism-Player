@@ -2556,6 +2556,11 @@ namespace PrismPlayer.App.Localisation
         public static LocalisableString TryAgain => new TranslatableString(getKey(@"try_again"), @"Try again");
 
         /// <summary>
+        /// "Parallax"
+        /// </summary>
+        public static LocalisableString Parallax => new TranslatableString(getKey(@"parallax"), @"Parallax");
+
+        /// <summary>
         /// Gets the localized description for a global keyboard shortcut.
         /// </summary>
         public static LocalisableString ShortcutDescription(GlobalAction action) => new TranslatableString(

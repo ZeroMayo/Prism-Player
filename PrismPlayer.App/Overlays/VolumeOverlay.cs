@@ -30,9 +30,11 @@ namespace PrismPlayer.App.Overlays
     {
         public Bindable<bool> IsMuted { get; } = new Bindable<bool>();
 
+        private VolumeMuteController? muteController;
+
         private const float offset = 10;
 
-        private VolumeMeter volumeMeterMusic = null!;
+        private MasterVolumeMeter volumeMeterMusic = null!;
 
         private FormVolumeSliderBarSmall<double> newVolumeSliderBar;
         private BindableDouble ActualVolume = new BindableDouble()
@@ -103,6 +105,8 @@ namespace PrismPlayer.App.Overlays
 
             ActualVolume.BindTo(audio.VolumeTrack);
             newVolumeSliderBar.Current.BindTo(ActualVolume);
+            muteController = new VolumeMuteController(ActualVolume, IsMuted);
+            volumeMeterMusic.IsMuted.BindTo(IsMuted);
         }
 
         protected override void LoadComplete()
@@ -134,12 +138,20 @@ namespace PrismPlayer.App.Overlays
                     return true;
 
                 case GlobalAction.ToggleMute:
-                    //Show();
-                    //volumeMeters.OfType<MasterVolumeMeter>().First().ToggleMute();
+                    muteController?.Toggle();
+                    Show();
                     return true;
             }
 
             return false;
+        }
+
+        protected override void Dispose(bool isDisposing)
+        {
+            if (isDisposing)
+                muteController?.Dispose();
+
+            base.Dispose(isDisposing);
         }
 
         public override void Show()

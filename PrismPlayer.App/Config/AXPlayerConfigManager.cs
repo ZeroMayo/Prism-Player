@@ -171,6 +171,8 @@ namespace PrismPlayer.App.Config
 
             //debug options
             SetDefault(AXPlayerSetting.InnertubeDumpEnabled, false);
+
+            SetDefault(AXPlayerSetting.MenuParallaxScale, 1.0f, 0.0f, 2.0f, 0.1f);
         }
 
         private readonly Storage storage;
@@ -462,5 +464,6 @@ namespace PrismPlayer.App.Config
         DeArrowTitleCasing,
         DeArrowFilmstripThumbnails,
         AdvancedBlurEnabled,
+        MenuParallaxScale,
     }
 }

@@ -16,8 +16,6 @@ namespace PrismPlayer.App.Overlays.Volume
 
         public Bindable<bool> IsMuted { get; } = new Bindable<bool>();
 
-        private readonly BindableDouble muteAdjustment = new BindableDouble();
-
         [Resolved]
         private VolumeOverlay volumeOverlay { get; set; } = null!;
 
@@ -29,14 +27,6 @@ namespace PrismPlayer.App.Overlays.Volume
         [BackgroundDependencyLoader]
         private void load(AudioManager audio)
         {
-            IsMuted.BindValueChanged(muted =>
-            {
-                if (muted.NewValue)
-                    Bindable.Value = 0;
-                else
-                    Bindable.Value = 1;
-            });
-
             Add(muteButton = new MuteButton
             {
                 Anchor = Anchor.CentreLeft,
