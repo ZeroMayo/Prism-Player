@@ -162,7 +162,8 @@ namespace PrismPlayer.App.Screens
             // interrupted download leaves behind (see CachedMediaFileWriter).
             await CachedMediaFileWriter.WriteAsync(file, target => downloadStreamAsync(stream, target, progress));
 
-            await MediaCache.StoreAsync(MediaCacheKind.AudioStream, id, file).ConfigureAwait(false);
+            string stored = await MediaCache.StoreAsync(MediaCacheKind.AudioStream, id, file).ConfigureAwait(false);
+            await StreamCacheQualityStore.StoreAsync(MediaCacheKind.AudioStreamQuality, id, stored, StreamCacheQuality.FromAudio(stream)).ConfigureAwait(false);
         }
 
         private async Task<string> downloadVideoStreamAsync(IVideoStreamInfo stream, string id, IProgress<double> progress)
@@ -172,6 +173,7 @@ namespace PrismPlayer.App.Screens
             await CachedMediaFileWriter.WriteAsync(file, target => downloadStreamAsync(stream, target, progress));
 
             string stored = await MediaCache.StoreAsync(MediaCacheKind.VideoStream, id, file).ConfigureAwait(false);
+            await StreamCacheQualityStore.StoreAsync(MediaCacheKind.VideoStreamQuality, id, stored, StreamCacheQuality.FromVideo(stream)).ConfigureAwait(false);
 
             return stored ?? file;
         }
@@ -452,7 +454,7 @@ namespace PrismPlayer.App.Screens
             await MediaCache.StoreSubtitleDirectoryAsync(this.videoId, subtitleDirectory);
         }
 
-        public void SetVideoSource(string videoId, bool clearCache = false, LoadType loadType = LoadType.Full)
+        public void SetVideoSource(string videoId, bool clearCache = false, LoadType loadType = LoadType.Full, IAudioStreamInfo selectedAudioStream = null)
         {
             cancelCustomMix();
             srv3Contents = string.Empty;
@@ -535,7 +537,7 @@ namespace PrismPlayer.App.Screens
                     if (currentVideoSource != null)
                         currentVideoSource.OnUpdateAction = null;
 
-                    pausedTime = clearCache ? currentVideoSource.VideoProgress.Value : 0;
+                    pausedTime = (clearCache || loadType != LoadType.Full) && currentVideoSource != null ? currentVideoSource.VideoProgress.Value : 0;
                     Schedule(() => currentVideoSource?.Expire());
                     commentsSort.UnbindEvents();
 
@@ -950,7 +952,13 @@ namespace PrismPlayer.App.Screens
 
                             ClosedCaptionTrack captionTrack = null;
 
-                            audioStreamInfo = settingsContainer.AudioQualitySettings.Current.Value;
+                            // An audio-only reload can be triggered by selecting a specific stream.
+                            // Full loads use the stream selected above from the preferred quality and language.
+                            if (loadType == LoadType.AudioOnly)
+                                audioStreamInfo = selectedAudioStream ?? audioStreamInfo;
+
+                            audioStreamInfo ??= selectPlaylistCacheAudioStream(streamManifest.GetAudioOnlyStreams(), audioQuality.Value,
+                                alwaysUseOriginalAudio.Value, appGlobalConfig.Get<Language>(AXPlayerSetting.AudioLanguage).ToString());
 
                             try
                             {
@@ -1023,8 +1031,10 @@ namespace PrismPlayer.App.Screens
                                 Logger.Error(e, e.GetDescription());
                             }
 
-                            // A normal load reuses the files from the previous run. Only an explicit cache
-                            // clearing (a quality change) forces the streams to be downloaded again.
+                            // Compare the streams actually supported on this platform with the quality
+                            // recorded for each cached file. Older caches without metadata are refreshed.
+                            audioStreamInfo = ensureAndroidCompatibleAudio(streamManifest.GetAudioOnlyStreams(), audioStreamInfo);
+                            videoStreamInfo = ensureAndroidCompatibleVideo(streamManifest.GetVideoOnlyStreams(), videoStreamInfo, settingsContainer.VideoQualitySettings.Current.Value);
                             string cachedAudioPath = string.Empty;
                             string cachedVideoPath = string.Empty;
 
@@ -1032,6 +1042,14 @@ namespace PrismPlayer.App.Screens
                             {
                                 MediaCache.TryGetFile(MediaCacheKind.AudioStream, this.videoId, out cachedAudioPath);
                                 MediaCache.TryGetFile(MediaCacheKind.VideoStream, this.videoId, out cachedVideoPath);
+
+                                if (loadType != LoadType.VideoOnly && audioStreamInfo != null &&
+                                    !StreamCacheQualityStore.Matches(MediaCacheKind.AudioStreamQuality, this.videoId, cachedAudioPath, StreamCacheQuality.FromAudio(audioStreamInfo)))
+                                    cachedAudioPath = string.Empty;
+
+                                if (loadType != LoadType.AudioOnly && videoStreamInfo != null &&
+                                    !StreamCacheQualityStore.Matches(MediaCacheKind.VideoStreamQuality, this.videoId, cachedVideoPath, StreamCacheQuality.FromVideo(videoStreamInfo)))
+                                    cachedVideoPath = string.Empty;
                             }
 
                             try

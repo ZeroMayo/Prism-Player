@@ -4215,7 +4215,7 @@ namespace PrismPlayer.App.Screens
                     {
                         Schedule(async () =>
                         {
-                            SetVideoSource(videoId, true, LoadType.VideoOnly);
+                            SetVideoSource(videoId, false, LoadType.VideoOnly);
                         });
                     });
                 }
@@ -4229,7 +4229,7 @@ namespace PrismPlayer.App.Screens
                     {
                         Schedule(async () =>
                         {
-                            SetVideoSource(videoId, true, LoadType.AudioOnly);
+                            SetVideoSource(videoId, false, LoadType.AudioOnly, quality.NewValue);
                         });
                     });
                 }
@@ -4307,7 +4307,7 @@ namespace PrismPlayer.App.Screens
                     {
                         Schedule(async () =>
                         {
-                            SetVideoSource(videoId, true, LoadType.AudioOnly);
+                            SetVideoSource(videoId, false, LoadType.AudioOnly);
                         });
                     });
                 }
@@ -4326,7 +4326,7 @@ namespace PrismPlayer.App.Screens
                     {
                         Schedule(async () =>
                         {
-                            SetVideoSource(videoId, true, LoadType.AudioOnly);
+                            SetVideoSource(videoId, false, LoadType.AudioOnly);
                         });
                     });
                 }

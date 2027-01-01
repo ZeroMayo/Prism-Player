@@ -30,5 +30,11 @@ namespace PrismPlayer.App.Online
 
         /// <summary>A cached live chat replay.</summary>
         LiveChatReplay,
+
+        /// <summary>Quality metadata associated with a cached audio stream.</summary>
+        AudioStreamQuality,
+
+        /// <summary>Quality metadata associated with a cached video stream.</summary>
+        VideoStreamQuality,
     }
 }
