@@ -214,7 +214,7 @@ namespace PrismPlayer.App.Graphics.UserInterface
 
         private void applyPalette(Color4 bgColor, Color4 textColor)
         {
-            bgLayer.Colour = ColourInfo.GradientHorizontal(bgColor, overlayColourProvider.Background4);
+            bgLayer.Colour = bgColor;
             videoName.Colour = textColor;
             desc.Colour = textColor;
         }
