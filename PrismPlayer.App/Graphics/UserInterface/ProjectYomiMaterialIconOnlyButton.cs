@@ -70,7 +70,6 @@ namespace PrismPlayer.App.Graphics.UserInterface
         protected Box Background;
         protected ProjectYomiTextFlowContainer SpriteText;
 
-
         public ProjectYomiMaterialIconOnlyButton(IconUsage icon, HoverSampleSet? hoverSounds = HoverSampleSet.Button)
         {
             this.icon = icon;

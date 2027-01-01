@@ -78,7 +78,6 @@ namespace PrismPlayer.App.Graphics.UserInterface
         protected Box Background;
         protected SpriteText SpriteText;
 
-
         public RoundedAdaptiveButtonV2(HoverSampleSet? hoverSounds = HoverSampleSet.Button)
         {
             Height = 40;

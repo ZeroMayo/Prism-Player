@@ -109,7 +109,6 @@ namespace PrismPlayer.App.Graphics.UserInterface
         protected Box Background;
         protected ProjectYomiTextFlowContainer SpriteText;
 
-
         public ProjectYomiMaterialButton(HoverSampleSet? hoverSounds = HoverSampleSet.Button)
         {
             Height = 40;
