@@ -5,6 +5,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Numerics;
 using System.Threading;
 using System.Threading.Tasks;
@@ -24,6 +25,7 @@ using osu.Framework.Graphics.Lines;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.UserInterface;
 using osu.Framework.Input.Events;
+using osu.Framework.Input;
 using osu.Framework.Localisation;
 using osuTK.Graphics;
 using PaletteNet;
@@ -109,6 +111,39 @@ namespace PrismPlayer.App.Graphics.UserInterface
         private bool isWavy;
         private bool isDragging;
         private bool isBarHovered;
+        private InputManager? inputManager;
+
+        /// <summary>
+        /// Shows the time at the pointer without changing the playback position.
+        /// </summary>
+        public override LocalisableString TooltipText
+        {
+            get
+            {
+                if (inputManager == null || DrawWidth <= RangePadding * 2)
+                    return string.Empty;
+
+                float x = ToLocalSpace(inputManager.CurrentState.Mouse.Position).X;
+                double position = (x - RangePadding) / (DrawWidth - RangePadding * 2);
+                return FormatHoverTime(position, MarkerLength.Value);
+            }
+            protected set => base.TooltipText = value;
+        }
+
+        internal static string FormatHoverTime(double position, double duration)
+        {
+            if (!double.IsFinite(position) || !double.IsFinite(duration) || duration <= 0)
+                return string.Empty;
+
+            long seconds = (long)Math.Floor(Math.Clamp(position, 0, 1) * Math.Min(duration, int.MaxValue));
+            long hours = seconds / 3600;
+            long minutes = seconds / 60 % 60;
+            long remainder = seconds % 60;
+
+            return duration >= 3600
+                ? string.Create(CultureInfo.InvariantCulture, $"{hours}:{minutes:00}:{remainder:00}")
+                : string.Create(CultureInfo.InvariantCulture, $"{minutes}:{remainder:00}");
+        }
         private float lastWaveWidth = float.NaN;
         private float lastRangePadding = float.NaN;
         private int paletteRequestVersion;
@@ -504,6 +539,8 @@ namespace PrismPlayer.App.Graphics.UserInterface
         protected override void LoadComplete()
         {
             base.LoadComplete();
+
+            inputManager = GetContainingInputManager();
 
             Current.BindDisabledChanged(disabled =>
             {
