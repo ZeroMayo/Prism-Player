@@ -43,9 +43,10 @@ namespace PrismPlayer.App.Graphics.UserInterface
         {
             AutoSizeAxes = Axes.Both;
 
+            CircularContainer pill;
             AddRangeInternal(new Drawable[]
             {
-                new CircularContainer
+                pill = new CircularContainer
                 {
                     AutoSizeAxes = Axes.Both,
                     Masking = true,
@@ -78,6 +79,7 @@ namespace PrismPlayer.App.Graphics.UserInterface
                     }
                 }
             });
+            AddRipple(pill);
         }
 
         protected override void LoadComplete()

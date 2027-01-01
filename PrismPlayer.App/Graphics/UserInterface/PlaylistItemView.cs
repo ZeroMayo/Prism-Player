@@ -179,6 +179,7 @@ namespace PrismPlayer.App.Graphics.UserInterface
                 }
             });
 #pragma warning restore CS8602 // null 가능 참조에 대한 역참조입니다.
+            AddRipple(base.Content);
         }
 
         public Video Data = null!;

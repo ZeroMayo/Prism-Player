@@ -58,6 +58,8 @@ namespace PrismPlayer.App.Online
         private void load(ProjectYomiColour colours)
         {
             IdleColour ??= overlayColourProvider?.Light2 ?? colours.Blue;
+            DontAddRipple = true;
+            RemoveRipple(); // we don't need ripple effects for this
         }
 
         protected override IEnumerable<Drawable> EffectTargets => Parts;

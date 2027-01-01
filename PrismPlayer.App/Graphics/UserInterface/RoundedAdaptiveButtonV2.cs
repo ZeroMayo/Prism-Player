@@ -25,6 +25,8 @@ namespace PrismPlayer.App.Graphics.UserInterface
     /// </summary>
     public partial class RoundedAdaptiveButtonV2 : Button
     {
+        private readonly RippleLayer ripple = new RippleLayer();
+
         public LocalisableString Text
         {
             get => SpriteText.Text;
@@ -76,7 +78,6 @@ namespace PrismPlayer.App.Graphics.UserInterface
         protected Box Background;
         protected SpriteText SpriteText;
 
-        private readonly Box flashLayer;
 
         public RoundedAdaptiveButtonV2(HoverSampleSet? hoverSounds = HoverSampleSet.Button)
         {
@@ -109,16 +110,10 @@ namespace PrismPlayer.App.Graphics.UserInterface
                         Depth = float.MinValue
                     },
                     SpriteText = CreateText(),
-                    flashLayer = new Box
-                    {
-                        RelativeSizeAxes = Axes.Both,
-                        Blending = BlendingParameters.Additive,
-                        Depth = float.MinValue,
-                        Colour = Color4.White.Opacity(0.5f),
-                        Alpha = 0,
-                    },
                 }
             });
+
+            Content.Add(ripple);
 
             if (hoverSounds.HasValue)
                 AddInternal(new HoverClickSounds(hoverSounds.Value) { Enabled = { BindTarget = Enabled } });
@@ -144,14 +139,6 @@ namespace PrismPlayer.App.Graphics.UserInterface
         }
 
         private Color4 dimColour => Enabled.Value ? Color4.White : Color4.Gray;
-
-        protected override bool OnClick(ClickEvent e)
-        {
-            if (Enabled.Value)
-                flashLayer.FadeOutFromOne(800, Easing.OutQuint);
-
-            return base.OnClick(e);
-        }
 
         protected virtual float HoverLayerFinalAlpha => 0.1f;
 
@@ -181,6 +168,9 @@ namespace PrismPlayer.App.Graphics.UserInterface
 
         protected override bool OnMouseDown(MouseDownEvent e)
         {
+            if (Enabled.Value)
+                ripple.Play(e);
+
             Content.ScaleTo(0.9f, 4000, Easing.OutQuint);
             return base.OnMouseDown(e);
         }

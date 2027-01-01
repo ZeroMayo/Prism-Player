@@ -24,6 +24,7 @@ namespace PrismPlayer.App.Graphics.UserInterface
         private SpriteIcon icon;
         private TruncatingSpriteText titleText;
         private Container buttonContent, buttonContentAnchor;
+        private readonly RippleLayer ripple = new RippleLayer();
 
         private Vector2 iconScale = new Vector2(1f);
         private LocalisableString text;
@@ -174,6 +175,7 @@ namespace PrismPlayer.App.Graphics.UserInterface
                                     Colour = Color4.Black,
                                     Alpha = 0,
                                 },
+                                ripple,
                             },
                         },
                     },
@@ -194,6 +196,9 @@ namespace PrismPlayer.App.Graphics.UserInterface
 
         protected override bool OnMouseDown(MouseDownEvent e)
         {
+            if (Enabled.Value && Action != null)
+                ripple.Play(e);
+
             buttonContentAnchor.ScaleTo(0.95f, 2000, Easing.OutQuint);
             return base.OnMouseDown(e);
         }

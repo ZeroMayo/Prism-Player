@@ -12,6 +12,7 @@ using osu.Framework.Graphics.Colour;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Logging;
+using osu.Framework.Input.Events;
 using osuTK.Graphics;
 using Vortice.Direct3D11;
 
@@ -53,6 +54,7 @@ namespace PrismPlayer.App.Graphics.UserInterfaceV2
 
         private readonly Box box, box2;
         private readonly Box flashLayer;
+        private readonly RippleLayer ripple = new RippleLayer();
 
         private readonly HoverSounds sounds;
 
@@ -102,7 +104,20 @@ namespace PrismPlayer.App.Graphics.UserInterfaceV2
                     //Blending = BlendingParameters.Additive,
                 },
                 sounds = new HoverSounds(),
+                ripple,
             };
+        }
+
+        protected override bool OnMouseDown(MouseDownEvent e)
+        {
+            PlayRipple(e);
+            return base.OnMouseDown(e);
+        }
+
+        public void PlayRipple(MouseDownEvent e)
+        {
+            if (VisualStyle != VisualStyle.Disabled)
+                ripple.Play(e);
         }
 
         protected override void LoadComplete()

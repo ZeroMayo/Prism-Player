@@ -54,6 +54,7 @@ namespace PrismPlayer.App.Graphics.UserInterface
         private SessionStatics sessionStatics { get; set; }
 
         private AXPlayerBackdropBlurContainer mainContent;
+        private readonly RippleLayer ripple = new RippleLayer();
 
         private Bindable<Localisation.Language> uiLanguage;
         private Bindable<UsernameDisplayMode> usernameDisplayMode;
@@ -94,6 +95,9 @@ namespace PrismPlayer.App.Graphics.UserInterface
 
         protected override bool OnMouseDown(MouseDownEvent e)
         {
+            if (ClickEvent != null)
+                ripple.Play(e);
+
             mainContent.ScaleTo(0.9f, 2000, Easing.OutQuint);
             return base.OnMouseDown(e);
         }
@@ -200,6 +204,7 @@ namespace PrismPlayer.App.Graphics.UserInterface
                     }
                 },
             };
+            mainContent.Add(ripple);
         }
 
         public string TruncateWithEllipsis(string value, int maxLength)

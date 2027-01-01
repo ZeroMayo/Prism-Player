@@ -21,6 +21,8 @@ namespace PrismPlayer.App.Graphics.UserInterface
     /// </summary>
     public partial class ProjectYomiMaterialButton : Button
     {
+        private readonly RippleLayer ripple = new RippleLayer();
+
         public LocalisableString Text
         {
             get;
@@ -107,7 +109,6 @@ namespace PrismPlayer.App.Graphics.UserInterface
         protected Box Background;
         protected ProjectYomiTextFlowContainer SpriteText;
 
-        private readonly Box flashLayer;
 
         public ProjectYomiMaterialButton(HoverSampleSet? hoverSounds = HoverSampleSet.Button)
         {
@@ -138,16 +139,10 @@ namespace PrismPlayer.App.Graphics.UserInterface
                         Blending = BlendingParameters.Additive,
                     },
                     SpriteText = CreateText(),
-                    flashLayer = new Box
-                    {
-                        RelativeSizeAxes = Axes.Both,
-                        Blending = BlendingParameters.Additive,
-                        Depth = float.MinValue,
-                        Colour = Color4.White.Opacity(0.5f),
-                        Alpha = 0,
-                    },
                 }
             });
+
+            Content.Add(ripple);
 
             if (hoverSounds.HasValue)
                 AddInternal(new HoverClickSounds(hoverSounds.Value) { Enabled = { BindTarget = Enabled } });
@@ -170,14 +165,6 @@ namespace PrismPlayer.App.Graphics.UserInterface
 
         private Color4 dimColour => Enabled.Value ? Color4.White : Color4.Gray;
 
-        protected override bool OnClick(ClickEvent e)
-        {
-            if (Enabled.Value)
-                flashLayer.FadeOutFromOne(800, Easing.OutQuint);
-
-            return base.OnClick(e);
-        }
-
         protected virtual float HoverLayerFinalAlpha => 0.2f;
 
         protected override bool OnHover(HoverEvent e)
@@ -199,6 +186,9 @@ namespace PrismPlayer.App.Graphics.UserInterface
 
         protected override bool OnMouseDown(MouseDownEvent e)
         {
+            if (Enabled.Value)
+                ripple.Play(e);
+
             Content.ScaleTo(0.97f, 4000, Easing.OutQuint);
             return base.OnMouseDown(e);
         }

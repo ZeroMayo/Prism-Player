@@ -140,6 +140,7 @@ namespace PrismPlayer.App.Graphics.UserInterfaceV2
                         button = new Button
                         {
                             Action = () => Action?.Invoke(),
+                            Pressed = e => background.PlayRipple(e),
                             Text = ButtonText,
                             Icon = ButtonIcon,
                             Anchor = Anchor.CentreRight,
@@ -224,6 +225,16 @@ namespace PrismPlayer.App.Graphics.UserInterfaceV2
 
         public partial class Button : ProjectYomiButtonV2
         {
+            internal Action<MouseDownEvent>? Pressed { get; init; }
+
+            protected override bool OnMouseDown(MouseDownEvent e)
+            {
+                if (Enabled.Value)
+                    Pressed?.Invoke(e);
+
+                return base.OnMouseDown(e);
+            }
+
             protected override float HoverLayerFinalAlpha => 0;
 
             private Color4? triangleGradientSecondColour;

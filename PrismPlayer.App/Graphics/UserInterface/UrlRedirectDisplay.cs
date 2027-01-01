@@ -65,7 +65,7 @@ namespace PrismPlayer.App.Graphics.UserInterface
 
         [Resolved]
         private AXPlayerConfigManager appConfig { get; set; } = null!;
-        protected Box Hover, bg;
+        protected Box Hover, BG;
 
         [BackgroundDependencyLoader]
         private async Task load(OverlayColourProvider overlayColourProvider)
@@ -74,15 +74,16 @@ namespace PrismPlayer.App.Graphics.UserInterface
             usernameDisplayMode = appConfig.GetBindable<UsernameDisplayMode>(AXPlayerSetting.UsernameDisplayMode);
             AutoSizeAxes = Axes.Both;
 
+            CircularContainer pill;
             AddRangeInternal(new Drawable[]
             {
-                new CircularContainer
+                pill = new CircularContainer
                 {
                     AutoSizeAxes = Axes.Both,
                     Masking = true,
                     Children = new Drawable[]
                     {
-                        bg = new Box
+                        BG = new Box
                         {
                             RelativeSizeAxes = Axes.Both,
                             Colour = overlayColourProvider.Background2,
@@ -110,6 +111,8 @@ namespace PrismPlayer.App.Graphics.UserInterface
                 }
             });
 
+            AddRipple(pill);
+
             icon = MaterialSymbols.Filled.Sync;
             displayName = "Loading...";
             refreshTextFlow();
@@ -124,15 +127,19 @@ namespace PrismPlayer.App.Graphics.UserInterface
                     string videoId = VideoId.Parse(url);
                     Google.Apis.YouTube.v3.Data.Video video = api.GetVideo(videoId);
 
-                    displayName = api.GetLocalizedVideoTitle(video);
+                    displayName = video != null ? api.GetLocalizedVideoTitle(video) : url;
                     Schedule(() => refreshTextFlow());
-                    GetPalette(video);
+
+                    if (video != null)
+                        GetPalette(video);
 
                     uiLanguage.BindValueChanged(locale =>
                     {
                         Schedule(() =>
                         {
-                            displayName = api.GetLocalizedVideoTitle(video);
+                            if (video != null)
+                                displayName = api.GetLocalizedVideoTitle(video);
+
                             refreshTextFlow();
                         });
                     });
@@ -144,9 +151,11 @@ namespace PrismPlayer.App.Graphics.UserInterface
                     string playlistId = PlaylistId.Parse(url);
                     Google.Apis.YouTube.v3.Data.Playlist playlist = api.GetPlaylistInfo(playlistId);
 
-                    displayName = playlist.Snippet.Title;
+                    displayName = playlist != null ? playlist.Snippet.Title : url;
                     Schedule(() => refreshTextFlow());
-                    GetPalette(playlist);
+
+                    if (playlist != null)
+                        GetPalette(playlist);
                 }
                 else if (!string.IsNullOrEmpty(AXPlayerDescriptionParser.GetYouTubeChannelHandle(url)))
                 {
@@ -155,15 +164,19 @@ namespace PrismPlayer.App.Graphics.UserInterface
                     string channelID = api.GetChannelIDViaHandle(AXPlayerDescriptionParser.GetYouTubeChannelHandle(url));
                     Google.Apis.YouTube.v3.Data.Channel channel = api.GetChannel(channelID);
 
-                    displayName = api.GetLocalizedChannelTitle(channel);
+                    displayName = channel != null ? api.GetLocalizedChannelTitle(channel) : AXPlayerDescriptionParser.GetYouTubeChannelHandle(url);
                     Schedule(() => refreshTextFlow());
-                    GetPalette(channel);
+
+                    if (channel != null)
+                        GetPalette(channel);
 
                     uiLanguage.BindValueChanged(locale =>
                     {
                         Schedule(() =>
                         {
-                            displayName = api.GetLocalizedChannelTitle(channel);
+                            if (channel != null)
+                                displayName = api.GetLocalizedChannelTitle(channel);
+
                             refreshTextFlow();
                         });
                     });
@@ -172,7 +185,9 @@ namespace PrismPlayer.App.Graphics.UserInterface
                     {
                         Schedule(() =>
                         {
-                            displayName = api.GetLocalizedChannelTitle(channel);
+                            if (channel != null)
+                                displayName = api.GetLocalizedChannelTitle(channel);
+
                             refreshTextFlow();
                         });
                     });
@@ -184,15 +199,19 @@ namespace PrismPlayer.App.Graphics.UserInterface
                     string channelId = url.Replace("https://www.youtube.com/channel/", string.Empty);
                     Google.Apis.YouTube.v3.Data.Channel channel = api.GetChannel(channelId);
 
-                    displayName = api.GetLocalizedChannelTitle(channel);
+                    displayName = channel != null ? api.GetLocalizedChannelTitle(channel) : url;
                     Schedule(() => refreshTextFlow());
-                    GetPalette(channel);
+
+                    if (channel != null)
+                        GetPalette(channel);
 
                     uiLanguage.BindValueChanged(locale =>
                     {
                         Schedule(() =>
                         {
-                            displayName = api.GetLocalizedChannelTitle(channel);
+                            if (channel != null)
+                                displayName = api.GetLocalizedChannelTitle(channel);
+
                             refreshTextFlow();
                         });
                     });
@@ -201,7 +220,9 @@ namespace PrismPlayer.App.Graphics.UserInterface
                     {
                         Schedule(() =>
                         {
-                            displayName = api.GetLocalizedChannelTitle(channel);
+                            if (channel != null)
+                                displayName = api.GetLocalizedChannelTitle(channel);
+
                             refreshTextFlow();
                         });
                     });
@@ -265,7 +286,7 @@ namespace PrismPlayer.App.Graphics.UserInterface
                         Color4 bgColor = Color.FromArgb((int)rgbColor);
                         Color4 textColor = Color.FromArgb((int)rgbTextColor);
 
-                        bg.Colour = ColourInfo.GradientHorizontal(bgColor, bgColor.Darken(1f));
+                        BG.Colour = ColourInfo.GradientHorizontal(bgColor, bgColor.Darken(1f));
                         textFlow.Colour = Color4.White;
                     }
                 }
@@ -301,7 +322,7 @@ namespace PrismPlayer.App.Graphics.UserInterface
                         Color4 bgColor = Color.FromArgb((int)rgbColor);
                         Color4 textColor = Color.FromArgb((int)rgbTextColor);
 
-                        bg.Colour = ColourInfo.GradientHorizontal(bgColor, bgColor.Darken(1f));
+                        BG.Colour = ColourInfo.GradientHorizontal(bgColor, bgColor.Darken(1f));
                         textFlow.Colour = Color4.White;
                     }
                 }
@@ -337,7 +358,7 @@ namespace PrismPlayer.App.Graphics.UserInterface
                         Color4 bgColor = Color.FromArgb((int)rgbColor);
                         Color4 textColor = Color.FromArgb((int)rgbTextColor);
 
-                        bg.Colour = ColourInfo.GradientHorizontal(bgColor, bgColor.Darken(1f));
+                        BG.Colour = ColourInfo.GradientHorizontal(bgColor, bgColor.Darken(1f));
                         textFlow.Colour = Color4.White;
                     }
                 }
