@@ -773,6 +773,7 @@ namespace PrismPlayer.App.Screens
                 videoMetadataFoldingContainerBG2.FadeColour(bgColor, 500, Easing.OutQuint);
                 videoDescriptionContainer_closeBtn.BackgroundColour = bgColor.Lighten(0.2f);
                 videoDescriptionContainer_closeBtn.IconColour = accentColor;
+                videoDescriptionContainer_gradient.Colour = ColourInfo.GradientVertical(bgColor, bgColor.Opacity(0f));
             });
 
             #endregion

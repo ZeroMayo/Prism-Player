@@ -1237,6 +1237,14 @@ namespace PrismPlayer.App.Screens
                                 {
                                     RelativeSizeAxes = Axes.Both,
                                 },
+                                videoDescriptionContainer_gradient = new Box
+                                {
+                                    RelativeSizeAxes = Axes.Both,
+                                    Size = new Vector2(1, 0.6f),
+                                    Colour = ColourInfo.GradientVertical(overlayColourProvider.Background5, overlayColourProvider.Background5.Opacity(0)),
+                                    Alpha = 0.5f,
+                                    Blending = BlendingParameters.Additive,
+                                },
                                 new ProjectYomiContextMenuContainer
                                 {
                                     RelativeSizeAxes = Axes.Both,
@@ -1288,8 +1296,8 @@ namespace PrismPlayer.App.Screens
                                                 Child = new Box
                                                 {
                                                     RelativeSizeAxes = Axes.Both,
-                                                    Colour = overlayColourProvider.Background4,
-                                                    Alpha = 0.7f,
+                                                    Colour = Color4.White,
+                                                    Alpha = 0.1f,
                                                 },
                                             },
                                             new FillFlowContainer
@@ -1330,6 +1338,7 @@ namespace PrismPlayer.App.Screens
                                     RelativeSizeAxes = Axes.X,
                                     Colour = ColourInfo.GradientVertical(overlayColourProvider.Background5, overlayColourProvider.Background5.Opacity(0)),
                                     Height = 96 + 24,
+                                    Alpha = 0,
                                 },
                                 new Container
                                 {

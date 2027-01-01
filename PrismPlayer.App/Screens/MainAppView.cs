@@ -150,6 +150,8 @@ namespace PrismPlayer.App.Screens
         private AXPlayerLoadingSpinner videoLoadingProgressSpinner;
         private Box videoLoadingProgressBaseBG;
 
+        private Box videoDescriptionContainer_gradient;
+
         private Bindable<float> DistortionVolume;
         private FormSliderBar<float> DistortionVolumeSlider;
         private readonly Bindable<SettingsNote.Data?> DistortionVolumeNotice = new Bindable<SettingsNote.Data?>();
