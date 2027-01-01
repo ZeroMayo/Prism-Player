@@ -23,15 +23,14 @@ namespace PrismPlayer.App.Overlays
 
         public NewToastOverlay()
         {
-            AlwaysPresent = true;
             RelativeSizeAxes = Axes.Both;
             Anchor = Anchor.Centre;
             Origin = Anchor.Centre;
 
             Add(overlayContainer = new CircularContainer
             {
-                Width = 250,
-                AutoSizeAxes = Axes.Y,
+                Height = 50,
+                AutoSizeAxes = Axes.X,
                 Origin = Anchor.BottomCentre,
                 Anchor = Anchor.BottomCentre,
                 Margin = new MarginPadding(32),
@@ -44,8 +43,8 @@ namespace PrismPlayer.App.Overlays
                     },
                     new FillFlowContainer
                     {
-                        RelativeSizeAxes = Axes.X,
-                        AutoSizeAxes = Axes.Y,
+                        RelativeSizeAxes = Axes.Y,
+                        AutoSizeAxes = Axes.X,
                         Origin = Anchor.TopCentre,
                         Anchor = Anchor.TopCentre,
                         Padding = new MarginPadding(16),
@@ -54,8 +53,8 @@ namespace PrismPlayer.App.Overlays
                         {
                             bodyText = new ProjectYomiTextFlowContainer(text => text.Font = PrismPlayerApp.DefaultFont.With(size: 18))
                             {
-                                RelativeSizeAxes = Axes.X,
-                                AutoSizeAxes = Axes.Y,
+                                RelativeSizeAxes = Axes.Y,
+                                AutoSizeAxes = Axes.X,
                                 Origin = Anchor.TopCentre,
                                 Anchor = Anchor.TopCentre,
                                 TextAnchor = Anchor.Centre,
