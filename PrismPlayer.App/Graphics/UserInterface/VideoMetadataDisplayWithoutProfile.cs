@@ -149,6 +149,7 @@ namespace PrismPlayer.App.Graphics.UserInterface
                             Size = new Vector2(0.5f, 1),
                             Colour = ColourInfo.GradientHorizontal(overlayColourProvider.Content2, overlayColourProvider.Background5.Opacity(0)),
                             Alpha = 0.2f,
+                            Blending = BlendingParameters.Additive,
                         },
                         new Container {
                             Anchor = Anchor.Centre,
