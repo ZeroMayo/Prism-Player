@@ -21,7 +21,6 @@ using osu.Framework.Extensions;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Sprites;
-using osu.Framework.Localisation;
 using osu.Framework.Platform;
 using osuTK;
 using osuTK.Graphics;
@@ -195,11 +194,6 @@ namespace PrismPlayer.App.Screens
 
         [Resolved]
         private FrameworkConfigManager frameworkConfigManager { get; set; }
-
-        private partial class RoundedSeekBar : WavySeekBar<double>
-        {
-            public override LocalisableString TooltipText => "";
-        }
 
         private void updateRepeatState()
         {

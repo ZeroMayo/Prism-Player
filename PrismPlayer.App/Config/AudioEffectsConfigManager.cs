@@ -44,7 +44,7 @@ namespace PrismPlayer.App.Config
             SetDefault(AudioEffectsSetting.EchoDryMix, 2f, 0f, 4f, 0.01f);
             SetDefault(AudioEffectsSetting.EchoWetMix, 3f, 0f, 4f, 0.01f);
             SetDefault(AudioEffectsSetting.EchoFeedback, 1f, 0f, 2f, 0.01f);
-            SetDefault(AudioEffectsSetting.EchoDelay, 0f, 0f, 6f, 0.01f);
+            SetDefault(AudioEffectsSetting.EchoDelay, 0f, 0f, 6f, 0.001f);
 
             SetDefault(AudioEffectsSetting.DistortionEnabled, false);
             SetDefault(AudioEffectsSetting.DistortionVolume, 0.3f, 0f, 2f, 0.01f);

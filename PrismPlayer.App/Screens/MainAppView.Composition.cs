@@ -603,7 +603,7 @@ namespace PrismPlayer.App.Screens
                                                     Padding = new MarginPadding(16),
                                                     Spacing = new Vector2(0, 2),
                                                     Children = new Drawable[] {
-                                                        seekbar = new RoundedSeekBar
+                                                        seekbar = new WavySeekBar<double>
                                                         {
                                                             RelativeSizeAxes = Axes.X,
                                                             PlaySamplesOnAdjust = false,
