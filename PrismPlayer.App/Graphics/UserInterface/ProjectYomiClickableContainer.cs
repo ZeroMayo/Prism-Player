@@ -19,6 +19,28 @@ namespace PrismPlayer.App.Graphics.UserInterface
         private readonly Container content = new Container { RelativeSizeAxes = Axes.Both };
 
         protected HoverSounds Samples = null!;
+        private RippleLayer? ripple;
+
+        protected bool DontAddRipple;
+
+        protected void AddRipple(Container<Drawable> target)
+        {
+            ripple?.Expire();
+            target.Add(ripple = new RippleLayer());
+        }
+
+        protected void RemoveRipple()
+        {
+            ripple?.Expire();
+        }
+
+        protected override bool OnMouseDown(MouseDownEvent e)
+        {
+            if (Enabled.Value)
+                ripple?.Play(e);
+
+            return base.OnMouseDown(e);
+        }
 
         public override bool ReceivePositionalInputAt(Vector2 screenSpacePos) =>
             // base call is checked for cases when `OsuClickableContainer` has masking applied to it directly (ie. externally in object initialisation).
@@ -59,6 +81,9 @@ namespace PrismPlayer.App.Graphics.UserInterface
                 Samples = CreateHoverSounds(sampleSet),
                 content,
             });
+
+            if (ripple == null && DontAddRipple == false)
+                AddRipple(content);
         }
     }
 }

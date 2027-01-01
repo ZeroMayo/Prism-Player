@@ -31,6 +31,7 @@ namespace PrismPlayer.App.Graphics.UserInterface
         private readonly Container profileImageBase;
         private readonly AXPlayerLoadingLayer loading;
         private readonly Box hover;
+        private readonly RippleLayer ripple;
         private readonly HoverSounds samples = new HoverClickSounds(HoverSampleSet.Default);
 
         private Channel channel;
@@ -88,6 +89,7 @@ namespace PrismPlayer.App.Graphics.UserInterface
                     Alpha = 0,
                 },
                 loading = new AXPlayerLoadingLayer(true, false, false),
+                ripple = new RippleLayer(),
             };
         }
 
@@ -112,7 +114,12 @@ namespace PrismPlayer.App.Graphics.UserInterface
         protected override bool OnMouseDown(MouseDownEvent e)
         {
             if (Enabled.Value)
+            {
+                if (channel != null)
+                    ripple.Play(e);
+
                 profileImageBase.ScaleTo(0.8f, 2000, Easing.OutQuint);
+            }
 
             return base.OnMouseDown(e);
         }

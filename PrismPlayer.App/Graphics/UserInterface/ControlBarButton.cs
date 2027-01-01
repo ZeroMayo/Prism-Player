@@ -223,6 +223,8 @@ namespace PrismPlayer.App.Graphics.UserInterface
                 }
             });
 
+            AddRipple(content);
+
             Enabled.BindValueChanged(enabledChanged, true);
         }
 

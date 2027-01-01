@@ -174,6 +174,7 @@ namespace PrismPlayer.App.Graphics.UserInterface
 
             private readonly SpriteText text;
             private readonly FillFlowContainer content;
+            private readonly RippleLayer ripple = new RippleLayer();
 
             public TabButton(T value)
             {
@@ -196,6 +197,13 @@ namespace PrismPlayer.App.Graphics.UserInterface
                 });
 
                 AddInternal(new HoverClickSounds(HoverSampleSet.TabSelect));
+                AddInternal(ripple);
+            }
+
+            protected override bool OnMouseDown(MouseDownEvent e)
+            {
+                ripple.Play(e);
+                return base.OnMouseDown(e);
             }
 
             protected override void LoadComplete()
