@@ -272,7 +272,7 @@ namespace PrismPlayer.App.Graphics.UserInterfaceV2
                                     AutoSizeAxes = Axes.Y,
                                     Children = new Drawable[]
                                     {
-                                        textBox = new FormNumberBox.InnerNumberBox(allowDecimals: true, allowNegative: currentNumberInstantaneous.MinValue < T.Zero)
+                                        textBox = new FormNumberBox.InnerNumberBox(allowDecimals: true, allowNegative: currentNumberInstantaneous.MinValue < T.Zero, allowExpressions: true)
                                         {
                                             RelativeSizeAxes = Axes.X,
                                             // the textbox is hidden when the control is unfocused,

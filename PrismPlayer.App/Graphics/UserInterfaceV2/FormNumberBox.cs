@@ -76,7 +76,7 @@ namespace PrismPlayer.App.Graphics.UserInterfaceV2
 
                 return base.CanAddCharacter(character) &&
                        (char.IsAsciiDigit(character) || (AllowNegative && character == '-') ||
-                        (allowExpressions && ("+*/^()×÷ eE".Contains(character))) ||
+                        (allowExpressions && ("+-*/^()×÷ eE".Contains(character))) ||
                         (allowDecimals && CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator.Contains(character)));
             }
         }

@@ -31,7 +31,7 @@ namespace PrismPlayer.App.Tests.Visual.UserInterface
             AddStep("enter a negative value", () => textBox.Text = (-7.5).ToString(CultureInfo.CurrentCulture));
             AddAssert("negative value reaches the slider", () => value.Value == -7.5);
             AddStep("make range non-negative", () => value.MinValue = 0);
-            AddAssert("minus sign is rejected for positive range", () => !(bool)canAddCharacter.Invoke(textBox, new object[] { '-' })!);
+            AddAssert("subtraction remains available for positive range", () => (bool)canAddCharacter.Invoke(textBox, new object[] { '-' })!);
         }
     }
 }
