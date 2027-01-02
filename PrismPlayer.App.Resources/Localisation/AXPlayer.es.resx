@@ -1668,4 +1668,10 @@
   <data name="pitch_shift_semitones" xml:space="preserve">
     <value>Cambio de tono (semitonos)</value>
   </data>
+  <data name="auto_translate_live_chats" xml:space="preserve">
+    <value>Traducir chats en directo automáticamente</value>
+  </data>
+  <data name="auto_translate_live_chats_hint" xml:space="preserve">
+    <value>Envía los mensajes del chat a Google Translate para traducirlos al idioma de la aplicación.</value>
+  </data>
 </root>

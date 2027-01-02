@@ -1668,4 +1668,10 @@
   <data name="pitch_shift_semitones" xml:space="preserve">
     <value>ピッチ調整（半音）</value>
   </data>
+  <data name="auto_translate_live_chats" xml:space="preserve">
+    <value>ライブチャットを自動翻訳</value>
+  </data>
+  <data name="auto_translate_live_chats_hint" xml:space="preserve">
+    <value>チャットメッセージを Google 翻訳に送信して、アプリの言語に翻訳します。</value>
+  </data>
 </root>

@@ -1350,6 +1350,20 @@ namespace PrismPlayer.App.Overlays.Containers
                                                         },
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
+                                                            Caption = AXPlayerStrings.AutoTranslateLiveChats,
+                                                            HintText = AXPlayerStrings.AutoTranslateLiveChatsHint,
+                                                            Icon = MaterialSymbols.Filled.Language,
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.AutoTranslateLiveChats),
+                                                            CornerType = FormControlCornerType.None,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
+                                                        new SettingsItemV2(new FormCheckBox
+                                                        {
                                                             Caption = AXPlayerStrings.NiconicoComments,
                                                             Icon = MaterialSymbols.Filled.CommentAlt,
                                                             Current = appConfig.GetBindable<bool>(AXPlayerSetting.NiconicoComments),

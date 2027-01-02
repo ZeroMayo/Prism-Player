@@ -49,14 +49,14 @@ namespace PrismPlayer.App.Tests.Visual.Input
                 popover = (Drawable)container.GetPopover();
                 Add(popover);
             });
-            AddUntilStep("tooltip shows current speed and pitch", () => container.TooltipText.ToString() == "[150% (0)]");
+            AddUntilStep("tooltip shows current speed and pitch", () => container.TooltipText.ToString() == "150% (0)");
             AddAssert("pitch slider is available", () =>
             {
                 pitch = popover.ChildrenOfType<FormSliderBar<int>>().Single();
                 return pitch.Current.Value == 0;
             });
             AddStep("shift pitch up an octave", () => pitch.Current.Value = 12);
-            AddAssert("tooltip updates pitch", () => container.TooltipText.ToString() == "[150% (+12)]");
+            AddAssert("tooltip updates pitch", () => container.TooltipText.ToString() == "150% (+12)");
             AddAssert("speed stays unchanged", () => speed.Value == 1.5);
             AddAssert("pitch is saved in settings", () => config.Get<int>(AXPlayerSetting.PitchShiftSemitones) == 12);
             AddStep("change speed and lower pitch", () =>
@@ -64,7 +64,7 @@ namespace PrismPlayer.App.Tests.Visual.Input
                 speed.Value = 2;
                 pitch.Current.Value = -3;
             });
-            AddAssert("tooltip updates both values", () => container.TooltipText.ToString() == "[200% (-3)]");
+            AddAssert("tooltip updates both values", () => container.TooltipText.ToString() == "200% (-3)");
             AddStep("reset pitch", () => pitch.Current.Value = 0);
         }
 

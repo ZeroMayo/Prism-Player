@@ -1669,4 +1669,10 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   <data name="pitch_shift_semitones" xml:space="preserve">
     <value>Chuyển cao độ (nửa cung)</value>
   </data>
+  <data name="auto_translate_live_chats" xml:space="preserve">
+    <value>Tự động dịch trò chuyện trực tiếp</value>
+  </data>
+  <data name="auto_translate_live_chats_hint" xml:space="preserve">
+    <value>Gửi tin nhắn trò chuyện đến Google Dịch để dịch sang ngôn ngữ của ứng dụng.</value>
+  </data>
 </root>

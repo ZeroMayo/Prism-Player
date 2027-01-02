@@ -1669,4 +1669,10 @@
   <data name="pitch_shift_semitones" xml:space="preserve">
     <value>音高调整（半音）</value>
   </data>
+  <data name="auto_translate_live_chats" xml:space="preserve">
+    <value>自动翻译实时聊天</value>
+  </data>
+  <data name="auto_translate_live_chats_hint" xml:space="preserve">
+    <value>将聊天消息发送至 Google 翻译，翻译为应用语言。</value>
+  </data>
 </root>

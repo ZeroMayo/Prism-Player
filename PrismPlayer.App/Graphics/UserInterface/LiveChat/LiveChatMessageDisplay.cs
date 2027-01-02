@@ -8,10 +8,13 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Threading;
 using System.Threading.Tasks;
+using PrismPlayer.App.Config;
 using PrismPlayer.App.Graphics.Containers;
 using PrismPlayer.App.Graphics.Sprites;
+using PrismPlayer.App.Localisation;
 using PrismPlayer.App.Online;
 using osu.Framework.Allocation;
+using osu.Framework.Bindables;
 using osu.Framework.Extensions.Color4Extensions;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
@@ -45,6 +48,23 @@ namespace PrismPlayer.App.Graphics.UserInterface.LiveChat
 
         [Resolved]
         private TextureStore textures { get; set; } = null!;
+
+        [Resolved]
+        private AXPlayerConfigManager config { get; set; } = null!;
+
+        [Resolved]
+        private GoogleTranslate translate { get; set; } = null!;
+
+        [Resolved]
+        private PrismPlayerAppBase app { get; set; } = null!;
+
+        internal Func<string, CancellationToken, Task<string>>? TranslationOverride { get; init; }
+        internal string? TranslatedMessage { get; private set; }
+
+        private Bindable<bool>? autoTranslate;
+        private Bindable<Language>? language;
+        private ProjectYomiTextFlowContainer? translatedText;
+        private CancellationTokenSource? translationCancellation;
 
         private Sprite? avatarSprite;
         private CancellationTokenSource? avatarLoadCancellation;
@@ -113,6 +133,68 @@ namespace PrismPlayer.App.Graphics.UserInterface.LiveChat
 
             mainContents.FadeIn(entrance_duration, Easing.OutQuint);
             mainContents.BlurTo(new Vector2(0), entrance_duration, Easing.OutQuint);
+        }
+
+        protected override void LoadComplete()
+        {
+            base.LoadComplete();
+            if (translatedText == null || !LiveChatTranslation.CanTranslate(Message))
+                return;
+
+            autoTranslate = config.GetBindable<bool>(AXPlayerSetting.AutoTranslateLiveChats);
+            language = app.CurrentLanguage.GetBoundCopy();
+            language.BindValueChanged(_ => updateTranslation());
+            autoTranslate.BindValueChanged(_ => updateTranslation(), true);
+        }
+
+        private void updateTranslation()
+        {
+            translationCancellation?.Cancel();
+            translationCancellation?.Dispose();
+            translationCancellation = null;
+
+            if (translatedText == null)
+                return;
+
+            TranslatedMessage = null;
+            translatedText.Text = string.Empty;
+            translatedText.Alpha = 0;
+            if (autoTranslate?.Value != true)
+                return;
+
+            translationCancellation = new CancellationTokenSource();
+            _ = translateMessageAsync(translationCancellation.Token);
+        }
+
+        private async Task translateMessageAsync(CancellationToken cancellationToken)
+        {
+            try
+            {
+                string? result = await LiveChatTranslation.TranslateAsync(Message,
+                    TranslationOverride ?? ((text, token) => translate.TranslateAsync(text, cancellationToken: token)),
+                    cancellationToken).ConfigureAwait(false);
+
+                if (result == null || cancellationToken.IsCancellationRequested)
+                    return;
+
+                Schedule(() =>
+                {
+                    if (cancellationToken.IsCancellationRequested || translatedText == null)
+                        return;
+
+                    TranslatedMessage = result;
+                    translatedText.Text = result;
+                    translatedText.Alpha = 1;
+                });
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                // The message was removed or its translation settings changed.
+            }
+            catch (Exception exception)
+            {
+                Logger.Error(exception, "Failed to translate a live chat message.");
+            }
         }
 
         private Drawable createAvatar(OverlayColourProvider overlayColourProvider)
@@ -205,6 +287,14 @@ namespace PrismPlayer.App.Graphics.UserInterface.LiveChat
 
             populateMessageText(messageText);
 
+            translatedText = new ProjectYomiTextFlowContainer(font => font.Font = PrismPlayerApp.DefaultFont.With(size: compact ? 11 : 13, weight: "Regular"))
+            {
+                RelativeSizeAxes = Axes.X,
+                AutoSizeAxes = Axes.Y,
+                Colour = overlayColourProvider.Foreground2,
+                Alpha = 0,
+            };
+
             var contents = new FillFlowContainer
             {
                 RelativeSizeAxes = Axes.X,
@@ -216,6 +306,7 @@ namespace PrismPlayer.App.Graphics.UserInterface.LiveChat
                 {
                     authorRow,
                     messageText,
+                    translatedText,
                 },
             };
 
@@ -384,6 +475,11 @@ namespace PrismPlayer.App.Graphics.UserInterface.LiveChat
         {
             if (isDisposing)
             {
+                autoTranslate?.UnbindAll();
+                language?.UnbindAll();
+                translationCancellation?.Cancel();
+                translationCancellation?.Dispose();
+                translationCancellation = null;
                 avatarLoadCancellation?.Cancel();
                 avatarLoadCancellation?.Dispose();
                 avatarLoadCancellation = null;

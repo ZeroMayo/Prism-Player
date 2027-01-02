@@ -1811,4 +1811,10 @@ Recommended to have On, turn Off only if experiencing issues.</value>
   <data name="pitch_shift_semitones" xml:space="preserve">
     <value>Pitch shift (semitones)</value>
   </data>
+  <data name="auto_translate_live_chats" xml:space="preserve">
+    <value>Auto translate live chats</value>
+  </data>
+  <data name="auto_translate_live_chats_hint" xml:space="preserve">
+    <value>Sends chat messages to Google Translate to translate them into the app language.</value>
+  </data>
 </root>

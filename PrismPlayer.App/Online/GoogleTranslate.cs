@@ -94,8 +94,6 @@ namespace PrismPlayer.App.Online
                 return string.Empty;
             }
 
-            Logger.Log(responseText);
-
             string translation = ParseTranslatedValue(responseText);
 
             if (!string.IsNullOrEmpty(translation))

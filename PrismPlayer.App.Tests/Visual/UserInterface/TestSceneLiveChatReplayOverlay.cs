@@ -176,8 +176,8 @@ namespace PrismPlayer.App.Tests.Visual.UserInterface
         public void NewlyRevealedMessagesFadeAndScaleIn()
         {
             AddStep("reveal the next message", () => overlay.PlaybackPosition.Value = 5);
-            AddUntilStep("the new message begins its entrance", () => displayedMessages.Last().Message.Id == "text-1" && displayedMessages.Last().Alpha < 1);
-            AddUntilStep("the new message finishes its entrance", () => displayedMessages.Last().Message.Id == "text-1" && displayedMessages.Last().Alpha >= 0.999f);
+            AddUntilStep("the new message begins its entrance", () => displayedMessages.Last().Message.Id == "text-1" && displayedMessages.Last().ChildrenOfType<BufferedContainer>().First().Alpha < 1);
+            AddUntilStep("the new message finishes its entrance", () => displayedMessages.Last().Message.Id == "text-1" && displayedMessages.Last().ChildrenOfType<BufferedContainer>().First().Alpha >= 0.999f);
         }
 
         [Test]
@@ -261,6 +261,7 @@ namespace PrismPlayer.App.Tests.Visual.UserInterface
         public void FollowingNewMessagesEasesTowardTheBottom()
         {
             AddStep("load many messages", () => overlay.SetMessages(createMessages(120)));
+            AddStep("seek to the newest messages", () => overlay.PlaybackPosition.Value = 59.5);
             AddUntilStep("the newest messages are targeted", () => scrollContainer.Target > 0);
             AddUntilStep("the scroll is easing toward the target", () => scrollContainer.Current < scrollContainer.Target);
             AddUntilStep("the scroll settles at the target", () => System.Math.Abs(scrollContainer.Target - scrollContainer.Current) < 1);
