@@ -1064,34 +1064,17 @@ namespace PrismPlayer.App
             if (Host.Window == null)
                 return;
 
-            if (LegacyMode.Value)
+            currentWindowCustomTitle = customTitle;
+
+            string newTitle = IsDeployedBuild ? $"Prism Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)}" : $"Prism Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)} (development)";
+
+            if (!string.IsNullOrEmpty(customTitle))
             {
-                currentWindowCustomTitle = customTitle;
-
-                string newTitle = IsDeployedBuild ? $"YouTube Player EX" : $"YouTube Player EX (development)";
-
-                if (!string.IsNullOrEmpty(customTitle))
-                {
-                    newTitle = IsDeployedBuild ? $"YouTube Player EX > {customTitle}" : $"YouTube Player EX (development) > {customTitle}";
-                }
-
-                if (newTitle != Host.Window.Title)
-                    Host.Window.Title = newTitle;
+                newTitle = IsDeployedBuild ? $"Prism Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)} | {customTitle}" : $"Prism Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)} (development) | {customTitle}";
             }
-            else
-            {
-                currentWindowCustomTitle = customTitle;
 
-                string newTitle = IsDeployedBuild ? $"Prism Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)}" : $"Prism Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)} (development)";
-
-                if (!string.IsNullOrEmpty(customTitle))
-                {
-                    newTitle = IsDeployedBuild ? $"Prism Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)} | {customTitle}" : $"Prism Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)} (development) | {customTitle}";
-                }
-
-                if (newTitle != Host.Window.Title)
-                    Host.Window.Title = newTitle;
-            }
+            if (newTitle != Host.Window.Title)
+                Host.Window.Title = newTitle;
         }
 
         private void updateLanguage() => CurrentLanguage.Value = LanguageExtensions.GetLanguageFor(frameworkLocale.Value, localisationParameters.Value);

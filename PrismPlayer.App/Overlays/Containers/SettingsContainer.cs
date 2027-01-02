@@ -1958,7 +1958,7 @@ namespace PrismPlayer.App.Overlays.Containers
                                                             AutoSizeAxes = Axes.Y,
                                                             Anchor = Anchor.TopCentre,
                                                             Origin = Anchor.TopCentre,
-                                                            Direction = appConfig.Get<bool>(AXPlayerSetting.LegacyMode) ? FillDirection.Vertical : FillDirection.Horizontal,
+                                                            Direction = FillDirection.Horizontal,
                                                             Margin = new MarginPadding { Top = 12 },
                                                             Children = new Drawable[]
                                                             {
@@ -1976,7 +1976,7 @@ namespace PrismPlayer.App.Overlays.Containers
                                                                         {
                                                                             Width = 100,
                                                                             Height = 100,
-                                                                            Texture = textures.Get(appConfig.Get<bool>(AXPlayerSetting.LegacyMode) ? @"YouTubePlayerEXLogo" : @"PrismPlayer-Icon"),
+                                                                            Texture = textures.Get(@"PrismPlayer-Icon"),
                                                                             FillMode = FillMode.Fit,
                                                                         }
                                                                     },
@@ -1992,7 +1992,7 @@ namespace PrismPlayer.App.Overlays.Containers
                                                                         new ProjectYomiTextFlowContainer(f => f.Font = PrismPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"))
                                                                         {
                                                                             AutoSizeAxes = Axes.Both,
-                                                                            Text = appConfig.Get<bool>(AXPlayerSetting.LegacyMode) ? "YouTube Player EX" : "Prism Player",
+                                                                            Text = "Prism Player",
                                                                             TextAnchor = Anchor.Centre,
                                                                             Colour = overlayColourProvider.Content2,
                                                                         },
@@ -2002,8 +2002,6 @@ namespace PrismPlayer.App.Overlays.Containers
                                                                             f.Colour = overlayColourProvider.Content2;
                                                                         })
                                                                         {
-                                                                            Anchor = appConfig.Get<bool>(AXPlayerSetting.LegacyMode) ? Anchor.TopCentre : Anchor.TopLeft,
-                                                                            Origin = appConfig.Get<bool>(AXPlayerSetting.LegacyMode) ? Anchor.TopCentre : Anchor.TopLeft,
                                                                             Margin = new MarginPadding { Top = 4 },
                                                                             AutoSizeAxes = Axes.Both,
                                                                         },
@@ -2013,8 +2011,6 @@ namespace PrismPlayer.App.Overlays.Containers
                                                                             f.Colour = overlayColourProvider.Content2;
                                                                         })
                                                                         {
-                                                                            Anchor = appConfig.Get<bool>(AXPlayerSetting.LegacyMode) ? Anchor.TopCentre : Anchor.TopLeft,
-                                                                            Origin = appConfig.Get<bool>(AXPlayerSetting.LegacyMode) ? Anchor.TopCentre : Anchor.TopLeft,
                                                                             Margin = new MarginPadding { Top = 4 },
                                                                             AutoSizeAxes = Axes.Both,
                                                                         },
