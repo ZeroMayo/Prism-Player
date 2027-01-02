@@ -27,5 +27,9 @@ namespace PrismPlayer.App.Utils
         /// Formats a playback speed as a percentage for the controls.
         /// </summary>
         public static string Format(double speed) => $"{(int)Math.Round(speed * 100)}%";
+
+        /// <summary>Formats the current speed and pitch shift for the playback control tooltip.</summary>
+        public static string FormatTooltip(double speed, int semitones) =>
+            FormattableString.Invariant($"{Format(speed)} ({semitones:+0;-0;0})");
     }
 }

@@ -4,6 +4,7 @@
 using System.Linq;
 using PrismPlayer.App.Config;
 using PrismPlayer.App.Graphics.UserInterface;
+using PrismPlayer.App.Graphics.UserInterfaceV2;
 using PrismPlayer.App.Graphics.UserInterfaceV3;
 using PrismPlayer.App.Input.Binding;
 using PrismPlayer.App.Overlays;
@@ -23,6 +24,49 @@ namespace PrismPlayer.App.Tests.Visual.Input
     {
         [Resolved]
         private AXPlayerConfigManager config { get; set; } = null!;
+
+        protected override IReadOnlyDependencyContainer CreateChildDependencies(IReadOnlyDependencyContainer parent)
+        {
+            var dependencies = new DependencyContainer(base.CreateChildDependencies(parent));
+            dependencies.Cache(new OnScreenDisplay());
+            dependencies.Cache(new NewToastOverlay());
+            return dependencies;
+        }
+
+        [Test]
+        public void TestPitchSliderIsIndependentOfSpeed()
+        {
+            var speed = new BindableNumber<double>(1.5) { MinValue = 0.1, MaxValue = 8, Precision = 0.01 };
+            Drawable popover = null!;
+            FormSliderBar<int> pitch = null!;
+            PlaybackSpeedContainer container = null!;
+
+            AddStep("create playback controls", () =>
+            {
+                config.GetBindable<int>(AXPlayerSetting.PitchShiftSemitones).Value = 0;
+                container = new PlaybackSpeedContainer { Current = speed };
+                Add(new ToastOverlayCache(container));
+                popover = (Drawable)container.GetPopover();
+                Add(popover);
+            });
+            AddUntilStep("tooltip shows current speed and pitch", () => container.TooltipText.ToString() == "[150% (0)]");
+            AddAssert("pitch slider is available", () =>
+            {
+                pitch = popover.ChildrenOfType<FormSliderBar<int>>().Single();
+                return pitch.Current.Value == 0;
+            });
+            AddStep("shift pitch up an octave", () => pitch.Current.Value = 12);
+            AddAssert("tooltip updates pitch", () => container.TooltipText.ToString() == "[150% (+12)]");
+            AddAssert("speed stays unchanged", () => speed.Value == 1.5);
+            AddAssert("pitch is saved in settings", () => config.Get<int>(AXPlayerSetting.PitchShiftSemitones) == 12);
+            AddStep("change speed and lower pitch", () =>
+            {
+                speed.Value = 2;
+                pitch.Current.Value = -3;
+            });
+            AddAssert("tooltip updates both values", () => container.TooltipText.ToString() == "[200% (-3)]");
+            AddStep("reset pitch", () => pitch.Current.Value = 0);
+        }
 
         [Test]
         public void TestDefaultPresetBindings()

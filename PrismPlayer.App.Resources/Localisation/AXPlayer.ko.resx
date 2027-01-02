@@ -1665,4 +1665,7 @@
   <data name="legacy_mode_dialog" xml:space="preserve">
     <value>YouTube Player EX 시절의 UI로 되돌아갑니다. 이 기능 사용 시 일부 기능이 제한됩니다. 앱을 다시 시작하여 체험해보세요.</value>
   </data>
+  <data name="pitch_shift_semitones" xml:space="preserve">
+    <value>음정 조절 (반음)</value>
+  </data>
 </root>

@@ -1665,4 +1665,7 @@
   <data name="legacy_mode_dialog" xml:space="preserve">
     <value>YouTube Player EX 時代の UI に戻します。このモードでは一部の機能が制限されます。アプリを再起動してお試しください。</value>
   </data>
+  <data name="pitch_shift_semitones" xml:space="preserve">
+    <value>ピッチ調整（半音）</value>
+  </data>
 </root>

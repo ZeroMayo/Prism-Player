@@ -32,6 +32,8 @@ namespace PrismPlayer.App.Graphics.UserInterfaceV3
     public partial class PlaybackSpeedContainer : ProjectYomiClickableContainer, IHasPopover
     {
         public Bindable<double> Current;
+        private Bindable<double> speedForTooltip;
+        private Bindable<int> pitchForTooltip;
 
         [Resolved]
         private AXPlayerConfigManager config { get; set; }
@@ -51,6 +53,27 @@ namespace PrismPlayer.App.Graphics.UserInterfaceV3
         public PlaybackSpeedContainer()
         {
             Enabled.Value = true;
+        }
+
+        protected override void LoadComplete()
+        {
+            base.LoadComplete();
+            speedForTooltip = Current?.GetBoundCopy() ?? new Bindable<double>(1);
+            pitchForTooltip = config.GetBindable<int>(AXPlayerSetting.PitchShiftSemitones);
+            speedForTooltip.BindValueChanged(_ => updateTooltip());
+            pitchForTooltip.BindValueChanged(_ => updateTooltip(), true);
+        }
+
+        private void updateTooltip()
+        {
+            TooltipText = PlaybackSpeedDisplay.FormatTooltip(speedForTooltip.Value, pitchForTooltip.Value);
+        }
+
+        protected override void Dispose(bool isDisposing)
+        {
+            speedForTooltip?.UnbindAll();
+            pitchForTooltip?.UnbindAll();
+            base.Dispose(isDisposing);
         }
 
         protected override bool OnClick(ClickEvent e)
@@ -195,7 +218,27 @@ namespace PrismPlayer.App.Graphics.UserInterfaceV3
                 Current = Current,
                 DisplayAsPercentage = true,
                 KeyboardStep = 0.05f,
+                CornerType = FormControlCornerType.Top,
             });
+
+            Drawable pitchSlider = new SettingsItemV2(new FormSliderBar<int>
+            {
+                Icon = MaterialSymbols.Filled.SlidersH,
+                Caption = AXPlayerStrings.PitchShiftSemitones,
+                Current = config.GetBindable<int>(AXPlayerSetting.PitchShiftSemitones),
+                KeyboardStep = 1,
+                LabelFormat = value => value.ToString("+0;-0;0", CultureInfo.InvariantCulture),
+                CornerType = FormControlCornerType.Bottom,
+            });
+
+            Drawable speedAndPitch = new FillFlowContainer
+            {
+                RelativeSizeAxes = Axes.X,
+                AutoSizeAxes = Axes.Y,
+                Direction = FillDirection.Vertical,
+                Spacing = new Vector2(0, 2),
+                Children = new[] { speedSlider, pitchSlider },
+            };
 
             Drawable presetsContent = new Container
             {
@@ -290,7 +333,7 @@ namespace PrismPlayer.App.Graphics.UserInterfaceV3
                 }
             };
 
-            PlaybackSpeedTabPage speedSliderPage = new PlaybackSpeedTabPage(speedSlider)
+            PlaybackSpeedTabPage speedSliderPage = new PlaybackSpeedTabPage(speedAndPitch)
             {
                 RelativeSizeAxes = Axes.X,
                 AutoSizeAxes = Axes.Y,

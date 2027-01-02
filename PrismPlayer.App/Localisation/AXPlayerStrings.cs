@@ -336,6 +336,11 @@ namespace PrismPlayer.App.Localisation
         public static LocalisableString AudioLanguage => new TranslatableString(getKey(@"audio_language"), @"Audio tracks");
 
         /// <summary>
+        /// "Pitch shift (semitones)"
+        /// </summary>
+        public static LocalisableString PitchShiftSemitones => new TranslatableString(getKey(@"pitch_shift_semitones"), "Pitch shift (semitones)");
+
+        /// <summary>
         /// "Adjust pitch on speed change"
         /// </summary>
         public static LocalisableString AdjustPitchOnSpeedChange => new TranslatableString(getKey(@"adjust_pitch_on_speed_change"), @"Adjust pitch on speed change");

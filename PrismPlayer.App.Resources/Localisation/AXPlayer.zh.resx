@@ -1666,4 +1666,7 @@
   <data name="legacy_mode_dialog" xml:space="preserve">
     <value>恢复到 YouTube Player EX 时代的界面。使用此模式时，部分功能会受到限制。请重启应用以试用。</value>
   </data>
+  <data name="pitch_shift_semitones" xml:space="preserve">
+    <value>音高调整（半音）</value>
+  </data>
 </root>

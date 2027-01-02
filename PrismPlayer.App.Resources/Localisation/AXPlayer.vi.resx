@@ -1666,4 +1666,7 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   <data name="legacy_mode_dialog" xml:space="preserve">
     <value>Quay lại giao diện thời YouTube Player EX. Một số tính năng bị hạn chế khi dùng chế độ này. Hãy khởi động lại ứng dụng để thử.</value>
   </data>
+  <data name="pitch_shift_semitones" xml:space="preserve">
+    <value>Chuyển cao độ (nửa cung)</value>
+  </data>
 </root>

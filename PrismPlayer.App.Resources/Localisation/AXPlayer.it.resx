@@ -1665,4 +1665,7 @@
   <data name="legacy_mode_dialog" xml:space="preserve">
     <value>Torna all’interfaccia dell’epoca di YouTube Player EX. Alcune funzionalità sono limitate quando si usa questa modalità. Riavvia l’app per provarla.</value>
   </data>
+  <data name="pitch_shift_semitones" xml:space="preserve">
+    <value>Trasposizione (semitoni)</value>
+  </data>
 </root>

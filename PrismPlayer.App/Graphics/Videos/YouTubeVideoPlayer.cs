@@ -10,6 +10,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using PrismPlayer.App.Config;
+using PrismPlayer.App.Audio;
 using PrismPlayer.App.Extensions;
 using PrismPlayer.App.Graphics.Caption;
 using PrismPlayer.App.Graphics.Containers;
@@ -85,6 +86,9 @@ namespace PrismPlayer.App.Graphics.Videos
         public Bindable<double> PlaybackSpeed = null!;
         private readonly Bindable<double> effectivePlaybackSpeed = new Bindable<double>(1);
         private double? temporaryPlaybackSpeed;
+        private readonly PlaybackAudioAdjustments audioAdjustments = new PlaybackAudioAdjustments();
+        private Bindable<int> pitchShift = null!;
+        private bool pitchFollowsSpeed;
 
         private bool playbackAvailable = true;
 
@@ -371,6 +375,8 @@ namespace PrismPlayer.App.Graphics.Videos
                 Clock = framedClock,
             };
             drawableTrack.Volume.Value = initialVolume;
+            audioAdjustments.Attach(drawableTrack);
+            pitchShift = config.GetBindable<int>(AXPlayerSetting.PitchShiftSemitones);
 
             mediaSessionControls = new MediaSessionControls()
             {
@@ -802,13 +808,13 @@ namespace PrismPlayer.App.Graphics.Videos
 
         public void UpdatePreservePitch(bool value)
         {
-            drawableTrack?.RemoveAllAdjustments(AdjustableProperty.Tempo);
-            drawableTrack?.RemoveAllAdjustments(AdjustableProperty.Frequency);
+            pitchFollowsSpeed = value;
+            updateAudioAdjustments();
+        }
 
-            if (value)
-                drawableTrack?.AddAdjustment(AdjustableProperty.Frequency, effectivePlaybackSpeed);
-            else
-                drawableTrack?.AddAdjustment(AdjustableProperty.Tempo, effectivePlaybackSpeed);
+        private void updateAudioAdjustments()
+        {
+            audioAdjustments.Update(effectivePlaybackSpeed.Value, pitchFollowsSpeed, pitchShift?.Value ?? 0);
         }
 
         /// <summary>
@@ -1001,6 +1007,7 @@ namespace PrismPlayer.App.Graphics.Videos
             uiLanguage.UnbindAll();
             uiVisible.UnbindAll();
             PlaybackSpeed?.UnbindAll();
+            pitchShift?.UnbindAll();
             LiveChatOverlayVisible.UnbindAll();
             niconicoCommentsEnabled.UnbindAll();
             niconicoCommentsUseCaptionFont.UnbindAll();
@@ -1077,8 +1084,11 @@ namespace PrismPlayer.App.Graphics.Videos
                     effectivePlaybackSpeed.Value = v.NewValue;
             }, true);
 
+            pitchShift.BindValueChanged(_ => updateAudioAdjustments(), true);
+
             effectivePlaybackSpeed.BindValueChanged(v =>
             {
+                updateAudioAdjustments();
                 rateAdjustClock.Rate = v.NewValue;
                 if (mediaSessionEnabled)
                     mediaSession?.UpdatePlaybackSpeed(v.NewValue);

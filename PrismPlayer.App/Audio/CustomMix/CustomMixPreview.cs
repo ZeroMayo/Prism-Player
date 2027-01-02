@@ -6,6 +6,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using PrismPlayer.App.Config;
 using osu.Framework.Allocation;
 using osu.Framework.Audio;
 using osu.Framework.Audio.Track;
@@ -93,7 +94,20 @@ namespace PrismPlayer.App.Audio.CustomMix
         /// Whether <c>AXPlayerSetting.AdjustPitchOnSpeedChange</c> is set, which decides whether the speed of the
         /// preview tracks changes their tempo or their pitch.
         /// </summary>
-        private bool preservePitch;
+        private bool pitchFollowsSpeed;
+
+        private readonly PlaybackAudioAdjustments audioAdjustments = new PlaybackAudioAdjustments();
+        private Bindable<int> pitchShift = null!;
+
+        [Resolved]
+        private AXPlayerConfigManager config { get; set; } = null!;
+
+        protected override void LoadComplete()
+        {
+            base.LoadComplete();
+            pitchShift = config.GetBindable<int>(AXPlayerSetting.PitchShiftSemitones);
+            pitchShift.BindValueChanged(_ => applyPlaybackSpeed(), true);
+        }
 
         /// <summary>
         /// The position of the incoming track when the transition ended, from which the tail is measured in track
@@ -211,7 +225,7 @@ namespace PrismPlayer.App.Audio.CustomMix
             // Both the speed and the pitch setting can change while the preview runs, so they are applied to the
             // tracks once they are loaded and again whenever the editor reports a change.
             previewSpeed.Value = ClampPlaybackSpeed(playbackSpeed);
-            this.preservePitch = preservePitch;
+            pitchFollowsSpeed = preservePitch;
 
             // The transition cannot be placed inside the outgoing video before the length of its audio is known,
             // and tracks prepare their stream on the audio thread, so playback is started once both are loaded
@@ -225,6 +239,8 @@ namespace PrismPlayer.App.Audio.CustomMix
 
             outgoing = outgoingDrawable;
             incoming = incomingDrawable;
+            audioAdjustments.Attach(outgoingDrawable);
+            audioAdjustments.Attach(incomingDrawable);
 
             AddInternal(outgoingDrawable);
             AddInternal(incomingDrawable);
@@ -240,11 +256,11 @@ namespace PrismPlayer.App.Audio.CustomMix
         /// Applies the speed the videos are played at to the preview, so it is heard at the same speed as the video.
         /// </summary>
         /// <param name="speed">The playback speed of the video.</param>
-        /// <param name="preservePitch">Whether the pitch is preserved at that speed.</param>
+        /// <param name="preservePitch">Whether the pitch follows changes in playback speed.</param>
         public void SetPlaybackSpeed(double speed, bool preservePitch)
         {
             previewSpeed.Value = ClampPlaybackSpeed(speed);
-            this.preservePitch = preservePitch;
+            pitchFollowsSpeed = preservePitch;
 
             applyPlaybackSpeed();
         }
@@ -257,26 +273,11 @@ namespace PrismPlayer.App.Audio.CustomMix
             => double.IsFinite(speed) ? Math.Clamp(speed, MIN_PLAYBACK_SPEED, MAX_PLAYBACK_SPEED) : 1;
 
         /// <summary>
-        /// Adjusts both preview tracks to the playback speed. The pitch setting decides whether the speed changes the
-        /// tempo of the tracks or keeps it and shifts their pitch instead, exactly like the video player does it.
+        /// Applies the playback speed and pitch shift to both preview tracks.
         /// </summary>
         private void applyPlaybackSpeed()
         {
-            AdjustableProperty applied = preservePitch ? AdjustableProperty.Frequency : AdjustableProperty.Tempo;
-            AdjustableProperty removed = preservePitch ? AdjustableProperty.Tempo : AdjustableProperty.Frequency;
-
-            foreach (DrawableTrack? track in new[] { outgoing, incoming })
-            {
-                if (track == null)
-                    continue;
-
-                track.RemoveAllAdjustments(removed);
-                track.RemoveAllAdjustments(applied);
-
-                // A track that is played at its normal speed needs no adjustment at all.
-                if (Math.Abs(previewSpeed.Value - 1) > 0.0001)
-                    track.AddAdjustment(applied, previewSpeed);
-            }
+            audioAdjustments.Update(previewSpeed.Value, pitchFollowsSpeed, pitchShift?.Value ?? 0);
         }
 
         /// <summary>
@@ -464,6 +465,7 @@ namespace PrismPlayer.App.Audio.CustomMix
             {
                 // The callbacks must not run while the preview is torn down together with the rest of the editor,
                 // and its tracks are children of this drawable, so they are disposed together with it.
+                pitchShift?.UnbindAll();
                 loadStopwatch.Reset();
                 tailStartPosition = 0;
                 playing = false;

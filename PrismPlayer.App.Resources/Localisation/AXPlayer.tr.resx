@@ -1665,4 +1665,7 @@
   <data name="legacy_mode_dialog" xml:space="preserve">
     <value>YouTube Player EX dönemindeki arayüze geri dönün. Bu mod kullanıldığında bazı özellikler kısıtlanır. Denemek için uygulamayı yeniden başlatın.</value>
   </data>
+  <data name="pitch_shift_semitones" xml:space="preserve">
+    <value>Perde kaydırma (yarım ses)</value>
+  </data>
 </root>

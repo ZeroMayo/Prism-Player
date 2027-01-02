@@ -201,6 +201,11 @@ namespace PrismPlayer.App.Graphics.UserInterfaceV2
             };
 
             current.MinValueChanged += v => currentNumberInstantaneous.MinValue = v;
+            current.MinValueChanged += v =>
+            {
+                if (textBox is FormNumberBox.InnerNumberBox numberBox)
+                    numberBox.AllowNegative = v < T.Zero;
+            };
             current.MaxValueChanged += v => currentNumberInstantaneous.MaxValue = v;
             current.PrecisionChanged += v => currentNumberInstantaneous.Precision = v;
             current.DisabledChanged += disabled =>
@@ -267,7 +272,7 @@ namespace PrismPlayer.App.Graphics.UserInterfaceV2
                                     AutoSizeAxes = Axes.Y,
                                     Children = new Drawable[]
                                     {
-                                        textBox = new FormNumberBox.InnerNumberBox(allowDecimals: true)
+                                        textBox = new FormNumberBox.InnerNumberBox(allowDecimals: true, allowNegative: currentNumberInstantaneous.MinValue < T.Zero)
                                         {
                                             RelativeSizeAxes = Axes.X,
                                             // the textbox is hidden when the control is unfocused,
@@ -361,11 +366,11 @@ namespace PrismPlayer.App.Graphics.UserInterfaceV2
                         break;
 
                     case Bindable<double> bindableDouble:
-                        bindableDouble.Value = double.Parse(textBox.Current.Value) / (DisplayAsPercentage ? 100 : 1);
+                        bindableDouble.Value = double.Parse(textBox.Current.Value, NumberStyles.Float, CultureInfo.CurrentCulture) / (DisplayAsPercentage ? 100 : 1);
                         break;
 
                     case Bindable<float> bindableFloat:
-                        bindableFloat.Value = float.Parse(textBox.Current.Value) / (DisplayAsPercentage ? 100 : 1);
+                        bindableFloat.Value = float.Parse(textBox.Current.Value, NumberStyles.Float, CultureInfo.CurrentCulture) / (DisplayAsPercentage ? 100 : 1);
                         break;
 
                     default:

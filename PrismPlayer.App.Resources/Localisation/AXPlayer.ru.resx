@@ -1666,4 +1666,7 @@
   <data name="legacy_mode_dialog" xml:space="preserve">
     <value>Вернуться к интерфейсу времён YouTube Player EX. В этом режиме некоторые функции ограничены. Перезапустите приложение, чтобы попробовать его.</value>
   </data>
+  <data name="pitch_shift_semitones" xml:space="preserve">
+    <value>Сдвиг высоты тона (полутоны)</value>
+  </data>
 </root>
