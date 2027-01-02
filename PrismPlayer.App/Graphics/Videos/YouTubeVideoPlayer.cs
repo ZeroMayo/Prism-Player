@@ -290,12 +290,16 @@ namespace PrismPlayer.App.Graphics.Videos
                     if (appConfig.Get<PlayerControllerFadeStyle>(AXPlayerSetting.PlayerControllerFadeStyle) == PlayerControllerFadeStyle.Modern)
                     {
                         isControlVisible = true;
-                        progressiveBlurContainer.TransformTo("BlurOpacity", 1f, 250, Easing.OutQuint);
+
+                        if (!legacyMode.Value)
+                            progressiveBlurContainer.TransformTo("BlurOpacity", 1f, 250, Easing.OutQuint);
                     }
                     else
                     {
                         isControlVisible = true;
-                        progressiveBlurContainer.TransformTo("BlurOpacity", 1f, 125);
+
+                        if (!legacyMode.Value)
+                            progressiveBlurContainer.TransformTo("BlurOpacity", 1f, 125);
                     }
                 }
             }
@@ -306,12 +310,16 @@ namespace PrismPlayer.App.Graphics.Videos
                     if (appConfig.Get<PlayerControllerFadeStyle>(AXPlayerSetting.PlayerControllerFadeStyle) == PlayerControllerFadeStyle.Modern)
                     {
                         isControlVisible = false;
-                        progressiveBlurContainer.TransformTo("BlurOpacity", 0f, 150, Easing.InCubic);
+
+                        if (!legacyMode.Value)
+                            progressiveBlurContainer.TransformTo("BlurOpacity", 0f, 150, Easing.InCubic);
                     }
                     else
                     {
                         isControlVisible = false;
-                        progressiveBlurContainer.TransformTo("BlurOpacity", 0f, 150);
+
+                        if (!legacyMode.Value)
+                            progressiveBlurContainer.TransformTo("BlurOpacity", 0f, 150);
                     }
                 }
             }
