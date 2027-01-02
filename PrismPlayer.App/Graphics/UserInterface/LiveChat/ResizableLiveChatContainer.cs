@@ -26,7 +26,7 @@ namespace PrismPlayer.App.Graphics.UserInterface.LiveChat
         public static readonly Vector2 DefaultSize = new Vector2(320, 300);
         private static readonly Vector2 minimum_size = new Vector2(200, 160);
         private static readonly Vector2 maximum_size = new Vector2(800, 700);
-        private const float footer_height = 24;
+        private const float footer_height = 36;
 
         private readonly AXPlayerConfigManager config;
         private readonly Container viewport;
@@ -93,14 +93,14 @@ namespace PrismPlayer.App.Graphics.UserInterface.LiveChat
                                         Anchor = Anchor.CentreLeft,
                                         Origin = Anchor.CentreLeft,
                                         X = 7,
-                                        Size = new Vector2(12),
+                                        Size = new Vector2(18),
                                         Icon = MaterialSymbols.Filled.Eye,
                                         Colour = Color4.White,
                                     },
                                     new Container
                                     {
                                         RelativeSizeAxes = Axes.X,
-                                        Padding = new MarginPadding { Left = 12, Right = 6, Vertical = 2 },
+                                        Padding = new MarginPadding { Left = 12, Right = 6, Vertical = 8 },
                                         Child = transparencySlider = new TransparencySlider
                                         {
                                             RelativeSizeAxes = Axes.X,
@@ -164,7 +164,7 @@ namespace PrismPlayer.App.Graphics.UserInterface.LiveChat
 
             // Scale the content uniformly, and give it the remaining logical space to reflow text.
             float scale = CalculateFontScale(Size);
-            viewport.Size = new Vector2(Size.X, Math.Max(1, Size.Y - footer_height)) / scale;
+            viewport.Size = new Vector2(Size.X, Math.Max(1, Size.Y - (footer_height + 3))) / scale;
             viewport.Scale = new Vector2(scale);
         }
 
