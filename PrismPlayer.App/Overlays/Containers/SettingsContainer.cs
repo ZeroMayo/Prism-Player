@@ -2221,12 +2221,12 @@ namespace PrismPlayer.App.Overlays.Containers
 
             if (legacyMode.Value)
             {
-                showVersionOnWindowTitleOptionBase.Hide();
                 sponsorBlockConfigs.Hide();
                 customMixConfigs.Hide();
                 advancedBlur.Hide();
                 VideoMetadataDisplayAlignmentSetting.Hide();
                 WavySeekbar.Hide();
+                closeButtonActionBase.Hide();
             }
 
             if (host.Window?.SafeAreaPadding.Value.Total == Vector2.Zero)
