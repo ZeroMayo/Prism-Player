@@ -44,7 +44,7 @@ namespace PrismPlayer.App.Tests.Visual.UserInterface
 
                 addSection(content, AXPlayerStrings.Equalization, MaterialSymbols.Filled.SlidersH, AXPlayerStrings.Equalizer);
                 addSection(content, AXPlayerStrings.Spatial, MaterialSymbols.Filled.Globe, AXPlayerStrings.ReverbEffect, AXPlayerStrings.RotateParameters_Enabled);
-                addSection(content, AXPlayerStrings.DelayAndModulation, MaterialSymbols.Filled.Stopwatch, AXPlayerStrings.EchoEffect, AXPlayerStrings.ChorusEffect);
+                addSection(content, AXPlayerStrings.DelayAndModulation, MaterialSymbols.Filled.Stopwatch, AXPlayerStrings.EchoEffect, AXPlayerStrings.TremoloEffect, AXPlayerStrings.ChorusEffect);
                 addSection(content, AXPlayerStrings.DistortionAndLoFi, MaterialSymbols.Filled.Bolt, AXPlayerStrings.DistortionEffect, AXPlayerStrings.EightBitEffectEnabled);
                 addSection(content, AXPlayerStrings.Vocal, MaterialSymbols.Filled.Microphone, AXPlayerStrings.KaraokeMode);
 

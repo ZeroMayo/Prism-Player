@@ -39,6 +39,9 @@ namespace PrismPlayer.App.Tests.Visual.Config
                 audioEffectsConfig.GetBindable<float>(AudioEffectsSetting.EchoDelay).Value = 3.5f;
                 audioEffectsConfig.GetBindable<bool>(AudioEffectsSetting.EightBitEffectEnabled).Value = true;
                 audioEffectsConfig.GetBindable<float>(AudioEffectsSetting.EightBitEffectBitDepth).Value = 5;
+                audioEffectsConfig.GetBindable<bool>(AudioEffectsSetting.TremoloEnabled).Value = true;
+                audioEffectsConfig.GetBindable<float>(AudioEffectsSetting.TremoloRate).Value = 7;
+                audioEffectsConfig.GetBindable<float>(AudioEffectsSetting.TremoloDepth).Value = 0.8f;
                 audioEffectsConfig.GetBindable<bool>(AudioEffectsSetting.EqualizerEnabled).Value = true;
                 audioEffectsConfig.GetEqualizerGain(0).Value = 5;
                 audioEffectsConfig.GetEqualizerGain(9).Value = -4;
@@ -54,6 +57,9 @@ namespace PrismPlayer.App.Tests.Visual.Config
                 audioEffectsConfig.GetBindable<float>(AudioEffectsSetting.EchoDelay).Value = 0;
                 audioEffectsConfig.GetBindable<bool>(AudioEffectsSetting.EightBitEffectEnabled).Value = false;
                 audioEffectsConfig.GetBindable<float>(AudioEffectsSetting.EightBitEffectBitDepth).Value = 8;
+                audioEffectsConfig.GetBindable<bool>(AudioEffectsSetting.TremoloEnabled).Value = false;
+                audioEffectsConfig.GetBindable<float>(AudioEffectsSetting.TremoloRate).Value = 1;
+                audioEffectsConfig.GetBindable<float>(AudioEffectsSetting.TremoloDepth).Value = 0;
                 audioEffectsConfig.GetBindable<bool>(AudioEffectsSetting.EqualizerEnabled).Value = false;
                 audioEffectsConfig.GetEqualizerGain(0).Value = 0;
                 audioEffectsConfig.GetEqualizerGain(9).Value = 0;
@@ -65,12 +71,15 @@ namespace PrismPlayer.App.Tests.Visual.Config
                 audioEffectsConfig.GetBindable<bool>(AudioEffectsSetting.ReverbEnabled).Value
                 && audioEffectsConfig.GetBindable<bool>(AudioEffectsSetting.EchoEnabled).Value
                 && audioEffectsConfig.GetBindable<bool>(AudioEffectsSetting.EightBitEffectEnabled).Value
+                && audioEffectsConfig.GetBindable<bool>(AudioEffectsSetting.TremoloEnabled).Value
                 && audioEffectsConfig.GetBindable<bool>(AudioEffectsSetting.EqualizerEnabled).Value);
 
             AddAssert("parameter values are restored", () =>
                 audioEffectsConfig.GetBindable<float>(AudioEffectsSetting.ReverbWetMix).Value == 2.5f
                 && audioEffectsConfig.GetBindable<float>(AudioEffectsSetting.EchoDelay).Value == 3.5f
                 && audioEffectsConfig.GetBindable<float>(AudioEffectsSetting.EightBitEffectBitDepth).Value == 5
+                && audioEffectsConfig.GetBindable<float>(AudioEffectsSetting.TremoloRate).Value == 7
+                && audioEffectsConfig.GetBindable<float>(AudioEffectsSetting.TremoloDepth).Value == 0.8f
                 && audioEffectsConfig.GetEqualizerGain(0).Value == 5
                 && audioEffectsConfig.GetEqualizerGain(9).Value == -4);
         }

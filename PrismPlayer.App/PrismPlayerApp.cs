@@ -447,7 +447,7 @@ namespace PrismPlayer.App
             if (LoadFailed)
                 return base.OnExiting();
 
-            if (closeButtonAction.Value == CloseButtonAction.HideToTrayIcon && !QuitRequested)
+            if ((closeButtonAction.Value == CloseButtonAction.HideToTrayIcon && !QuitRequested) && (LegacyMode.Value == false))
             {
                 RequestHideToTrayIcon();
                 return true;

@@ -240,7 +240,7 @@ namespace PrismPlayer.App.Overlays.Containers
         private Bindable<string> discordPresenceButtonLabel;
 
         private readonly BindableBool discordPresenceButtonLabelCanBeShown = new BindableBool(true);
-        private Bindable<bool> adjustPitch, advancedSubtitles;
+        private Bindable<bool> adjustPitch, advancedSubtitles, legacyMode;
         private Bindable<VideoMetadataDisplayAlignment> videoMetadataDisplayAlignment;
         private Bindable<AspectRatioMethod> aspectRatioMethod;
         private Bindable<bool> fpsDisplay;
@@ -254,7 +254,7 @@ namespace PrismPlayer.App.Overlays.Containers
         private readonly BindableBool displayDropdownCanBeShown = new BindableBool(true);
         private FillFlowContainer<SettingsItemV2> scalingSettings = null!;
 
-        public SettingsItemV2 VideoQualitySettingsCore, AudioQualitySettingsCore;
+        public SettingsItemV2 VideoQualitySettingsCore, AudioQualitySettingsCore, advancedBlur;
         private FormEnumDropdown<LatencyMode>? reflexSetting;
 
         [Resolved]
@@ -282,6 +282,35 @@ namespace PrismPlayer.App.Overlays.Containers
                     break;
             }
         }
+
+        private void legacyModeChanged(ValueChangedEvent<bool> stream)
+        {
+            switch (stream.NewValue)
+            {
+                case false:
+
+                    if (legacyMode.Value != legacyModeCheckbox.Current.Value)
+                        restartDialogOverlay.OpenDialog();
+
+                    legacyMode.Value = stream.NewValue;
+                    break;
+
+                default:
+                    popupDialogOverlay.ShowDialog(
+                        AXPlayerStrings.LegacyMode,
+                        AXPlayerStrings.LegacyModeDialog,
+                        AXPlayerStrings.Yes,
+                        AXPlayerStrings.Cancel,
+                        okPressedAction: () => {
+                            legacyMode.Value = stream.NewValue;
+                            restartDialogOverlay.OpenDialog();
+                        },
+                        cancelPressedAction: () => legacyModeCheckbox.Current.Value = stream.OldValue);
+                    break;
+            }
+        }
+
+        private FormCheckBox legacyModeCheckbox;
 
         private void onAudioDeviceChanged(string _)
         {
@@ -553,6 +582,8 @@ namespace PrismPlayer.App.Overlays.Containers
             ui_font = appConfig.GetBindable<UIFont>(AXPlayerSetting.UIFont);
             caption_font = appConfig.GetBindable<CaptionFonts>(AXPlayerSetting.CaptionFont);
 
+            legacyMode = appConfig.GetBindable<bool>(AXPlayerSetting.LegacyMode);
+
             exportStorage = storage.GetStorageForDirectory(@"exports");
 
             updateInfomationText = game.UpdateManagerVersionText.GetBoundCopy();
@@ -820,7 +851,7 @@ namespace PrismPlayer.App.Overlays.Containers
                                                                 Bottom = 4,
                                                             }
                                                         },
-                                                        new SettingsItemV2(new FormEnumDropdown<VideoMetadataDisplayAlignment>
+                                                        VideoMetadataDisplayAlignmentSetting = new SettingsItemV2(new FormEnumDropdown<VideoMetadataDisplayAlignment>
                                                         {
                                                             Caption = VideoMetadataDisplayAlignmentStrings.VideoMetadataDisplayAlignmentSetting,
                                                             Current = videoMetadataDisplayAlignment,
@@ -832,7 +863,7 @@ namespace PrismPlayer.App.Overlays.Containers
                                                             Caption = AXPlayerStrings.ColourScheme,
                                                             Current = colourSchemeBindable,
                                                             Icon = MaterialSymbols.Filled.Palette,
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = appConfig.Get<bool>(AXPlayerSetting.LegacyMode) ? FormControlCornerType.Top : FormControlCornerType.Center,
                                                         }),
                                                         new SettingsItemV2(new FormEnumDropdown<UIFont>
                                                         {
@@ -892,7 +923,7 @@ namespace PrismPlayer.App.Overlays.Containers
                                                             Caption = AXPlayerStrings.PlayerControllerFadeStyle,
                                                             Icon = MaterialSymbols.Filled.Eye,
                                                             Current = appConfig.GetBindable<PlayerControllerFadeStyle>(AXPlayerSetting.PlayerControllerFadeStyle),
-                                                            CornerType = FormControlCornerType.Top,
+                                                            CornerType = appConfig.Get<bool>(AXPlayerSetting.LegacyMode) ? FormControlCornerType.None : FormControlCornerType.Top,
                                                         })
                                                         {
                                                             Margin = new MarginPadding
@@ -900,13 +931,26 @@ namespace PrismPlayer.App.Overlays.Containers
                                                                 Top = 4,
                                                             }
                                                         },
-                                                        new SettingsItemV2(new FormCheckBox
+                                                        WavySeekbar = new SettingsItemV2(new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.WavySeekbar,
                                                             Icon = MaterialSymbols.Filled.SlidersH,
                                                             Current = appConfig.GetBindable<bool>(AXPlayerSetting.WavySeekBar),
                                                             CornerType = FormControlCornerType.Bottom,
                                                         }),
+                                                        new SettingsItemV2(legacyModeCheckbox = new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.LegacyMode,
+                                                            Icon = MaterialSymbols.Filled.Cog,
+                                                            Current = { Value = legacyMode.Value },
+                                                            CornerType = FormControlCornerType.None,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
                                                         new SettingsSectionHeader
                                                         {
                                                             Name = "Graphics Settings",
@@ -1035,7 +1079,7 @@ namespace PrismPlayer.App.Overlays.Containers
                                                         {
                                                             Note = { BindTarget = reflexNotice },
                                                         },
-                                                        new SettingsItemV2(new FormCheckBox
+                                                        advancedBlur = new SettingsItemV2(new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.EnableAdvancedBlurs,
                                                             Icon = MaterialSymbols.Filled.Bolt,
@@ -1368,49 +1412,60 @@ namespace PrismPlayer.App.Overlays.Containers
                                                             CornerType = FormControlCornerType.None,
                                                             Hotkey = new Hotkey(GlobalAction.ToggleSmoothPlaybackSpeed)
                                                         }),
-                                                        new SettingsSectionHeader
+                                                        sponsorBlockConfigs = new FillFlowContainer
                                                         {
-                                                            Name = "SponsorBlock Settings",
-                                                            Icon = MaterialSymbols.Filled.FastForward,
-                                                            Title = AXPlayerStrings.SponsorBlock,
+                                                            Direction = FillDirection.Vertical,
+                                                            RelativeSizeAxes = Axes.X,
+                                                            AutoSizeAxes = Axes.Y,
+                                                            Masking = true,
+                                                            Spacing = new Vector2(0, 2),
+                                                            Children = new Drawable[]
+                                                            {
+                                                                new SettingsSectionHeader
+                                                                {
+                                                                    Name = "SponsorBlock Settings",
+                                                                    Icon = MaterialSymbols.Filled.FastForward,
+                                                                    Title = AXPlayerStrings.SponsorBlock,
+                                                                },
+                                                                new SettingsItemV2(new FormCheckBox
+                                                                {
+                                                                    Caption = AXPlayerStrings.SponsorBlockEnabled,
+                                                                    HintText = AXPlayerStrings.SponsorBlockEnabledDescription,
+                                                                    Icon = MaterialSymbols.Filled.FastForward,
+                                                                    Current = appConfig.GetBindable<bool>(AXPlayerSetting.SponsorBlockEnabled),
+                                                                    CornerType = FormControlCornerType.Top,
+                                                                }),
+                                                                new SettingsItemV2(new FormCheckBox
+                                                                {
+                                                                    Caption = AXPlayerStrings.SponsorBlockAutoSkip,
+                                                                    HintText = AXPlayerStrings.SponsorBlockAutoSkipDescription,
+                                                                    Icon = MaterialSymbols.Filled.FastForward,
+                                                                    Current = appConfig.GetBindable<bool>(AXPlayerSetting.SponsorBlockAutoSkip),
+                                                                    CornerType = FormControlCornerType.Center,
+                                                                }),
+                                                                new SettingsItemV2(new FormCheckBox
+                                                                {
+                                                                    Caption = AXPlayerStrings.SponsorBlockNotifyOnSkip,
+                                                                    HintText = AXPlayerStrings.SponsorBlockNotifyOnSkipDescription,
+                                                                    Icon = MaterialSymbols.Filled.InfoCircle,
+                                                                    Current = appConfig.GetBindable<bool>(AXPlayerSetting.SponsorBlockNotifyOnSkip),
+                                                                    CornerType = FormControlCornerType.Center,
+                                                                }),
+                                                                new SettingsItemV2(new FormCheckBox
+                                                                {
+                                                                    Caption = AXPlayerStrings.SponsorBlockUnMuteMutedSegments,
+                                                                    Icon = MaterialSymbols.Filled.VolumeMute,
+                                                                    Current = appConfig.GetBindable<bool>(AXPlayerSetting.SponsorBlockUnMuteMutedSegments),
+                                                                    CornerType = FormControlCornerType.Center,
+                                                                }),
+                                                                new SettingsItemV2(sponsorBlockCategoryCheckboxes = new SponsorBlockCategoryCheckboxes
+                                                                {
+                                                                    Caption = AXPlayerStrings.SponsorBlockCategories,
+                                                                    Icon = MaterialSymbols.Filled.List,
+                                                                    CornerType = FormControlCornerType.Bottom,
+                                                                }),
+                                                            },
                                                         },
-                                                        new SettingsItemV2(new FormCheckBox
-                                                        {
-                                                            Caption = AXPlayerStrings.SponsorBlockEnabled,
-                                                            HintText = AXPlayerStrings.SponsorBlockEnabledDescription,
-                                                            Icon = MaterialSymbols.Filled.FastForward,
-                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.SponsorBlockEnabled),
-                                                            CornerType = FormControlCornerType.Top,
-                                                        }),
-                                                        new SettingsItemV2(new FormCheckBox
-                                                        {
-                                                            Caption = AXPlayerStrings.SponsorBlockAutoSkip,
-                                                            HintText = AXPlayerStrings.SponsorBlockAutoSkipDescription,
-                                                            Icon = MaterialSymbols.Filled.FastForward,
-                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.SponsorBlockAutoSkip),
-                                                            CornerType = FormControlCornerType.Center,
-                                                        }),
-                                                        new SettingsItemV2(new FormCheckBox
-                                                        {
-                                                            Caption = AXPlayerStrings.SponsorBlockNotifyOnSkip,
-                                                            HintText = AXPlayerStrings.SponsorBlockNotifyOnSkipDescription,
-                                                            Icon = MaterialSymbols.Filled.InfoCircle,
-                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.SponsorBlockNotifyOnSkip),
-                                                            CornerType = FormControlCornerType.Center,
-                                                        }),
-                                                        new SettingsItemV2(new FormCheckBox
-                                                        {
-                                                            Caption = AXPlayerStrings.SponsorBlockUnMuteMutedSegments,
-                                                            Icon = MaterialSymbols.Filled.VolumeMute,
-                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.SponsorBlockUnMuteMutedSegments),
-                                                            CornerType = FormControlCornerType.Center,
-                                                        }),
-                                                        new SettingsItemV2(sponsorBlockCategoryCheckboxes = new SponsorBlockCategoryCheckboxes
-                                                        {
-                                                            Caption = AXPlayerStrings.SponsorBlockCategories,
-                                                            Icon = MaterialSymbols.Filled.List,
-                                                            CornerType = FormControlCornerType.Bottom,
-                                                        }),
                                                         new SettingsSectionHeader
                                                         {
                                                             Name = "DeArrow Settings",
@@ -1441,35 +1496,46 @@ namespace PrismPlayer.App.Overlays.Containers
                                                             Current = appConfig.GetBindable<bool>(AXPlayerSetting.DeArrowFilmstripThumbnails),
                                                             CornerType = FormControlCornerType.Bottom,
                                                         }),
-                                                        new SettingsSectionHeader
+                                                        customMixConfigs = new FillFlowContainer
                                                         {
-                                                            Name = "Custom Mix Settings",
-                                                            Icon = MaterialSymbols.Filled.ExchangeAlt,
-                                                            Title = AXPlayerStrings.CustomMix,
+                                                            Direction = FillDirection.Vertical,
+                                                            RelativeSizeAxes = Axes.X,
+                                                            AutoSizeAxes = Axes.Y,
+                                                            Masking = true,
+                                                            Spacing = new Vector2(0, 2),
+                                                            Children = new Drawable[]
+                                                            {
+                                                                new SettingsSectionHeader
+                                                                {
+                                                                    Name = "Custom Mix Settings",
+                                                                    Icon = MaterialSymbols.Filled.ExchangeAlt,
+                                                                    Title = AXPlayerStrings.CustomMix,
+                                                                },
+                                                                new SettingsItemV2(new FormCheckBox
+                                                                {
+                                                                    Caption = AXPlayerStrings.CustomMix,
+                                                                    Icon = MaterialSymbols.Filled.ExchangeAlt,
+                                                                    Current = appConfig.GetBindable<bool>(AXPlayerSetting.CustomMixEnabled),
+                                                                    CornerType = FormControlCornerType.Top,
+                                                                }),
+                                                                new SettingsItemV2(new FormCheckBox
+                                                                {
+                                                                    Caption = AXPlayerStrings.CustomMixSilenceTrim,
+                                                                    Icon = MaterialSymbols.Filled.ExchangeAlt,
+                                                                    Current = appConfig.GetBindable<bool>(AXPlayerSetting.CustomMixSilenceTrim),
+                                                                    CornerType = FormControlCornerType.Center,
+                                                                }),
+                                                                new SettingsItemV2(new FormSliderBar<float>
+                                                                {
+                                                                    Caption = AXPlayerStrings.CustomMixDefaultDuration,
+                                                                    Icon = MaterialSymbols.Filled.ExchangeAlt,
+                                                                    Current = appConfig.GetBindable<float>(AXPlayerSetting.CustomMixDefaultDuration),
+                                                                    KeyboardStep = (float)CustomMixBars.SECONDS_PER_BAR,
+                                                                    LabelFormat = value => AXPlayerStrings.CustomMixBars((int)CustomMixBars.FromSeconds(value)),
+                                                                    CornerType = FormControlCornerType.Bottom,
+                                                                }),
+                                                            }
                                                         },
-                                                        new SettingsItemV2(new FormCheckBox
-                                                        {
-                                                            Caption = AXPlayerStrings.CustomMix,
-                                                            Icon = MaterialSymbols.Filled.ExchangeAlt,
-                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.CustomMixEnabled),
-                                                            CornerType = FormControlCornerType.Top,
-                                                        }),
-                                                        new SettingsItemV2(new FormCheckBox
-                                                        {
-                                                            Caption = AXPlayerStrings.CustomMixSilenceTrim,
-                                                            Icon = MaterialSymbols.Filled.ExchangeAlt,
-                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.CustomMixSilenceTrim),
-                                                            CornerType = FormControlCornerType.Center,
-                                                        }),
-                                                        new SettingsItemV2(new FormSliderBar<float>
-                                                        {
-                                                            Caption = AXPlayerStrings.CustomMixDefaultDuration,
-                                                            Icon = MaterialSymbols.Filled.ExchangeAlt,
-                                                            Current = appConfig.GetBindable<float>(AXPlayerSetting.CustomMixDefaultDuration),
-                                                            KeyboardStep = (float)CustomMixBars.SECONDS_PER_BAR,
-                                                            LabelFormat = value => AXPlayerStrings.CustomMixBars((int)CustomMixBars.FromSeconds(value)),
-                                                            CornerType = FormControlCornerType.Bottom,
-                                                        }),
                                                         new SettingsSectionHeader
                                                         {
                                                             Name = "VFX Settings",
@@ -1892,7 +1958,7 @@ namespace PrismPlayer.App.Overlays.Containers
                                                             AutoSizeAxes = Axes.Y,
                                                             Anchor = Anchor.TopCentre,
                                                             Origin = Anchor.TopCentre,
-                                                            Direction = FillDirection.Horizontal,
+                                                            Direction = appConfig.Get<bool>(AXPlayerSetting.LegacyMode) ? FillDirection.Vertical : FillDirection.Horizontal,
                                                             Margin = new MarginPadding { Top = 12 },
                                                             Children = new Drawable[]
                                                             {
@@ -1910,7 +1976,7 @@ namespace PrismPlayer.App.Overlays.Containers
                                                                         {
                                                                             Width = 100,
                                                                             Height = 100,
-                                                                            Texture = textures.Get(@"PrismPlayer-Icon"),
+                                                                            Texture = textures.Get(appConfig.Get<bool>(AXPlayerSetting.LegacyMode) ? @"YouTubePlayerEXLogo" : @"PrismPlayer-Icon"),
                                                                             FillMode = FillMode.Fit,
                                                                         }
                                                                     },
@@ -1926,7 +1992,7 @@ namespace PrismPlayer.App.Overlays.Containers
                                                                         new ProjectYomiTextFlowContainer(f => f.Font = PrismPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"))
                                                                         {
                                                                             AutoSizeAxes = Axes.Both,
-                                                                            Text = "Prism Player",
+                                                                            Text = appConfig.Get<bool>(AXPlayerSetting.LegacyMode) ? "YouTube Player EX" : "Prism Player",
                                                                             TextAnchor = Anchor.Centre,
                                                                             Colour = overlayColourProvider.Content2,
                                                                         },
@@ -1936,6 +2002,8 @@ namespace PrismPlayer.App.Overlays.Containers
                                                                             f.Colour = overlayColourProvider.Content2;
                                                                         })
                                                                         {
+                                                                            Anchor = appConfig.Get<bool>(AXPlayerSetting.LegacyMode) ? Anchor.TopCentre : Anchor.TopLeft,
+                                                                            Origin = appConfig.Get<bool>(AXPlayerSetting.LegacyMode) ? Anchor.TopCentre : Anchor.TopLeft,
                                                                             Margin = new MarginPadding { Top = 4 },
                                                                             AutoSizeAxes = Axes.Both,
                                                                         },
@@ -1945,6 +2013,8 @@ namespace PrismPlayer.App.Overlays.Containers
                                                                             f.Colour = overlayColourProvider.Content2;
                                                                         })
                                                                         {
+                                                                            Anchor = appConfig.Get<bool>(AXPlayerSetting.LegacyMode) ? Anchor.TopCentre : Anchor.TopLeft,
+                                                                            Origin = appConfig.Get<bool>(AXPlayerSetting.LegacyMode) ? Anchor.TopCentre : Anchor.TopLeft,
                                                                             Margin = new MarginPadding { Top = 4 },
                                                                             AutoSizeAxes = Axes.Both,
                                                                         },
@@ -2102,6 +2172,8 @@ namespace PrismPlayer.App.Overlays.Containers
 
             //releaseStreamDropdown.Current.BindValueChanged(releaseStreamChanged);
 
+            legacyModeCheckbox.Current.BindValueChanged(legacyModeChanged);
+
             wasapiExperimental.Current.ValueChanged += _ => onAudioDeviceChanged(string.Empty);
 
             VideoQualitySettingsCore.Hide();
@@ -2149,6 +2221,16 @@ namespace PrismPlayer.App.Overlays.Containers
                 ShowVideoMetadataOnWindowTitleOptionBase.Hide();
                 showVersionOnWindowTitleOptionBase.Hide();
                 closeButtonActionBase.Hide();
+            }
+
+            if (legacyMode.Value)
+            {
+                showVersionOnWindowTitleOptionBase.Hide();
+                sponsorBlockConfigs.Hide();
+                customMixConfigs.Hide();
+                advancedBlur.Hide();
+                VideoMetadataDisplayAlignmentSetting.Hide();
+                WavySeekbar.Hide();
             }
 
             if (host.Window?.SafeAreaPadding.Value.Total == Vector2.Zero)
@@ -2505,7 +2587,7 @@ namespace PrismPlayer.App.Overlays.Containers
 
         private SettingsItemV2 closeButtonActionBase;
 
-        private SettingsItemV2 ShowVideoMetadataOnWindowTitleOptionBase;
+        private SettingsItemV2 ShowVideoMetadataOnWindowTitleOptionBase, VideoMetadataDisplayAlignmentSetting, WavySeekbar;
         private SettingsItemV2 showVersionOnWindowTitleOptionBase;
         private Bindable<SettingsNote.Data> hwAccelNote = new Bindable<SettingsNote.Data>();
         private Bindable<SettingsNote.Data> reflexNotice = new Bindable<SettingsNote.Data>();
@@ -2594,7 +2676,7 @@ namespace PrismPlayer.App.Overlays.Containers
         private LinkFlowContainer dislikeCounterCredits, madeByText, gameVersion;
         private FormCheckBox discordPresenceEnabledCheckbox;
         private FormTextBox discordPresenceDetailsTextBox, discordPresenceStateTextBox, discordPresenceButtonLabelTextBox;
-        private FillFlowContainer volumeOptions, screenshotOptions, screenshotUIOptions, customCaptionFontsOptions, eightiesTvEffectOptions;
+        private FillFlowContainer volumeOptions, screenshotOptions, screenshotUIOptions, customCaptionFontsOptions, eightiesTvEffectOptions, sponsorBlockConfigs, customMixConfigs;
 
         private FormEnumDropdown<GCLatencyMode> latencyModeDropdown;
 

@@ -1651,4 +1651,19 @@
   <data name="parallax" xml:space="preserve">
     <value>视差</value>
   </data>
+  <data name="tremolo_effect" xml:space="preserve">
+    <value>颤音</value>
+  </data>
+  <data name="tremolo_rate" xml:space="preserve">
+    <value>速率 (Hz)</value>
+  </data>
+  <data name="tremolo_depth" xml:space="preserve">
+    <value>深度</value>
+  </data>
+  <data name="legacy_mode" xml:space="preserve">
+    <value>旧版模式</value>
+  </data>
+  <data name="legacy_mode_dialog" xml:space="preserve">
+    <value>恢复到 YouTube Player EX 时代的界面。使用此模式时，部分功能会受到限制。请重启应用以试用。</value>
+  </data>
 </root>

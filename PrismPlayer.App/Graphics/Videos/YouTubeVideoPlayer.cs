@@ -207,6 +207,8 @@ namespace PrismPlayer.App.Graphics.Videos
 
         private Bindable<bool> useNewSubtitlesFeature = null!;
 
+        private Bindable<bool> legacyMode;
+
         private Bindable<bool> sponsorBlockEnabled = null!, sponsorBlockAutoSkip = null!, sponsorBlockNotifyOnSkip = null!, sponsorBlockUnMuteMutedSegments = null!;
         private Bindable<string> sponsorBlockCategories = null!;
         private SponsorBlockCategory[] sponsorBlockSelectedCategories = Array.Empty<SponsorBlockCategory>();
@@ -345,6 +347,8 @@ namespace PrismPlayer.App.Graphics.Videos
             track = tracks.GetFromStream(File.OpenRead(fileName_Audio), fileName_Audio);
             PlaybackSpeed = new Bindable<double>(1);
             uiLanguage = app.CurrentLanguage.GetBoundCopy();
+
+            legacyMode = config.GetBindable<bool>(AXPlayerSetting.LegacyMode);
 
             isLiveChatInvisible = sessionStatics.GetBindable<bool>(Static.IsLiveChatInvisible);
             this.customCaptionFonts = customCaptionFonts;
@@ -552,6 +556,20 @@ namespace PrismPlayer.App.Graphics.Videos
             niconicoCommentsFontSize.BindValueChanged(size => niconicoCommentOverlay.FontSize = size.NewValue, true);
             niconicoCommentsFade.BindValueChanged(fade => niconicoCommentOverlay.FadeComments = fade.NewValue, true);
 
+            if (legacyMode.Value)
+            {
+                liveChatOverlayContainer.Margin = new MarginPadding
+                {
+                    Right = 16,
+                    Bottom = 110,
+                };
+                liveChatToggleButton.Margin = new MarginPadding
+                {
+                    Right = 16,
+                    Bottom = 110,
+                };
+            }
+
             niconicoCommentsEnabled.BindValueChanged(enabled =>
             {
                 if (enabled.NewValue)
@@ -598,7 +616,7 @@ namespace PrismPlayer.App.Graphics.Videos
                 {
                     if (visible.NewValue)
                     {
-                        if (isControlVisible)
+                        if (isControlVisible && legacyMode.Value == false)
                             progressiveBlurContainer.BlurOpacity = 1f;
 
                         keyBindingAnimations.Show();
@@ -609,7 +627,7 @@ namespace PrismPlayer.App.Graphics.Videos
                     }
                     else
                     {
-                        if (isControlVisible)
+                        if (isControlVisible && legacyMode.Value == false)
                             progressiveBlurContainer.BlurOpacity = 0f;
 
                         keyBindingAnimations.Hide();

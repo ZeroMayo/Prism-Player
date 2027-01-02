@@ -1650,4 +1650,19 @@
   <data name="parallax" xml:space="preserve">
     <value>시차 효과</value>
   </data>
+  <data name="tremolo_effect" xml:space="preserve">
+    <value>트레몰로</value>
+  </data>
+  <data name="tremolo_rate" xml:space="preserve">
+    <value>레이트 (Hz)</value>
+  </data>
+  <data name="tremolo_depth" xml:space="preserve">
+    <value>깊이</value>
+  </data>
+  <data name="legacy_mode" xml:space="preserve">
+    <value>레거시 모드</value>
+  </data>
+  <data name="legacy_mode_dialog" xml:space="preserve">
+    <value>YouTube Player EX 시절의 UI로 되돌아갑니다. 이 기능 사용 시 일부 기능이 제한됩니다. 앱을 다시 시작하여 체험해보세요.</value>
+  </data>
 </root>

@@ -220,7 +220,7 @@ namespace PrismPlayer.App.Screens
 
         private ProjectYomiTextFlowContainer debugInfo;
 
-        private FormCheckBox reverbToggle, rotateToggle, echoToggle, distortionToggle, karaokeToggle, chorusToggle, eightBitToggle, equalizerToggle;
+        private FormCheckBox reverbToggle, rotateToggle, echoToggle, distortionToggle, karaokeToggle, chorusToggle, eightBitToggle, equalizerToggle, tremoloToggle;
 
         private BufferedContainer videoScalingContainer;
 
@@ -283,8 +283,8 @@ namespace PrismPlayer.App.Screens
 #nullable disable
 
         //effects
-        private Bindable<bool> reverbEnabled, rotateEnabled, echoEnabled, distortionEnabled, karaokeEnabled, chorusEnabled, eightBitEnabled, equalizerEnabled;
-        private FillFlowContainer reverbSettings, rotateSettings, echoSettings, distortionSettings, karaokeSettings, chorusSettings, eightBitSettings, equalizerSettings;
+        private Bindable<bool> reverbEnabled, rotateEnabled, echoEnabled, distortionEnabled, karaokeEnabled, chorusEnabled, eightBitEnabled, equalizerEnabled, tremoloEnabled;
+        private FillFlowContainer reverbSettings, rotateSettings, echoSettings, distortionSettings, karaokeSettings, chorusSettings, eightBitSettings, equalizerSettings, tremoloSettings;
 
         //audio effect presets
         private FormTextBox audioEffectPresetNameBox;

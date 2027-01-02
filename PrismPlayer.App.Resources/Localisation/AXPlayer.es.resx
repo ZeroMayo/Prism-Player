@@ -1650,4 +1650,19 @@
   <data name="parallax" xml:space="preserve">
     <value>Paralaje</value>
   </data>
+  <data name="tremolo_effect" xml:space="preserve">
+    <value>Trémolo</value>
+  </data>
+  <data name="tremolo_rate" xml:space="preserve">
+    <value>Frecuencia (Hz)</value>
+  </data>
+  <data name="tremolo_depth" xml:space="preserve">
+    <value>Profundidad</value>
+  </data>
+  <data name="legacy_mode" xml:space="preserve">
+    <value>Modo clásico</value>
+  </data>
+  <data name="legacy_mode_dialog" xml:space="preserve">
+    <value>Vuelve a la interfaz de la época de YouTube Player EX. Algunas funciones estarán restringidas al usar este modo. Reinicia la aplicación para probarlo.</value>
+  </data>
 </root>

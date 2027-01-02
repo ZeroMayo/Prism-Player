@@ -1650,4 +1650,19 @@
   <data name="parallax" xml:space="preserve">
     <value>視差</value>
   </data>
+  <data name="tremolo_effect" xml:space="preserve">
+    <value>トレモロ</value>
+  </data>
+  <data name="tremolo_rate" xml:space="preserve">
+    <value>速度 (Hz)</value>
+  </data>
+  <data name="tremolo_depth" xml:space="preserve">
+    <value>深さ</value>
+  </data>
+  <data name="legacy_mode" xml:space="preserve">
+    <value>レガシーモード</value>
+  </data>
+  <data name="legacy_mode_dialog" xml:space="preserve">
+    <value>YouTube Player EX 時代の UI に戻します。このモードでは一部の機能が制限されます。アプリを再起動してお試しください。</value>
+  </data>
 </root>

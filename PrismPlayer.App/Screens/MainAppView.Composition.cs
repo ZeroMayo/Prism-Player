@@ -101,6 +101,7 @@ namespace PrismPlayer.App.Screens
             distortionEnabled = audioEffectsConfig.GetBindable<bool>(AudioEffectsSetting.DistortionEnabled);
             karaokeEnabled = audioEffectsConfig.GetBindable<bool>(AudioEffectsSetting.KaraokeEnabled);
             chorusEnabled = audioEffectsConfig.GetBindable<bool>(AudioEffectsSetting.ChorusEnabled);
+            tremoloEnabled = audioEffectsConfig.GetBindable<bool>(AudioEffectsSetting.TremoloEnabled);
             eightBitEnabled = audioEffectsConfig.GetBindable<bool>(AudioEffectsSetting.EightBitEffectEnabled);
             equalizerEnabled = audioEffectsConfig.GetBindable<bool>(AudioEffectsSetting.EqualizerEnabled);
 
@@ -2855,6 +2856,36 @@ namespace PrismPlayer.App.Screens
                                                                 }),
                                                             }
                                                         },
+                                                        new SettingsItemV2(tremoloToggle = new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.TremoloEffect,
+                                                            Current = tremoloEnabled,
+                                                            DynamicCornerType = true,
+                                                        }),
+                                                        tremoloSettings = new FillFlowContainer
+                                                        {
+                                                            Direction = FillDirection.Vertical,
+                                                            RelativeSizeAxes = Axes.X,
+                                                            AutoSizeAxes = Axes.Y,
+                                                            Masking = true,
+                                                            Spacing = new Vector2(0, 4),
+                                                            Children = new Drawable[]
+                                                            {
+                                                                new SettingsItemV2(new FormSliderBar<float>
+                                                                {
+                                                                    Caption = AXPlayerStrings.TremoloRate,
+                                                                    Current = audioEffectsConfig.GetBindable<float>(AudioEffectsSetting.TremoloRate),
+                                                                    CornerType = FormControlCornerType.Center,
+                                                                }),
+                                                                new SettingsItemV2(new FormSliderBar<float>
+                                                                {
+                                                                    Caption = AXPlayerStrings.TremoloDepth,
+                                                                    Current = audioEffectsConfig.GetBindable<float>(AudioEffectsSetting.TremoloDepth),
+                                                                    DisplayAsPercentage = true,
+                                                                    CornerType = FormControlCornerType.Bottom,
+                                                                }),
+                                                            }
+                                                        },
                                                         new SettingsItemV2(chorusToggle = new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.ChorusEffect,
@@ -4603,6 +4634,14 @@ namespace PrismPlayer.App.Screens
                 updateAudioEffectsVisibility();
             });
 
+            tremoloEnabled.BindValueChanged(_ =>
+            {
+                tremoloSettings.ClearTransforms();
+                tremoloSettings.AutoSizeDuration = 400;
+                tremoloSettings.AutoSizeEasing = Easing.OutQuint;
+                updateAudioEffectsVisibility();
+            });
+
             eightBitEnabled.BindValueChanged(_ =>
             {
                 eightBitSettings.ClearTransforms();
@@ -4700,6 +4739,13 @@ namespace PrismPlayer.App.Screens
 
                     karaokeSettings.AutoSizeAxes = karaokeEnabled.Value != false ? Axes.Y : Axes.None;
                     karaokeToggle.CornerType = karaokeEnabled.Value != false ? FormControlCornerType.Top : FormControlCornerType.None;
+
+                    // tremolo
+                    if (!tremoloEnabled.Value)
+                        tremoloSettings.ResizeHeightTo(0, 400, Easing.OutQuint);
+
+                    tremoloSettings.AutoSizeAxes = tremoloEnabled.Value ? Axes.Y : Axes.None;
+                    tremoloToggle.CornerType = tremoloEnabled.Value ? FormControlCornerType.Top : FormControlCornerType.None;
 
                     //chorus
                     if (chorusEnabled.Value == false)

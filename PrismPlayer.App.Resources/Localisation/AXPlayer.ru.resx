@@ -1651,4 +1651,19 @@
   <data name="parallax" xml:space="preserve">
     <value>Параллакс</value>
   </data>
+  <data name="tremolo_effect" xml:space="preserve">
+    <value>Тремоло</value>
+  </data>
+  <data name="tremolo_rate" xml:space="preserve">
+    <value>Частота (Гц)</value>
+  </data>
+  <data name="tremolo_depth" xml:space="preserve">
+    <value>Глубина</value>
+  </data>
+  <data name="legacy_mode" xml:space="preserve">
+    <value>Классический режим</value>
+  </data>
+  <data name="legacy_mode_dialog" xml:space="preserve">
+    <value>Вернуться к интерфейсу времён YouTube Player EX. В этом режиме некоторые функции ограничены. Перезапустите приложение, чтобы попробовать его.</value>
+  </data>
 </root>

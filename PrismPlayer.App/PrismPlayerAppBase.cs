@@ -99,6 +99,8 @@ namespace PrismPlayer.App
 
         private Bindable<string> frameworkLocale = null!;
 
+        protected Bindable<bool> LegacyMode;
+
         private IBindable<LocalisationParameters> localisationParameters = null!;
 
         protected AXPlayerConfigManager LocalConfig { get; private set; }
@@ -213,6 +215,7 @@ namespace PrismPlayer.App
             LocalConfig ??= new AXPlayerConfigManager(Storage);
 
             UseSystemCursor = LocalConfig.GetBindable<bool>(AXPlayerSetting.UseSystemCursor);
+            LegacyMode = LocalConfig.GetBindable<bool>(AXPlayerSetting.LegacyMode);
 
             UseSystemCursor.BindValueChanged(enabled =>
             {
@@ -550,6 +553,13 @@ namespace PrismPlayer.App
         private Bindable<float> eightBitEffectDownsampleRatio = null!;
         private readonly EightBitAudioProcessor eightBitAudioProcessor = new EightBitAudioProcessor();
 
+        private Bindable<bool> tremoloEnabled = null!;
+        private Bindable<float> tremoloRate = null!, tremoloDepth = null!;
+        private readonly TremoloAudioProcessor tremoloProcessor = new TremoloAudioProcessor();
+        private DSPProcedure tremoloDsp;
+        private float[] tremoloBuffer = Array.Empty<float>();
+        private int tremoloSampleRate, tremoloChannels, tremoloFormatFailures;
+
         private Bindable<bool> equalizerEnabled = null!;
         private Bindable<float>[] equalizerGains = null!;
         private TenBandEqualizerEffect equalizerEffect;
@@ -588,6 +598,9 @@ namespace PrismPlayer.App
                 if (eightBitEffectEnabled != null && eightBitEffectEnabled.Value)
                     Audio.TrackMixer.RemoveDSP(_eightBitDsp);
 
+                if (tremoloEnabled != null && tremoloEnabled.Value)
+                    Audio.TrackMixer.RemoveDSP(tremoloDsp);
+
                 equalizerEffect?.Dispose();
                 equalizerEffect = null;
 
@@ -614,6 +627,8 @@ namespace PrismPlayer.App
                 chorusMinSweep = null;
                 chorusMaxSweep = null;
                 chorusRate = null;
+                tremoloEnabled = null;
+                tremoloDsp = null;
                 eightBitEffectEnabled = null;
                 eightBitEffectBitDepth = null;
                 eightBitEffectDownsampleRatio = null;
@@ -869,6 +884,25 @@ namespace PrismPlayer.App
                 }, true);
                 #endregion
 
+                #region Tremolo
+                tremoloRate = AudioEffectsConfig.GetBindable<float>(AudioEffectsSetting.TremoloRate);
+                tremoloDepth = AudioEffectsConfig.GetBindable<float>(AudioEffectsSetting.TremoloDepth);
+                tremoloDsp = new DSPProcedure(TremoloDspCallback);
+                tremoloEnabled = AudioEffectsConfig.GetBindable<bool>(AudioEffectsSetting.TremoloEnabled);
+                tremoloEnabled.BindValueChanged(enabled =>
+                {
+                    if (enabled.NewValue)
+                    {
+                        tremoloProcessor.Reset();
+                        tremoloSampleRate = 0;
+                        tremoloFormatFailures = 0;
+                        Audio.TrackMixer.AddDSP(tremoloDsp, 1);
+                    }
+                    else
+                        Audio.TrackMixer.RemoveDSP(tremoloDsp);
+                }, true);
+                #endregion
+
                 #region Equalizer
                 equalizerEffect = new TenBandEqualizerEffect(Audio.TrackMixer);
 
@@ -934,6 +968,55 @@ namespace PrismPlayer.App
             Marshal.Copy(samples, 0, buffer, sampleCount);
         }
 
+        private void TremoloDspCallback(int handle, int channel, IntPtr buffer, int length, IntPtr user)
+        {
+            int count = length / sizeof(float);
+            if (count <= 0)
+                return;
+
+            if (tremoloSampleRate == 0)
+            {
+                try
+                {
+                    ChannelInfo info = Bass.ChannelGetInfo(handle);
+                    tremoloSampleRate = info.Frequency;
+                    tremoloChannels = info.Channels;
+                }
+                catch (BassException)
+                {
+                    // BASS may briefly report an invalid handle during initialization.
+                    if (++tremoloFormatFailures < 32)
+                        return;
+                }
+
+                if (tremoloSampleRate <= 0 || tremoloChannels <= 0)
+                {
+                    if (++tremoloFormatFailures < 32)
+                    {
+                        tremoloSampleRate = 0;
+                        return;
+                    }
+
+                    // The framework mixer uses 44100 Hz stereo when channel info is unavailable.
+                    tremoloSampleRate = 44100;
+                    tremoloChannels = 2;
+                }
+            }
+
+            if (tremoloSampleRate <= 0 || tremoloChannels <= 0)
+            {
+                tremoloSampleRate = 0;
+                return;
+            }
+
+            if (tremoloBuffer.Length < count)
+                tremoloBuffer = new float[count];
+
+            Marshal.Copy(buffer, tremoloBuffer, 0, count);
+            tremoloProcessor.Process(tremoloBuffer, count, tremoloChannels, tremoloSampleRate, tremoloRate.Value, tremoloDepth.Value);
+            Marshal.Copy(tremoloBuffer, 0, buffer, count);
+        }
+
         public virtual void AttemptExit(bool forceQuit = false)
         {
             if (!OnExiting())
@@ -981,17 +1064,34 @@ namespace PrismPlayer.App
             if (Host.Window == null)
                 return;
 
-            currentWindowCustomTitle = customTitle;
-
-            string newTitle = IsDeployedBuild ? $"Prism Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)}" : $"Prism Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)} (development)";
-
-            if (!string.IsNullOrEmpty(customTitle))
+            if (LegacyMode.Value)
             {
-                newTitle = IsDeployedBuild ? $"Prism Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)} | {customTitle}" : $"Prism Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)} (development) | {customTitle}";
-            }
+                currentWindowCustomTitle = customTitle;
 
-            if (newTitle != Host.Window.Title)
-                Host.Window.Title = newTitle;
+                string newTitle = IsDeployedBuild ? $"YouTube Player EX" : $"YouTube Player EX (development)";
+
+                if (!string.IsNullOrEmpty(customTitle))
+                {
+                    newTitle = IsDeployedBuild ? $"YouTube Player EX > {customTitle}" : $"YouTube Player EX (development) > {customTitle}";
+                }
+
+                if (newTitle != Host.Window.Title)
+                    Host.Window.Title = newTitle;
+            }
+            else
+            {
+                currentWindowCustomTitle = customTitle;
+
+                string newTitle = IsDeployedBuild ? $"Prism Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)}" : $"Prism Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)} (development)";
+
+                if (!string.IsNullOrEmpty(customTitle))
+                {
+                    newTitle = IsDeployedBuild ? $"Prism Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)} | {customTitle}" : $"Prism Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)} (development) | {customTitle}";
+                }
+
+                if (newTitle != Host.Window.Title)
+                    Host.Window.Title = newTitle;
+            }
         }
 
         private void updateLanguage() => CurrentLanguage.Value = LanguageExtensions.GetLanguageFor(frameworkLocale.Value, localisationParameters.Value);

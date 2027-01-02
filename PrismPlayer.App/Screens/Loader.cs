@@ -11,8 +11,10 @@ using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Shaders;
 using osu.Framework.Screens;
 using osu.Framework.Threading;
+using PrismPlayer.App.Config;
 using PrismPlayer.App.Graphics.UserInterface;
 using PrismPlayer.App.Overlays;
+using PrismPlayer.App.Screens.Legacy;
 
 namespace PrismPlayer.App.Screens
 {
@@ -32,7 +34,12 @@ namespace PrismPlayer.App.Screens
         [Resolved]
         private LoadingOverlay loadingOverlay { get; set; }
 
+        [Resolved]
+        private AXPlayerConfigManager config { get; set; }
+
         protected virtual AXPlayerScreen CreateLoadableScreen() => new MainAppView();
+
+        protected virtual AXPlayerScreen CreateLoadableLegacyScreen() => new MainAppViewLegacy();
 
         protected virtual ShaderPrecompiler CreateShaderPrecompiler() => new ShaderPrecompiler();
 
@@ -44,7 +51,10 @@ namespace PrismPlayer.App.Screens
 
             LoadComponentAsync(precompiler = CreateShaderPrecompiler(), AddInternal);
 
-            LoadComponentAsync(loadableScreen = CreateLoadableScreen());
+            if (config.Get<bool>(AXPlayerSetting.LegacyMode) == true)
+                LoadComponentAsync(loadableScreen = CreateLoadableLegacyScreen());
+            else
+                LoadComponentAsync(loadableScreen = CreateLoadableScreen());
 
             checkIfLoaded();
         }

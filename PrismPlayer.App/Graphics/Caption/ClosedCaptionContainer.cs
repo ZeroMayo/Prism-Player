@@ -133,6 +133,8 @@ namespace PrismPlayer.App.Graphics.Caption
         private Bindable<bool> closedCaptionsBackdropBlur;
         private CustomCaptionFonts customCaptionFonts;
 
+        private Bindable<bool> legacyMode;
+
         /// <summary>
         /// The family of the font the user added for the captions, or <c>null</c> when one of the fonts
         /// shipped with the player is used.
@@ -152,6 +154,8 @@ namespace PrismPlayer.App.Graphics.Caption
             captionBGRadius = config.GetBindable<int>(AXPlayerSetting.CaptionCornerRadius);
             smoothCaptionAnimation = config.GetBindable<bool>(AXPlayerSetting.SmoothCaptionAnimation);
             closedCaptionsBackdropBlur = config.GetBindable<bool>(AXPlayerSetting.ClosedCaptionsBackdropBlur);
+
+            legacyMode = config.GetBindable<bool>(AXPlayerSetting.LegacyMode);
 
             Add(srv3CaptionLayer = new Container
             {
@@ -267,7 +271,7 @@ namespace PrismPlayer.App.Graphics.Caption
 
         public void UpdateControlsVisibleState(bool state)
         {
-            this.TransformBindableTo(bottomMargin, state ? 55 : 0, smoothCaptionAnimation.Value ? 500 : 0, state ? Easing.OutQuint : Easing.InOutCubic);
+            this.TransformBindableTo(bottomMargin, state ? (legacyMode.Value ? 85 : 55) : 0, smoothCaptionAnimation.Value ? 500 : 0, state ? Easing.OutQuint : Easing.InOutCubic);
         }
 
         protected override void Update()

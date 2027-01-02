@@ -173,6 +173,9 @@ namespace PrismPlayer.App.Config
             SetDefault(AXPlayerSetting.InnertubeDumpEnabled, false);
 
             SetDefault(AXPlayerSetting.MenuParallaxScale, 1.0f, 0.0f, 2.0f, 0.1f);
+
+            //1st anniversary options
+            SetDefault(AXPlayerSetting.LegacyMode, false);
         }
 
         private readonly Storage storage;
@@ -465,5 +468,6 @@ namespace PrismPlayer.App.Config
         DeArrowFilmstripThumbnails,
         AdvancedBlurEnabled,
         MenuParallaxScale,
+        LegacyMode,
     }
 }

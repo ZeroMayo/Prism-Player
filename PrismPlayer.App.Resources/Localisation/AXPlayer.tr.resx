@@ -1650,4 +1650,19 @@
   <data name="parallax" xml:space="preserve">
     <value>Paralaks</value>
   </data>
+  <data name="tremolo_effect" xml:space="preserve">
+    <value>Tremolo</value>
+  </data>
+  <data name="tremolo_rate" xml:space="preserve">
+    <value>Hız (Hz)</value>
+  </data>
+  <data name="tremolo_depth" xml:space="preserve">
+    <value>Derinlik</value>
+  </data>
+  <data name="legacy_mode" xml:space="preserve">
+    <value>Eski arayüz modu</value>
+  </data>
+  <data name="legacy_mode_dialog" xml:space="preserve">
+    <value>YouTube Player EX dönemindeki arayüze geri dönün. Bu mod kullanıldığında bazı özellikler kısıtlanır. Denemek için uygulamayı yeniden başlatın.</value>
+  </data>
 </root>

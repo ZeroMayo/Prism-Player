@@ -1651,4 +1651,19 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   <data name="parallax" xml:space="preserve">
     <value>Hiệu ứng chiều sâu nền</value>
   </data>
+  <data name="tremolo_effect" xml:space="preserve">
+    <value>Tremolo</value>
+  </data>
+  <data name="tremolo_rate" xml:space="preserve">
+    <value>Tần số (Hz)</value>
+  </data>
+  <data name="tremolo_depth" xml:space="preserve">
+    <value>Độ sâu</value>
+  </data>
+  <data name="legacy_mode" xml:space="preserve">
+    <value>Chế độ giao diện cũ</value>
+  </data>
+  <data name="legacy_mode_dialog" xml:space="preserve">
+    <value>Quay lại giao diện thời YouTube Player EX. Một số tính năng bị hạn chế khi dùng chế độ này. Hãy khởi động lại ứng dụng để thử.</value>
+  </data>
 </root>

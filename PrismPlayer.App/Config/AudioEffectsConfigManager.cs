@@ -65,6 +65,10 @@ namespace PrismPlayer.App.Config
             SetDefault(AudioEffectsSetting.EightBitEffectBitDepth, 8, 4, 8, 1);
             SetDefault(AudioEffectsSetting.EightBitEffectDownsampleRatio, 0.25f, 0.1f, 1f, 0.01f);
 
+            SetDefault(AudioEffectsSetting.TremoloEnabled, false);
+            SetDefault(AudioEffectsSetting.TremoloRate, 4f, 0.1f, 20f, 0.1f);
+            SetDefault(AudioEffectsSetting.TremoloDepth, 0.5f, 0f, 1f, 0.01f);
+
             SetDefault(AudioEffectsSetting.EqualizerEnabled, false);
 
             for (int band = 0; band < TenBandEqualizer.BAND_COUNT; band++)
@@ -248,6 +252,10 @@ namespace PrismPlayer.App.Config
             GetBindable<float>(AudioEffectsSetting.EightBitEffectBitDepth).Value = preset.EightBitEffectBitDepth;
             GetBindable<float>(AudioEffectsSetting.EightBitEffectDownsampleRatio).Value = preset.EightBitEffectDownsampleRatio;
 
+            GetBindable<bool>(AudioEffectsSetting.TremoloEnabled).Value = preset.TremoloEnabled;
+            GetBindable<float>(AudioEffectsSetting.TremoloRate).Value = preset.TremoloRate;
+            GetBindable<float>(AudioEffectsSetting.TremoloDepth).Value = preset.TremoloDepth;
+
             GetBindable<bool>(AudioEffectsSetting.EqualizerEnabled).Value = preset.EqualizerEnabled;
 
             for (int band = 0; band < TenBandEqualizer.BAND_COUNT; band++)
@@ -315,6 +323,10 @@ namespace PrismPlayer.App.Config
             EightBitEffectEnabled = GetBindable<bool>(AudioEffectsSetting.EightBitEffectEnabled).Value,
             EightBitEffectBitDepth = GetBindable<float>(AudioEffectsSetting.EightBitEffectBitDepth).Value,
             EightBitEffectDownsampleRatio = GetBindable<float>(AudioEffectsSetting.EightBitEffectDownsampleRatio).Value,
+
+            TremoloEnabled = GetBindable<bool>(AudioEffectsSetting.TremoloEnabled).Value,
+            TremoloRate = GetBindable<float>(AudioEffectsSetting.TremoloRate).Value,
+            TremoloDepth = GetBindable<float>(AudioEffectsSetting.TremoloDepth).Value,
 
             EqualizerEnabled = GetBindable<bool>(AudioEffectsSetting.EqualizerEnabled).Value,
             EqualizerGains = Enumerable.Range(0, TenBandEqualizer.BAND_COUNT).Select(GetEqualizerGain).Select(gain => gain.Value).ToArray(),
@@ -471,6 +483,11 @@ namespace PrismPlayer.App.Config
 
         //saved presets
         Presets,
+
+        // tremolo
+        TremoloEnabled,
+        TremoloRate,
+        TremoloDepth,
     }
 
     /// <summary>
@@ -520,6 +537,11 @@ namespace PrismPlayer.App.Config
         public bool EightBitEffectEnabled { get; set; }
         public float EightBitEffectBitDepth { get; set; }
         public float EightBitEffectDownsampleRatio { get; set; }
+
+        // tremolo
+        public bool TremoloEnabled { get; set; }
+        public float TremoloRate { get; set; } = 4f;
+        public float TremoloDepth { get; set; } = 0.5f;
 
         //equalizer
         public bool EqualizerEnabled { get; set; }

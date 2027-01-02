@@ -1759,9 +1759,14 @@ namespace PrismPlayer.App.Localisation
         /// </summary>
         public static LocalisableString KaraokeMode => new TranslatableString(getKey(@"karaoke_mode"), "Vocal Remover (Experimental)");
 
-        /// <summary>
-        /// "Chorus"
-        /// </summary>
+        /// <summary>"Tremolo"</summary>
+        public static LocalisableString TremoloEffect => new TranslatableString(getKey(@"tremolo_effect"), "Tremolo");
+        /// <summary>"Rate (Hz)"</summary>
+        public static LocalisableString TremoloRate => new TranslatableString(getKey(@"tremolo_rate"), "Rate (Hz)");
+        /// <summary>"Depth"</summary>
+        public static LocalisableString TremoloDepth => new TranslatableString(getKey(@"tremolo_depth"), "Depth");
+
+        /// <summary>"Chorus"</summary>
         public static LocalisableString ChorusEffect => new TranslatableString(getKey(@"chorus_effect"), "Chorus");
 
         /// <summary>
@@ -2559,6 +2564,16 @@ namespace PrismPlayer.App.Localisation
         /// "Parallax"
         /// </summary>
         public static LocalisableString Parallax => new TranslatableString(getKey(@"parallax"), @"Parallax");
+
+        /// <summary>
+        /// "Legacy mode"
+        /// </summary>
+        public static LocalisableString LegacyMode => new TranslatableString(getKey(@"legacy_mode"), @"Legacy mode");
+
+        /// <summary>
+        /// "Go back to the UI of the YouTube Player EX era. Some features are restricted when this feature is used. Restart the app to try it out."
+        /// </summary>
+        public static LocalisableString LegacyModeDialog => new TranslatableString(getKey(@"legacy_mode_dialog"), @"Go back to the UI of the YouTube Player EX era. Some features are restricted when this feature is used. Restart the app to try it out.");
 
         /// <summary>
         /// Gets the localized description for a global keyboard shortcut.
