@@ -33,6 +33,7 @@ using osu.Framework.Extensions.ObjectExtensions;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Colour;
 using osu.Framework.Graphics.Containers;
+using osu.Framework.Graphics.Cursor;
 using osu.Framework.Graphics.Shaders;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.Sprites;
@@ -58,6 +59,7 @@ using PrismPlayer.App.Graphics;
 using PrismPlayer.App.Graphics.Containers;
 using PrismPlayer.App.Graphics.Shaders;
 using PrismPlayer.App.Graphics.Sprites;
+using PrismPlayer.App.Graphics.Sprites.Odometer;
 using PrismPlayer.App.Graphics.UserInterface;
 using PrismPlayer.App.Graphics.UserInterface.Legacy;
 using PrismPlayer.App.Graphics.UserInterfaceV2;
@@ -317,6 +319,17 @@ namespace PrismPlayer.App.Screens.Legacy
             }).FireAndForget();
         }
 
+        private PlaybackSpeedContainer playbackSpeedContainer;
+
+        private VideoVolumeControlContainer videoVolumeControlContainer;
+
+        private OdometerTextTicker volumeText;
+        private OdometerTextTicker speedText;
+
+        private Bindable<Language> uiLanguage;
+
+        private Bindable<double> masterVolume;
+
         [BackgroundDependencyLoader]
         private void load(ISampleStore sampleStore, FrameworkConfigManager config, AXPlayerConfigManager appConfig, GameHost host, Storage storage, OverlayColourProvider overlayColourProvider, TextureStore textures, FrameworkDebugConfigManager debugConfig)
         {
@@ -324,6 +337,7 @@ namespace PrismPlayer.App.Screens.Legacy
             window = host.Window;
 
             videoVolume = config.GetBindable<double>(FrameworkSetting.VolumeMusic);
+            masterVolume = config.GetBindable<double>(FrameworkSetting.VolumeUniversal);
 
             uiVisible = screenshotManager.CursorVisibility.GetBoundCopy();
             signedIn = googleOAuth2.SignedIn.GetBoundCopy();
@@ -402,6 +416,8 @@ namespace PrismPlayer.App.Screens.Legacy
                 refreshSFX();
             }, true);
 
+            uiLanguage = app.CurrentLanguage.GetBoundCopy();
+
             if (window != null)
             {
                 currentDisplay.BindTo(window.CurrentDisplayBindable);
@@ -463,7 +479,7 @@ namespace PrismPlayer.App.Screens.Legacy
                     Origin = Anchor.TopCentre,
                     Margin = new MarginPadding { Top = 64 },
                 },
-                userInterfaceContainer = new Container
+                userInterfaceContainer = new PopoverContainer
                 {
                     RelativeSizeAxes = Axes.Both,
                     Children = new Drawable[]
@@ -757,12 +773,13 @@ namespace PrismPlayer.App.Screens.Legacy
                                                                 }
                                                             }
                                                         },
-                                                        new Container
+                                                        playbackSpeedContainer = new PlaybackSpeedContainer
                                                         {
                                                             AutoSizeAxes = Axes.X,
                                                             Height = 30,
                                                             Masking = true,
                                                             CornerRadius = 15,
+                                                            Current = playbackSpeed,
                                                             Children = new Drawable[]
                                                             {
                                                                 new Box
@@ -793,35 +810,49 @@ namespace PrismPlayer.App.Screens.Legacy
                                                                             },
                                                                             Colour = overlayColourProvider.Content2,
                                                                         },
-                                                                        new PlaybackSpeedSliderBar
+                                                                        speedText = new OdometerTextTicker
                                                                         {
-                                                                            Width = 200,
+                                                                            AlwaysPresent = true,
+                                                                            Colour = overlayColourProvider.Content2,
+                                                                        },
+                                                                        new SpriteIcon
+                                                                        {
+                                                                            Icon = MaterialSymbols.Filled.ChevronUp,
+                                                                            Width = 12,
+                                                                            Height = 12,
                                                                             Margin = new MarginPadding
                                                                             {
-                                                                                Top = 8,
+                                                                                Top = 9,
                                                                             },
-                                                                            KeyboardStep = 0.05f,
-                                                                            PlaySamplesOnAdjust = true,
-                                                                            AlwaysPresent = true,
-                                                                            Current = { BindTarget = playbackSpeed },
+                                                                            Colour = overlayColourProvider.Content2,
                                                                         },
                                                                     }
                                                                 }
                                                             }
                                                         },
-                                                        new Container
+                                                        videoVolumeControlContainer = new VideoVolumeControlContainer
                                                         {
                                                             AutoSizeAxes = Axes.X,
                                                             Height = 30,
                                                             Masking = true,
                                                             CornerRadius = 15,
+                                                            Current = videoVolume.GetBoundCopy(),
+                                                            /*
+                                                            EdgeEffect = new osu.Framework.Graphics.Effects.EdgeEffectParameters
+                                                            {
+                                                                Type = osu.Framework.Graphics.Effects.EdgeEffectType.Shadow,
+                                                                Colour = Color4.Black.Opacity(0.25f),
+                                                                Offset = new Vector2(0, 2),
+                                                                Radius = 16,
+                                                            },
+                                                            */
                                                             Children = new Drawable[]
                                                             {
                                                                 new Box
                                                                 {
                                                                     RelativeSizeAxes = Axes.Both,
                                                                     Colour = overlayColourProvider.Background3,
-                                                                    Alpha = 0.7f,
+                                                                    Alpha = 0.6f,
                                                                 },
                                                                 new FillFlowContainer
                                                                 {
@@ -836,7 +867,7 @@ namespace PrismPlayer.App.Screens.Legacy
                                                                     {
                                                                         volumeIcon = new SpriteIcon
                                                                         {
-                                                                            Icon = FontAwesome.Solid.VolumeUp,
+                                                                            Icon = MaterialSymbols.Filled.VolumeUp,
                                                                             Width = 16,
                                                                             Height = 16,
                                                                             Margin = new MarginPadding
@@ -845,18 +876,20 @@ namespace PrismPlayer.App.Screens.Legacy
                                                                             },
                                                                             Colour = overlayColourProvider.Content2,
                                                                         },
-                                                                        new Graphics.UserInterface.Legacy.RoundedSliderBar<double>
+                                                                        volumeText = new OdometerTextTicker
                                                                         {
-                                                                            Width = 200,
+                                                                            Colour = overlayColourProvider.Content2,
+                                                                        },
+                                                                        new SpriteIcon
+                                                                        {
+                                                                            Icon = MaterialSymbols.Filled.ChevronUp,
+                                                                            Width = 12,
+                                                                            Height = 12,
                                                                             Margin = new MarginPadding
                                                                             {
-                                                                                Top = 8,
+                                                                                Top = 9,
                                                                             },
-                                                                            KeyboardStep = 0.05f,
-                                                                            PlaySamplesOnAdjust = true,
-                                                                            DisplayAsPercentage = true,
-                                                                            AlwaysPresent = true,
-                                                                            Current = videoVolume,
+                                                                            Colour = overlayColourProvider.Content2,
                                                                         },
                                                                     }
                                                                 }
@@ -2304,6 +2337,14 @@ namespace PrismPlayer.App.Screens.Legacy
             }
             */
 
+            uiLanguage.BindValueChanged(_ =>
+            {
+                Schedule(() =>
+                {
+                    speedText.SetText(PlaybackSpeedDisplay.Format(playbackSpeed.Value));
+                });
+            }, true);
+
             reportReason.Current.BindValueChanged(value =>
             {
                 try
@@ -2551,17 +2592,37 @@ namespace PrismPlayer.App.Screens.Legacy
 
             videoVolume.BindValueChanged(volume =>
             {
+                //this.TransformBindableTo(volumeTextRolling, (volume.NewValue * masterVolume.Value), 400, Easing.OutQuint);
+                volumeText.SetText($"{(int)Math.Round((volume.NewValue * masterVolume.Value) * 100)}%");
                 if (volume.NewValue > 0.5)
                 {
-                    volumeIcon.Icon = FontAwesome.Solid.VolumeUp;
+                    volumeIcon.Icon = MaterialSymbols.Filled.VolumeUp;
                 }
                 else if (volume.NewValue >= 0.01)
                 {
-                    volumeIcon.Icon = FontAwesome.Solid.VolumeDown;
+                    volumeIcon.Icon = MaterialSymbols.Filled.VolumeDown;
                 }
                 else
                 {
-                    volumeIcon.Icon = FontAwesome.Solid.VolumeMute;
+                    volumeIcon.Icon = MaterialSymbols.Filled.VolumeMute;
+                }
+            }, true);
+
+            masterVolume.BindValueChanged(volume =>
+            {
+                //this.TransformBindableTo(volumeTextRolling, (volume.NewValue * videoVolume.Value), 400, Easing.OutQuint);
+                volumeText.SetText($"{(int)Math.Round((volume.NewValue * videoVolume.Value) * 100)}%");
+                if (volume.NewValue > 0.5)
+                {
+                    volumeIcon.Icon = MaterialSymbols.Filled.VolumeUp;
+                }
+                else if (volume.NewValue >= 0.01)
+                {
+                    volumeIcon.Icon = MaterialSymbols.Filled.VolumeDown;
+                }
+                else
+                {
+                    volumeIcon.Icon = MaterialSymbols.Filled.VolumeMute;
                 }
             }, true);
 
@@ -2759,10 +2820,28 @@ namespace PrismPlayer.App.Screens.Legacy
 
         private IBindable<bool> uiVisible;
 
+        private void updatePlaybackSpeedDisplay()
+        {
+            Schedule(() =>
+            {
+                YouTubeVideoPlayer source = currentVideoSource;
+
+                // Once a source has been disposed it no longer reflects the configured playback speed,
+                // so fall back to the view's own bindable instead of showing a stale value.
+                double? sourceSpeed = source != null && source.IsPlaybackAvailable && source.PlaybackSpeed != null
+                    ? source.PlaybackSpeed.Value
+                    : null;
+
+                speedText.SetText(PlaybackSpeedDisplay.Format(PlaybackSpeedDisplay.ResolveSpeed(playbackSpeed.Value, sourceSpeed)));
+            });
+        }
+
         private void hideControls()
         {
             if (isControlVisible == true)
             {
+                playbackSpeedContainer.HidePopover();
+                videoVolumeControlContainer.HidePopover();
                 isControlVisible = false;
                 uiContainer.FadeOutFromOne(250);
                 uiGradientContainer.FadeOutFromOne(250);
@@ -3485,6 +3564,7 @@ namespace PrismPlayer.App.Screens.Legacy
             {
                 // Update the display before touching the video source. Forwarding the speed to a
                 // disposed source must never be able to abort this handler.
+                updatePlaybackSpeedDisplay();
                 setPlaybackSpeed(speed.NewValue);
                 updatePresence();
                 //this.TransformBindableTo(speedTextRolling, speed.NewValue, 400, Easing.OutQuint);
@@ -4920,11 +5000,17 @@ namespace PrismPlayer.App.Screens.Legacy
             // The playback speed is applied from the single binding registered during load,
             // so re-registering it for every video would leave stale handlers behind.
             setPlaybackSpeed(playbackSpeed.Value);
+            updatePlaybackSpeedDisplay();
 
             currentVideoSource.OnSeekAction = () =>
             {
                 updatePresence();
             };
+
+            currentVideoSource.PlaybackSpeed.BindValueChanged(speed =>
+            {
+                updatePlaybackSpeedDisplay();
+            });
 
             if (timestampInURL(videoUrl))
                 Schedule(() => seekTo(parseTimestampFromURL(videoUrl)));
