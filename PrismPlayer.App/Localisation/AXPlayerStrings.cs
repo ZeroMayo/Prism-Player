@@ -366,6 +366,12 @@ namespace PrismPlayer.App.Localisation
         /// <summary>"Sends chat messages to Google Translate to translate them into the app language."</summary>
         public static LocalisableString AutoTranslateLiveChatsHint => new TranslatableString(getKey(@"auto_translate_live_chats_hint"), "Sends chat messages to Google Translate to translate them into the app language.");
 
+        /// <summary>"Drag to resize live chat. Double-click to reset."</summary>
+        public static LocalisableString ResizeLiveChat => new TranslatableString(getKey(@"resize_live_chat"), "Drag to resize live chat. Double-click to reset.");
+
+        /// <summary>"Live chat transparency"</summary>
+        public static LocalisableString LiveChatTransparency => new TranslatableString(getKey(@"live_chat_transparency"), "Live chat transparency");
+
         /// <summary>
         /// "No chat messages here..."
         /// </summary>

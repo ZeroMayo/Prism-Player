@@ -62,6 +62,9 @@ namespace PrismPlayer.App.Config
             SetDefault(AXPlayerSetting.ScreenshotCaptureLiveChat, true);
             SetDefault(AXPlayerSetting.NiconicoComments, false);
             SetDefault(AXPlayerSetting.AutoTranslateLiveChats, false);
+            SetDefault(AXPlayerSetting.LiveChatOverlayWidth, 320, 200, 800);
+            SetDefault(AXPlayerSetting.LiveChatOverlayHeight, 300, 160, 700);
+            SetDefault(AXPlayerSetting.LiveChatOverlayTransparency, 0f, 0f, 0.75f, 0.01f);
             SetDefault(AXPlayerSetting.NiconicoCommentsUseCaptionFont, false);
             SetDefault(AXPlayerSetting.NiconicoCommentsTextColour, Colour4.White);
             SetDefault(AXPlayerSetting.NiconicoCommentsOutlineColour, Colour4.Black);
@@ -457,6 +460,9 @@ namespace PrismPlayer.App.Config
         VideoRetroGamePixelSize,
         NiconicoComments,
         AutoTranslateLiveChats,
+        LiveChatOverlayWidth,
+        LiveChatOverlayHeight,
+        LiveChatOverlayTransparency,
         NiconicoCommentsUseCaptionFont,
         NiconicoCommentsTextColour,
         NiconicoCommentsOutlineColour,

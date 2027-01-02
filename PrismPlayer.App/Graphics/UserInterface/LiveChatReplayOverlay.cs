@@ -203,7 +203,7 @@ namespace PrismPlayer.App.Graphics.UserInterface
                     Margin = new MarginPadding
                     {
                         Top = compact ? 10 : 16,
-                        Left = compact ? 10 : 16,
+                        Left = compact ? 20 : 16,
                     },
                     Font = PrismPlayerApp.DefaultFont.With(size: compact ? 16 : 30, weight: "ExtraBold"),
                     Colour = overlayColourProvider.Content2,

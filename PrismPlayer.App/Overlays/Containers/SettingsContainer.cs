@@ -1348,6 +1348,18 @@ namespace PrismPlayer.App.Overlays.Containers
                                                                 Top = 4,
                                                             }
                                                         },
+                                                        new SettingsItemV2(new FormSliderBar<float>
+                                                        {
+                                                            Caption = AXPlayerStrings.LiveChatTransparency,
+                                                            Icon = MaterialSymbols.Filled.CommentAlt,
+                                                            Current = appConfig.GetBindable<float>(AXPlayerSetting.LiveChatOverlayTransparency),
+                                                            DisplayAsPercentage = true,
+                                                            KeyboardStep = 0.05f,
+                                                            CornerType = FormControlCornerType.None,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding { Top = 4 },
+                                                        },
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.AutoTranslateLiveChats,

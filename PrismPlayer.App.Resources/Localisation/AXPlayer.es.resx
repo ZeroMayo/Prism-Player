@@ -1674,4 +1674,10 @@
   <data name="auto_translate_live_chats_hint" xml:space="preserve">
     <value>Envía los mensajes del chat a Google Translate para traducirlos al idioma de la aplicación.</value>
   </data>
+  <data name="resize_live_chat" xml:space="preserve">
+    <value>Arrastra para cambiar el tamaño del chat. Haz doble clic para restablecerlo.</value>
+  </data>
+  <data name="live_chat_transparency" xml:space="preserve">
+    <value>Transparencia del chat en directo</value>
+  </data>
 </root>

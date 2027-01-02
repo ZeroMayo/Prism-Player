@@ -1675,4 +1675,10 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   <data name="auto_translate_live_chats_hint" xml:space="preserve">
     <value>Gửi tin nhắn trò chuyện đến Google Dịch để dịch sang ngôn ngữ của ứng dụng.</value>
   </data>
+  <data name="resize_live_chat" xml:space="preserve">
+    <value>Kéo để đổi kích thước trò chuyện. Nhấp đúp để đặt lại.</value>
+  </data>
+  <data name="live_chat_transparency" xml:space="preserve">
+    <value>Độ trong suốt của trò chuyện trực tiếp</value>
+  </data>
 </root>

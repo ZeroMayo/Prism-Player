@@ -1675,4 +1675,10 @@
   <data name="auto_translate_live_chats_hint" xml:space="preserve">
     <value>Отправляет сообщения чата в Google Переводчик для перевода на язык приложения.</value>
   </data>
+  <data name="resize_live_chat" xml:space="preserve">
+    <value>Перетащите, чтобы изменить размер чата. Дважды нажмите для сброса.</value>
+  </data>
+  <data name="live_chat_transparency" xml:space="preserve">
+    <value>Прозрачность чата прямого эфира</value>
+  </data>
 </root>

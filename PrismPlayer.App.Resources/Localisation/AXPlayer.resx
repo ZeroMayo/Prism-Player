@@ -1817,4 +1817,10 @@ Recommended to have On, turn Off only if experiencing issues.</value>
   <data name="auto_translate_live_chats_hint" xml:space="preserve">
     <value>Sends chat messages to Google Translate to translate them into the app language.</value>
   </data>
+  <data name="resize_live_chat" xml:space="preserve">
+    <value>Drag to resize live chat. Double-click to reset.</value>
+  </data>
+  <data name="live_chat_transparency" xml:space="preserve">
+    <value>Live chat transparency</value>
+  </data>
 </root>

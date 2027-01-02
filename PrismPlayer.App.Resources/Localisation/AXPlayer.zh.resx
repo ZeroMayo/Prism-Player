@@ -1675,4 +1675,10 @@
   <data name="auto_translate_live_chats_hint" xml:space="preserve">
     <value>将聊天消息发送至 Google 翻译，翻译为应用语言。</value>
   </data>
+  <data name="resize_live_chat" xml:space="preserve">
+    <value>拖动以调整聊天窗口大小。双击可重置。</value>
+  </data>
+  <data name="live_chat_transparency" xml:space="preserve">
+    <value>实时聊天透明度</value>
+  </data>
 </root>

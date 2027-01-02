@@ -1674,4 +1674,10 @@
   <data name="auto_translate_live_chats_hint" xml:space="preserve">
     <value>Sohbet mesajlarını uygulama diline çevirmek için Google Çeviri’ye gönderir.</value>
   </data>
+  <data name="resize_live_chat" xml:space="preserve">
+    <value>Sohbeti boyutlandırmak için sürükleyin. Sıfırlamak için çift tıklayın.</value>
+  </data>
+  <data name="live_chat_transparency" xml:space="preserve">
+    <value>Canlı sohbet saydamlığı</value>
+  </data>
 </root>

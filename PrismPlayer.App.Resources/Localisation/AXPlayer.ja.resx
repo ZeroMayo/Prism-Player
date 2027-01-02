@@ -1674,4 +1674,10 @@
   <data name="auto_translate_live_chats_hint" xml:space="preserve">
     <value>チャットメッセージを Google 翻訳に送信して、アプリの言語に翻訳します。</value>
   </data>
+  <data name="resize_live_chat" xml:space="preserve">
+    <value>ドラッグしてチャットのサイズを変更します。ダブルクリックでリセットします。</value>
+  </data>
+  <data name="live_chat_transparency" xml:space="preserve">
+    <value>ライブチャットの透明度</value>
+  </data>
 </root>

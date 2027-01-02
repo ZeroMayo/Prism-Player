@@ -1674,4 +1674,10 @@
   <data name="auto_translate_live_chats_hint" xml:space="preserve">
     <value>채팅 메시지를 Google 번역으로 보내 앱 언어로 번역합니다.</value>
   </data>
+  <data name="resize_live_chat" xml:space="preserve">
+    <value>드래그하여 채팅 창 크기를 조절합니다. 두 번 클릭하면 초기화됩니다.</value>
+  </data>
+  <data name="live_chat_transparency" xml:space="preserve">
+    <value>실시간 채팅 투명도</value>
+  </data>
 </root>

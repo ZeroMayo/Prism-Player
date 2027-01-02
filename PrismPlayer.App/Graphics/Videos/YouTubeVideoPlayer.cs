@@ -27,6 +27,7 @@ using PrismPlayer.App.Graphics.Shaders.New.RetroTV;
 using PrismPlayer.App.Graphics.Shaders.New.RetroGame;
 using PrismPlayer.App.Graphics.Transitions;
 using PrismPlayer.App.Graphics.UserInterface;
+using PrismPlayer.App.Graphics.UserInterface.LiveChat;
 using PrismPlayer.App.Graphics.UserInterface.NiconicoComments;
 using PrismPlayer.App.Graphics.UserInterfaceV3;
 using PrismPlayer.App.Localisation;
@@ -110,7 +111,7 @@ namespace PrismPlayer.App.Graphics.Videos
         public Action? OnSeekAction = null!;
         public Action? OnUpdateAction = null!;
 
-        private Container liveChatOverlayContainer;
+        private ResizableLiveChatContainer liveChatOverlayContainer;
 
         private MediaSessionControls mediaSessionControls = null!;
 
@@ -496,20 +497,18 @@ namespace PrismPlayer.App.Graphics.Videos
                             RelativeSizeAxes = Axes.Both,
                         },
                         HoldInput,
-                        liveChatOverlayContainer = new Container
+                        liveChatOverlayContainer = new ResizableLiveChatContainer(liveChatOverlay = new LiveChatReplayOverlay(true)
+                        {
+                            CloseAction = () => LiveChatOverlayVisible.Value = false,
+                        }, config)
                         {
                             Anchor = Anchor.BottomRight,
                             Origin = Anchor.BottomRight,
-                            Size = new Vector2(320, 300),
                             Alpha = 0,
                             Margin = new MarginPadding
                             {
                                 Right = 16,
                                 Bottom = 96,
-                            },
-                            Child = liveChatOverlay = new LiveChatReplayOverlay(true)
-                            {
-                                CloseAction = () => LiveChatOverlayVisible.Value = false,
                             },
                         },
                         liveChatToggleButton = new IconButton
